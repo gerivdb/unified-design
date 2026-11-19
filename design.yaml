@@ -1,0 +1,7 @@
+name: unified-design
+version: 2.1.1
+layer: L0
+strate: L0-CANON
+type: meta_design_repository
+cpu_only: true
+description: Dépôt central de méta-design (MDU), dépositaire des invariants architecturaux et des validateurs de l'écosystème.
