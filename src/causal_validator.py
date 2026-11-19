@@ -1,40 +1,105 @@
 """
-unified-design causal_validator - Composant auto-dev integre.
+ROOTX causal_validator - Client fonctionnel pour le serveur ROOTX MVP.
 
 Contexte:
-- unified-design est un composant de l'ecosysteme gerivdb.
-- causal_validator permet [TODO: decrire le role specifique].
+- ROOTX est un composant de l'ecosysteme gerivdb.
+- causal_validator interroge le serveur ROOTX pour valider la cohérence causale.
 
 Integration:
 - GOVERNANCE-HUB: SOT, ADR, PRD-MOC, hooks
 - KG-L / VERSES: connaissances et ontologie
-- unified-design: composant hote
+- ROOTX: racines de connaissances (http://localhost:8030)
+- ROOTX: composant hote
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+import json
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
 from typing import Any
 
 
 @dataclass
 class CausalValidatorConfig:
     """Configuration du composant causal_validator."""
-    endpoint: str = "http://localhost:8795"
-    timeout_seconds: int = 10
+
+    rootx_endpoint: str = "http://localhost:8030"
+    timeout_seconds: int = 5
 
 
 class CausalValidator:
-    """Composant causal_validator."""
+    """Composant causal_validator - valide les chemins causaux via ROOTX."""
 
     def __init__(self, config: CausalValidatorConfig | None = None) -> None:
         self.config = config or CausalValidatorConfig()
 
     def health(self) -> dict[str, Any]:
-        """Verifie la disponibilite du composant."""
-        return {"status": "ok", "endpoint": self.config.endpoint}
+        """Verifie la disponibilite du composant et de ROOTX."""
+        try:
+            req = urllib.request.Request(
+                f"{self.config.rootx_endpoint}/health",
+                method="GET",
+            )
+            with urllib.request.urlopen(
+                req, timeout=self.config.timeout_seconds
+            ) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                return {
+                    "status": "ok",
+                    "service": "rootx-causal_validator",
+                    "rootx": body,
+                }
+        except Exception as exc:
+            return {
+                "status": "degraded",
+                "service": "rootx-causal_validator",
+                "rootx_error": str(exc),
+            }
+
+    def validate_causal(self, service: str) -> dict[str, Any]:
+        """Valide un chemin causal pour un service donne via ROOTX.
+
+        Retourne un dict au format {valid: bool, confidence: float, errors: []}.
+        """
+        payload = {
+            "service": service,
+            "action": "validate",
+        }
+        data = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(
+            f"{self.config.rootx_endpoint}/validate",
+            data=data,
+            method="POST",
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urllib.request.urlopen(
+                req, timeout=self.config.timeout_seconds
+            ) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                return {
+                    "valid": body.get("valid", False),
+                    "confidence": body.get("confidence", 0.0),
+                    "errors": body.get("errors", []),
+                }
+        except urllib.error.HTTPError as exc:
+            return {
+                "valid": False,
+                "confidence": 0.0,
+                "errors": [f"HTTP {exc.code}: {exc.reason}"],
+            }
+        except Exception as exc:
+            return {
+                "valid": False,
+                "confidence": 0.0,
+                "errors": [str(exc)],
+            }
 
 
-def build_causal_validator(config: CausalValidatorConfig | None = None) -> CausalValidator:
+def build_causal_validator(
+    config: CausalValidatorConfig | None = None,
+) -> CausalValidator:
     """Factory pour creer une instance de CausalValidator."""
     return CausalValidator(config=config)
