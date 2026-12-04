@@ -6,7 +6,7 @@
 > (parser ASCII, opérateurs ternaires 243 états, involution Janus).
 > 
 > **Politique retenue : séparation des concepts.**
-> - `DAG-3` = moteur de graphe triadique (strate L2_PLATFORM).
+> - `DAG-3` = moteur de graphe triadique (strate L2-PLATFORM).
 > - Graph Engineering = concept d'architecture séparé, non implémenté dans DAG-3.
 > 
 > Si une implémentation Graph Engineering est nécessaire, elle doit être

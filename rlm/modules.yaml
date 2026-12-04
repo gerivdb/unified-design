@@ -9,7 +9,7 @@ description: "Modules RLM (Release Lifecycle Manager) - 8 modules pour la triade
 rlm_modules:
   RLM-CONFIG:
     description: "Configuration centralisee et pipelines"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-CONFIG"
     responsibilities:
       - "Pipeline definitions (YAML)"
@@ -26,7 +26,7 @@ rlm_modules:
   
   RLM-DEPLOY:
     description: "Scripts de deploiement automatise"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-DEPLOY"
     responsibilities:
       - "Blue-green deployment"
@@ -46,7 +46,7 @@ rlm_modules:
   
   RLM-RELEASE:
     description: "Gestion des tags et versions de release"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-RELEASE"
     responsibilities:
       - "Semantic versioning"
@@ -65,7 +65,7 @@ rlm_modules:
   
   RLM-METRICS:
     description: "Collecte et exposition des metriques"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-METRICS"
     responsibilities:
       - "Metrics collection (Prometheus)"
@@ -88,7 +88,7 @@ rlm_modules:
   
   RLM-INCIDENT:
     description: "Playbooks d'incident et fallback"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-INCIDENT"
     responsibilities:
       - "Incident runbooks"
@@ -108,7 +108,7 @@ rlm_modules:
   
   RLM-GRAPH:
     description: "Graphe de dependances et topology"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-GRAPH"
     responsibilities:
       - "Dependency graph"
@@ -126,7 +126,7 @@ rlm_modules:
   
   RLM-MDU:
     description: "Migration MDU et validation designs"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-MDU"
     responsibilities:
       - "Design validation"
@@ -144,7 +144,7 @@ rlm_modules:
   
   RLM-SECURE:
     description: "Securite, secrets, compliance"
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
     repo: "D:/DO/WEB/TOOLS/L2-PLATFORM/RLM-SECURE"
     responsibilities:
       - "Secrets management"

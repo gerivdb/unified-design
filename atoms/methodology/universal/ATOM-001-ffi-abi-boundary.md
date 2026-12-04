@@ -6,7 +6,7 @@ date: 2026-07-16
 title: "FFI ABI Boundary — Loi fondamentale des interfaces entre langages compilés"
 intent_hash: 0xATOM_FFI_ABI_BOUNDARY_20260716
 status: approved
-strate: L1b
+strate: L1-INFRA
 ---
 
 # ATOM-001 — FFI ABI Boundary

@@ -21,10 +21,9 @@ description: >
 | Strates | Orchestrateur | Repo | Couche | Rôle |
 |---|---|---|---|---|
 | L0 | VOLTX | gerivdb/VOLTX | L0_CANON | Vault narratif, mémoire souveraine |
-| L1 | KIVA | gerivdb/KIVA | L1_CAUSALITY | Runtime, schedules, runners locaux |
-| L2 | KIX | gerivdb/KIX | L2_PLATFORM | Orchestrateur central runners RLM, alerting, dashboard |
-| L3 | VEX | gerivdb/VEX | L3_CITIZENS | Daemons L3, packaging, cycle de vie |
-| L4 | N243 | gerivdb/N243 | L4_TOOLS | Méta-orchestrateur workflows, gates, runners cognitifs |
+| L1 | KIVA | gerivdb/KIVA | L1-INFRA | Runtime, schedules, runners locaux |
+| L2 | KIX | gerivdb/KIX | L2-PLATFORM | Orchestrateur central runners RLM, alerting, dashboard |
+| L4 | N243 | gerivdb/N243 | L4-TOOLS | Méta-orchestrateur workflows, gates, runners cognitifs |
 
 ## Mesure de complexité de charge
 

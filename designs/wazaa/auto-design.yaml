@@ -10,7 +10,7 @@ status: active
 ## Ontologie
 
 - repo: gerivdb/WAZAA
-- layer: L4_TOOLS
+- layer: L4-TOOLS
 - status: ACTIVE
 
 ## Contrat

@@ -6,7 +6,7 @@ date: 2026-07-16
 title: "Cache Invalidation Hygiene — Purge systématique du cache après changements structurels"
 intent_hash: 0xATOM_CACHE_INVALIDATION_HYGIENE_20260716
 status: approved
-strate: L1b
+strate: L1-INFRA
 ---
 
 # ATOM-004 — Cache Invalidation Hygiene

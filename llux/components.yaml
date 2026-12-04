@@ -10,7 +10,7 @@ inherits: [design-principle, latency-bound, power-capped]
 llux:
   version: "1.0.0"
   description: "Moteur BitNet 1.58b Zig natif - HTTP OpenAI-compatible"
-  stratum: L3_EMERGENCE
+  stratum: L3-CITIZENS
   repo: "L3-CITIZENS/LLUX"
   
   composants:

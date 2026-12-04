@@ -29,11 +29,11 @@ families:
     purpose: Validation architecturelle, topology analysis, health checks, cross-ref
       coherence
 - name: causality-l1
-  label: Causality Gateway (L1_CAUSALITY)
+  label: Causality Gateway (L1-INFRA)
   runner_count: 1
   runner_ids:
   - gateway-manager
-  strate: L1_CAUSALITY
+  strate: L1-INFRA
   types:
   - gateway
   status: active

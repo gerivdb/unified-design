@@ -1,5 +1,5 @@
 ---
-layer: L1_CAUSALITY
+layer: L1-INFRA
 description: "Repos L1-CAUSALITY — infrastructure, gouvernance, hooks, CI, outils de base"
 path_prefix: "D:/DO/WEB/TOOLS/L1-INFRA/"
 repos:

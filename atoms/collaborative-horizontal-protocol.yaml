@@ -10,17 +10,28 @@ parameters:
     - Bellard: implementation
     - Steinberger: SDK
     - Maxwell: dynamique
+    - Hassani: plasticite-locale
+    - Gardien-MDU: coherence-ecosysteme
   sections:
     - archi
+    - grad
     - perf
     - ml
     - usecase
     - code
     - sdk
-    - grad
+    - neuro
     - assert
     - merge
+    - mdu
   guard: connard-design
   deliberation: flash
+  arbitration_timeout_seconds: 30
+  rotation_period_minutes: 10
+  arbitration_arbiter: Bellard
+  inheritance:
+    - v1_format_sequentiel
+    - v2_document_collaboratif_unique
+    - v3_dry_run_enhanced
 inherits: [fractal-recursion, closed-loop-goal]
 ---

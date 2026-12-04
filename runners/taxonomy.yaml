@@ -19,7 +19,7 @@ runner_types:
       - chat_completion
       - embedding
       - tokenization
-    stratum: L3_EMERGENCE
+    stratum: L3-CITIZENS
   
   RLM:
     description: "Release Lifecycle Manager - CI/CD Release"
@@ -39,7 +39,7 @@ runner_types:
       - release_tagging
       - metrics_collection
       - incident_management
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
   
   TLM:
     description: "Ternary Logic Machine - Logique ternaire"
@@ -50,7 +50,7 @@ runner_types:
     capabilities:
       - ternary_inference
       - base243_operations
-    stratum: L3_EMERGENCE
+    stratum: L3-CITIZENS
   
   TIMX:
     description: "Time-series Feature Store"
@@ -60,7 +60,7 @@ runner_types:
     capabilities:
       - feature_storage
       - time_series_query
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
   
   ROOTX:
     description: "Racines Symboliques"
@@ -69,7 +69,7 @@ runner_types:
       - RACINES
     capabilities:
       - symbolic_reasoning
-    stratum: L3_EMERGENCE
+    stratum: L3-CITIZENS
   
   KIX:
     description: "Kernel Execution - Orchestration des runners"
@@ -79,7 +79,7 @@ runner_types:
     capabilities:
       - runner_orchestration
       - pipeline_scheduling
-    stratum: L2_COMPOSITION
+    stratum: L2-PLATFORM
   
   TRIX:
     description: "Runtime Isole + WAL"
@@ -91,7 +91,7 @@ runner_types:
       - wal_logging
       - health_monitoring
       - dynamic_ports
-    stratum: L4_TOOLS
+    stratum: L4-TOOLS
   
   PIANO:
     description: "Orchestrateur Triade"
@@ -102,7 +102,7 @@ runner_types:
       - triade_orchestration
       - llux_binding
       - spidx_integration
-    stratum: L4_TOOLS
+    stratum: L4-TOOLS
   
   SPIDX:
     description: "Indexation Semantique + SPARQL + KG"
@@ -116,7 +116,7 @@ runner_types:
       - knowledge_graph
       - gamma_index
       - embedding_via_llux
-    stratum: L4_TOOLS
+    stratum: L4-TOOLS
   
   GATEWAY:
     description: "Routeur unifie multi-backend"
@@ -129,7 +129,7 @@ runner_types:
       - circuit_breaker
       - backend_routing
       - fallback_chains
-    stratum: L1_CAUSALITY
+    stratum: L1-INFRA
   
   CTULU:
     description: "Orchestrateur de pipelines"
@@ -139,7 +139,7 @@ runner_types:
     capabilities:
       - pipeline_routing
       - resolver
-    stratum: L4_TOOLS
+    stratum: L4-TOOLS
   
   ECOS_CLI:
     description: "CLI multi-repo"
@@ -149,7 +149,7 @@ runner_types:
     capabilities:
       - cross_repo_ops
       - registry_management
-    stratum: L4_TOOLS
+    stratum: L4-TOOLS
   
   FLUENCE_CLI:
     description: "CLI FLUENCE"
@@ -158,7 +158,7 @@ runner_types:
       - FLUENCE-CLI
     capabilities:
       - citizen_management
-    stratum: L4_TOOLS
+    stratum: L4-TOOLS
   
   RLM_243:
     description: "RLM base 243"
@@ -167,7 +167,7 @@ runner_types:
       - RLM-243
     capabilities:
       - ternary_release
-    stratum: L4_TOOLS
+    stratum: L4-TOOLS
 
 # Mapping strate -> runners
 stratum_runners:
@@ -208,7 +208,7 @@ stratum_runners:
     - CoPaw
     - MirrorFish
     - OpenClaw
-  L4_TOOLS:
+  L4-TOOLS:
     - TRIX
     - PIANO
     - SPIDX
@@ -231,7 +231,7 @@ stratum_runners:
     - TEST-REPO
     - VDB
     - WAZAA
-  L5_ARCHIVE:
+  L5-ARCHIVE:
     - "Projets geles, historique, documentation"
 
 # Capacites par type

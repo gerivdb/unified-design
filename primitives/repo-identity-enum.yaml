@@ -20,7 +20,6 @@ status:
 
 strate:
   - L0-CANON
-  - L0-INFRASTRUCTURE
   - L1-INFRA
   - L2-PLATFORM
   - L3-CITIZENS

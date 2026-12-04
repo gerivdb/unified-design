@@ -13,7 +13,7 @@ atom:
     Protocole de dissemination epidemique par vague (flood) pour propagation d'etat.
     TTL max 3 sauts, fanout 10, <= 30s vers tous noeuds ENV2.
   intent_hash: "0xATOM_WAVEFRONT_GOSSIP_20260726"
-  layer: L1_CAUSALITY
+  layer: L1-INFRA
   governance: BOUNC-ADR-0022
 
 parameters:

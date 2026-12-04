@@ -5,7 +5,7 @@ description: 'WAZAA est le bus ET le reseau social de toutes les entites de l''e
   adressage, graph citoyens.'
 version: 1.0.0
 status: active
-layer: L3_EMERGENCE-fonction-N4
+layer: L3-CITIZENS-fonction-N4
 intent_hash: 0xDESIGN_WAZAA_SOCIAL_BUS_20260824
 inherits:
 - multi-repo-fundamental

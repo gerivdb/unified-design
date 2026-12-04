@@ -49,12 +49,12 @@ Chaque depot de l'ecosysteme possede un fichier `ECOS_ROOT.json` qui definit son
 
 ```json
 {
-  "strate": "L3_EMERGENCE",
+  "strate": "L3-CITIZENS",
   "citizen": "CANDIDATOR",
   "name": "CANDIDATOR",
   "role": "Gestion candidatures, CV, lettres",
   "status": "active",
-  "layer": "L3_EMERGENCE",
+  "layer": "L3-CITIZENS",
   "section": "P1_STRATEGIC"
 }
 ```

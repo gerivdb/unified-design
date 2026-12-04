@@ -47,7 +47,7 @@ execution_summary:
         
     design_yaml:
       updated: true
-      change: "stratum: L2_COMPOSITION -> L3_CITIZENS"
+      change: "stratum: L2-PLATFORM -> L3-CITIZENS"
       
     repo_yaml:
       updated: true
@@ -76,7 +76,7 @@ execution_summary:
     phase_e_status: "active"
     mappings_added:
       - "gericode_refactor: L2-PLATFORM/GeriCode -> L3-CITIZENS/GeriCode/refactored"
-      - "gericode_stratum: L2_COMPOSITION -> L3_CITIZENS"
+      - "gericode_stratum: L2-PLATFORM -> L3-CITIZENS"
       - "gericode_psy_integration: ONTOLOGY/psy_state_machine.yaml -> citizens.yaml"
       - "gericode_authentication: CDS+CID -> L3-CITIZENS"
 

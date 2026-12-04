@@ -13,7 +13,7 @@ atom:
     Representation holographique de l'etat du swarm via .swarm/node.yaml.
     Chaque noeud maintient une copie locale coherente (phi-CPS tracke).
   intent_hash: "0xATOM_HOLOGRAPHIC_SWARM_20260726"
-  layer: L1_CAUSALITY
+  layer: L1-INFRA
   governance: BOUNC-ADR-0022
 
 parameters:

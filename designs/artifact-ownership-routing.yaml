@@ -97,7 +97,7 @@ artifact_types:
   - type: skill
     owner_repo: SKILLS
     owner_path: skills/
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     index: catalog/skills.index.yaml
     examples:
       - trix-build-compile
@@ -117,7 +117,7 @@ artifact_types:
   - type: citizen
     owner_repo: CITIZENS
     owner_path: citizens.yaml
-    layer: L3_EMERGENCE
+    layer: L3-CITIZENS
     index: catalog/citizens.index.yaml
     examples:
       - BDCP-CORE:citizen_registration.json
@@ -131,7 +131,7 @@ artifact_types:
   - type: ontology
     owner_repo: ONTOLOGY
     owner_path: ontologies/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     examples:
       - psy_state_machine.yaml
       - citizen_registry.json
@@ -145,7 +145,7 @@ artifact_types:
   - type: registry
     owner_repo: NEXUS
     owner_path: REGISTERS/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     examples:
       - SECONDARY_SOTS.md
       - STRATUM_RELAYS.md
@@ -170,7 +170,7 @@ artifact_types:
   - type: event-bus
     owner_repo: WAZAA
     owner_path: src/ ou scripts/
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     rationale: >
       WAZAA est le bus et réseau social des entités. Toute implémentation
       du protocole WAZAA y réside. EMIT peut produire des événements
@@ -188,7 +188,7 @@ artifact_types:
   - type: runtime-infrastructure
     owner_repo: KIVA
     owner_path: src/, agents/, scheduler/, WAL/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     rationale: >
       KIVA est l'infrastructure runtime, agents, scheduler, WAL. Tout ce
       qui concerne l'exécution, la planification et le WAL y est dédié.
@@ -196,7 +196,7 @@ artifact_types:
   - type: validation-runner
     owner_repo: KIX
     owner_path: runners/, services/
-    layer: L2_PLATFORM
+    layer: L2-PLATFORM
     rationale: >
       KIX est l'orchestrateur central du cycle de vie des runners RLM.
       Il valide et orchestre tous les runners de validation.
@@ -204,7 +204,7 @@ artifact_types:
   - type: primitive
     owner_repo: PRIMUS
     owner_path: primitives/
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     examples:
       - base-243 primitives
       - triadic operators
@@ -220,7 +220,7 @@ artifact_types:
   - type: event-bus
     owner_repo: WAZAA
     owner_path: src/, scripts/
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     rationale: >
       WAZAA est le bus et réseau social des entités. EMIT produit des
       événements formatés pour WAZAA, mais WAZAA en est le gestionnaire
@@ -230,7 +230,7 @@ semantic_concept_mappings:
   - concept: topology
     owner_repo: TOPOS
     owner_path: src/, registry/
-    layer: L1b
+    layer: L1-INFRA
     rationale: >
       TOPOS est le registre canonique des lieux d'exécution (ENV0-5+).
       Toute donnée de topologie, territoire, souveraineté, stack et
@@ -248,7 +248,7 @@ semantic_concept_mappings:
   - concept: standards
     owner_repo: REPO-STANDARDS
     owner_path: standards/, conventions/, templates/
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     rationale: >
       REPO-STANDARDS est le repo dédié aux standards, conventions,
       templates et outils méta de l'écosystème. Toute norme partagée
@@ -275,7 +275,7 @@ semantic_concept_mappings:
   - concept: gateway
     owner_repo: GATEWAY-MANAGER
     owner_path: src/, daemon/, config/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     rationale: >
       GATEWAY-MANAGER est hybride : proxy/reverse-proxy, BDCP, Clapet.
       Il gère à la fois la couche réseau et la bascule BDCP/FREE.
@@ -285,7 +285,7 @@ semantic_concept_mappings:
   - concept: bootstrap
     owner_repo: ECOS-CLI
     owner_path: bin/, scripts/, bootstrap/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     rationale: >
       ECOS-CLI est l'orchestrateur local CLI, workflows EECS et
       bootstrap de l'écosystème. Toute séquence de démarrage,
@@ -299,7 +299,7 @@ semantic_concept_mappings:
   - concept: runtime
     owner_repo: KIVA
     owner_path: src/, agents/, scheduler/, WAL/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     rationale: >
       KIVA est l'infrastructure runtime, agents, scheduler, WAL.
       Tout ce qui concerne l'exécution, la planification et le WAL
@@ -327,7 +327,7 @@ semantic_concept_mappings:
   - concept: semantic-layer
     owner_repo: ONTOLOGY
     owner_path: ontologies/, vocabularies/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     rationale: >
       ONTOLOGY est la SOT sémantique, dictionnaire canonique,
       ontologies. Toute définition de terme ontologique y est
@@ -341,7 +341,7 @@ semantic_concept_mappings:
   - concept: bus
     owner_repo: WAZAA
     owner_path: src/, scripts/, protocols/
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     rationale: >
       WAZAA est le bus et réseau social des entités. Toute
       implémentation du protocole WAZAA, canaux, realms et
@@ -359,7 +359,7 @@ semantic_concept_mappings:
   - concept: naming
     owner_repo: REPO-STANDARDS
     owner_path: standards/naming/, conventions/
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     rationale: >
       REPO-STANDARDS définit les conventions de nommage, les
       patterns de branche, les préfixes et la taxonomie.
@@ -373,7 +373,7 @@ semantic_concept_mappings:
   - concept: citizen
     owner_repo: CITIZENS
     owner_path: citizens.yaml
-    layer: L3_EMERGENCE
+    layer: L3-CITIZENS
     rationale: >
       CITIZENS est le registre officiel des citizens L3 du
       meta-cluster gerivdb.
@@ -385,7 +385,7 @@ semantic_concept_mappings:
   - concept: registry
     owner_repo: NEXUS
     owner_path: REGISTERS/
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     rationale: >
       NEXUS est le Mega-SOT — registre des registres, gouvernance N4.
       Tous les registres transverses y sont consolidés.
@@ -512,3 +512,4 @@ consumers:
   - KG-L semantic linker
   - ECOS-CLI registry sync
   - pattern-router artifact-type detection
+

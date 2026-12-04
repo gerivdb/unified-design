@@ -231,7 +231,7 @@ major_atoms:
   - id: BRAIN_ECOS_ROOT
     file: BRAIN/ECOS_ROOT.json
     type: Registry
-    description: "BRAIN ecosystem identity (L3_EMERGENCE, P0)"
+    description: "BRAIN ecosystem identity (L3-CITIZENS, P0)"
     lines: 9
     intent_hash: "0xBRAIN_ECOS_ROOT_20260715"
     
@@ -245,7 +245,7 @@ major_atoms:
   - id: FLUENCE_ROADMAP_VECTOR
     file: FLUENCE/ROADMAPS/vector.yaml
     type: Roadmap
-    description: "FLUENCE roadmap vector (L3_EMERGENCE, P1)"
+    description: "FLUENCE roadmap vector (L3-CITIZENS, P1)"
     lines: 16
     intent_hash: "0xFLUENCE_ROADMAP_VECTOR_20260715"
 
@@ -253,7 +253,7 @@ major_atoms:
   - id: CANDIDATOR_ECOS_ROOT
     file: CANDIDATOR/ECOS_ROOT.json
     type: Registry
-    description: "CANDIDATOR ecosystem identity (L3_EMERGENCE, P1)"
+    description: "CANDIDATOR ecosystem identity (L3-CITIZENS, P1)"
     lines: 9
     intent_hash: "0xCANDIDATOR_ECOS_ROOT_20260715"
     
@@ -307,40 +307,34 @@ coverage:
     atoms: 0
     status: "SOT only (pas d'atomes)"
     
-  L1_CAUSALITY:
+  L1-INFRA:
     repos: 4
     atoms: 10
     status: "Partial coverage"
     repos_scanned: [NEXUS, KIVA, GATEWAY-MANAGER, ECOS-CLI]
     
-  L1b_INFRA:
-    repos: 3
-    atoms: 9
-    status: "Good coverage"
-    repos_scanned: [LLM-REPO, TOPOS, ONTOLOGY]
-    
-  L2_COMPOSITION:
+  L2-PLATFORM:
     repos: 2
     atoms: 2
     status: "Scanned - basic coverage"
     repos_scanned: [BRAIN, FLUENCE]
     atoms_found: [ECOS_ROOT, ROADMAP_VECTOR, ROADMAP_BLOCKERS, ROADMAP_DEPENDENCIES, ROADMAP_HISTORY, ROADMAP_MILESTONES]
     
-  L3_EMERGENCE:
+  L3-CITIZENS:
     repos: 5
     atoms: 8
     status: "Scanned - partial coverage"
     repos_scanned: [CANDIDATOR, GERIBOOKING, BANK-BUSTER, racines, strix]
     atoms_found: [ECOS_ROOT, ROADMAP_VECTOR, ROADMAP_BLOCKERS, ROADMAP_DEPENDENCIES, ROADMAP_HISTORY, ROADMAP_MILESTONES, STRATUM_RELAY, EECS_CONFIG, KILOCODE_MODES]
     
-  L3_CITIZENS:
+  L3-CITIZENS-bis:
     repos: 3
     atoms: 3
     status: "Scanned - basic coverage"
     repos_scanned: [GERIBOOKING, BANK-BUSTER, racines, strix]
-    note: "GERIBOOKING, BANK-BUSTER, racines, strix also in L3_EMERGENCE per known_repositories.yaml"
+    note: "GERIBOOKING, BANK-BUSTER, racines, strix also in L3-CITIZENS per known_repositories.yaml"
     
-  L4_TOOLS:
+  L4-TOOLS:
     repos: 2
     atoms: 2
     status: "Scanned - basic coverage"

@@ -13,7 +13,7 @@ atom:
     Qualifications des signaux emis par le swarm BOINC via KRONOS.
     Applique le gate phi-CPS, detecte les anomalies, qualifie pour irrigation wavefront.
   intent_hash: "0xATOM_BOINC_KRONOS_BEACON_20260726"
-  layer: L2_COMPOSITION
+  layer: L2-PLATFORM
   governance: BOUNC-ADR-0022
 
 parameters:

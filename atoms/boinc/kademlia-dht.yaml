@@ -13,7 +13,7 @@ atom:
     Table de hachage distribuee pour la decouverte de noeuds P2P.
     Implemente le protocole Kademlia avec buckets k=20, 160-bit node IDs.
   intent_hash: "0xATOM_KADEMLIA_DHT_20260726"
-  layer: L1_CAUSALITY
+  layer: L1-INFRA
   governance: BOUNC-ADR-0022
 
 parameters:
