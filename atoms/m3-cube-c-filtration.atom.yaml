@@ -1,0 +1,68 @@
+---
+name: m3-cube-c-filtration
+version: "1.0.0"
+type: atom
+stratum: L0-CANON
+level_transition: "N3->N4"
+gate_id: gate_N3_N4
+description: >
+  Atome M3 pour la construction de la filtration lower-star du cube CUBE-C.
+  Ordonne les cellules du cube selon la valeur du gradient au sommet.
+parameters:
+  gate_c: "gate_N3_N4"
+  stratum: "L0-CANON"
+  niveau: "N3"
+  moteur: "LLUX"
+  domaine: "Concurrency / MVCC"
+  cube: "CUBE-C"
+invariants:
+  - filtration_couvre_toutes_cellules: true
+  - ordre_respecte_valeur_croissante_gradient: true
+  - gate_c_valide_avant_utilisation: true
+references:
+  - CONCEPT-CHECK-GATE-CYCLE.md
+  - CONCEPT-MAPPING-L-N-METAENGINEERING.md
+  - CUBE-C/README.md
+---
+
+# Atome M3 m3-cube-c-filtration — Filtration lower-star du cube CUBE-C
+
+## Rôle
+
+Construire la filtration lower-star du cube CUBE-C à partir du champ de gradient.
+Ordonne les cellules du cube selon la valeur du gradient au sommet.
+
+## Prérequis
+
+- Atome M3 `m3-cube-c-gradient` doit avoir été exécuté
+- Ontologie C : CONCEPT-CHECK-GATE-CYCLE.md
+- Mapping L↔N : CONCEPT-MAPPING-L-N-METAENGINEERING.md
+- Repo CUBE-C : gerivdb/CUBE-C (L0-CANON)
+
+## Entrées
+
+| Paramètre | Type | Description |
+|-----------|------|-------------|
+| `gradient_field` | GradientField | Champ de gradient calculé |
+| `config` | GridConfig | Configuration de la grille |
+
+## Sorties
+
+| Élément | Type | Description |
+|---------|------|-------------|
+| `LowerStarFiltration` | objet | Filtration des cellules du cube ordonnée par valeur de gradient |
+
+## Preuve fraîche requise
+
+- Hash SHA-256 de la filtration générée
+- Timestamp UTC de création
+- Référence au registre AX
+- Lien vers le commit Git Atomic
+
+## Invariants
+
+- La filtration doit couvrir toutes les cellules du cube
+- L'ordre doit respecter la valeur croissante du gradient
+- Le gate C gate_N3_N4 doit être validé avant utilisation
+
+---

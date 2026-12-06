@@ -1,0 +1,83 @@
+---
+name: m3-cube-c-grid
+version: "1.0.0"
+type: atom
+stratum: L0-CANON
+level_transition: "N0->N1"
+gate_id: gate_N0_N1
+description: >
+  Atome M3 pour la construction de la grille 3D du cube CUBE-C.
+  Génère une GridConfig avec dimension n et pas h, initialise le cube
+  avec (2n+1)^3 sommets pour le calcul topologique.
+parameters:
+  gate_c: "gate_N0_N1"
+  stratum: "L0-CANON"
+  niveau: "N0"
+  moteur: "TIMX"
+  domaine: "Tables, keys, joins"
+  cube: "CUBE-C"
+invariants:
+  - n_doit_etre_entier_positif: true
+  - h_doit_etre_float_positif: true
+  - sommets_egal_(2n+1)^3: true
+  - gate_c_valide_avant_utilisation: true
+references:
+  - CONCEPT-CHECK-GATE-CYCLE.md
+  - CONCEPT-MAPPING-L-N-METAENGINEERING.md
+  - CUBE-C/README.md
+---
+
+# Atome M3 m3-cube-c-grid — Construction de grille 3D du cube CUBE-C
+
+## Rôle
+
+Construire la grille 3D du cube CUBE-C avec une dimension n et un pas h.
+Le cube contient (2n+1)^3 sommets pour le calcul topologique (homologie persistante).
+
+## Prérequis
+
+- Ontologie C : CONCEPT-CHECK-GATE-CYCLE.md
+- Mapping L↔N : CONCEPT-MAPPING-L-N-METAENGINEERING.md
+- Repo CUBE-C : gerivdb/CUBE-C (L0-CANON)
+
+## Entrées
+
+| Paramètre | Type | Description |
+|-----------|------|-------------|
+| `n` | int | Dimension de la grille (nombre de subdivisions par axe) |
+| `h` | float | Pas de la grille (taille de chaque cellule) |
+
+## Sorties
+
+| Élément | Type | Description |
+|---------|------|-------------|
+| `GridConfig` | objet | Configuration de la grille avec n, h, taille intérieure et étendue |
+| `sommets` | int | Nombre de sommets (2n+1)^3 |
+| `cellules` | int | Nombre de cellules du cube |
+
+## Preuve fraîche requise
+
+- Hash SHA-256 du fichier de configuration généré
+- Timestamp UTC de création
+- Référence au registre AX
+- Lien vers le commit Git Atomic
+
+## Invariants
+
+- n doit être un entier positif
+- h doit être un float positif
+- Le nombre de sommets est (2n+1)^3
+- Le gate C gate_N0_N1 doit être validé avant utilisation
+
+## Exemple d'utilisation
+
+```python
+from cube_c import GridConfig
+config = GridConfig(n=3)
+# config.n == 3
+# config.h == 0.125
+# config.interior_size == 9
+# config.extended_size == 11
+```
+
+---
