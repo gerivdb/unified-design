@@ -31,6 +31,7 @@
 - **ADR-2026-09-22-001** : [Symbiose Reversible Architecture](ADR-SYMBIOSE-REVERSIBLE-ARCHITECTURE-20260922.md)
 - **ADR-2026-09-22-002** : [Reversible Symbiose Lifecycle](ADR-REVERSIBLE-SYMBIOSE-LIFECYCLE-20260922.md)
 - **ADR-2026-09-22-003** : [Symbiose Coordinated Reload](ADR-SYMBIOSE-COORDINATED-RELOAD-20260922.md)
+- **ADR-ENTITY-STARTUP-LIFECYCLE** : [Contrat et invariant de démarrage d'entité (boot_verified)](ADR-ENTITY-STARTUP-LIFECYCLE.md)
 
 ## ADRs GOVERNANCE-HUB (méta-gouvernance)
 
