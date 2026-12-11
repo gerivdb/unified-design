@@ -6,25 +6,19 @@ parameters:
     L0_CANON:
       description: "Repos sources de verite (SOT). Non negociable."
       max_repos: 10
-    L1_CAUSALITY:
+    L1-INFRA:
       description: "Infrastructure runtime, agents, scheduler, WAL."
       max_repos: 15
-    L1b_INFRA:
-      description: "Outils infra transverses."
-      max_repos: 10
-    L2_COMPOSITION:
-      description: "Repos de composition et orchestration."
-      max_repos: 20
-    L2_PLATFORM:
+    L2-PLATFORM:
       description: "Plateformes et cadres d'execution."
       max_repos: 15
-    L3_EMERGENCE:
+    L3-CITIZENS:
       description: "Repos citoyens et d'emergence."
       max_repos: 30
-    L4_TOOLS:
+    L4-TOOLS:
       description: "Outils de developpement."
       max_repos: 50
-    L5_ARCHIVE:
+    L5-ARCHIVE:
       description: "Repos archives. Read-only."
       max_repos: 100
   global_rules:
@@ -60,7 +54,7 @@ capabilities:
       strates:
         L0_CANON:
           max_repos: 10
-        L4_TOOLS:
+        L4-TOOLS:
           max_repos: 50
       global_rules:
         - "TOPOS/topology.yaml est la SOT"

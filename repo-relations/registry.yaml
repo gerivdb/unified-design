@@ -164,7 +164,7 @@ layers:
     flows_count: 0
     status: draft
   - file: layers/L1-INFRA.yaml
-    layer: L1_CAUSALITY
+    layer: L1-INFRA
     repos_count: 6
     flows_count: 6
     status: draft
@@ -179,17 +179,17 @@ layers:
     flows_count: 2
     status: draft
   - file: layers/L4-TOOLS.yaml
-    layer: L4_TOOLS
+    layer: L4-TOOLS
     repos_count: 10
     flows_count: 8
     status: draft
   - file: layers/L5-ARCHIVE.yaml
-    layer: L5_ARCHIVE
+    layer: L5-ARCHIVE
     repos_count: 1
     flows_count: 0
     status: draft
   - file: layers/L6-WORK.yaml
-    layer: L6_WORK
+    layer: L6-WORK
     repos_count: 2
     flows_count: 0
     status: draft

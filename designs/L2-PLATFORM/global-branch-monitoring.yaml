@@ -11,7 +11,7 @@ version: "1.0.0"
 parent: unified-design
 inherits: []
 capabilities: []
-stratum: L2_PLATFORM
+stratum: L2-PLATFORM
 status: proposed
 intent_hash: 0xGLOBAL_BRANCH_MONITORING_20260808
 bridges: []

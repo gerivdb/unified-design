@@ -2,7 +2,7 @@ name: auto-dev
 version: 2.0.0
 status: active
 profile: RESEARCH
-layer: L2_PLATFORM
+layer: L2-PLATFORM
 intent_hash: 0xINTENT_AUTO_DEV_ECOSYSTEM_REUSE_20260927
 inherits:
   - fractal-engineering-strata

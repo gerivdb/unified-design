@@ -122,6 +122,107 @@ capabilities:
     trace_storage: sqlite+wal
     comparison_strategy: exact_trace_match
     pass_criteria: all_assertions_pass
+- port_id: m3-tree-deployment
+  description: Déploiement coordonné M3 TREE + M3 BRANCH avec vérification de cycle, preuve WAL et compatibilité LOOPX (L0-CANON)
+  consumers:
+  - GOVERNANCE-HUB
+  - LOOPX
+  - ENV3-repo
+  profile: STANDARD
+  parameters:
+    m3_branch_central: GOVERNANCE-HUB/m3-branch/TREE.md
+    cycle_check_algo: DFS
+    wal_hash_algorithm: SHA-256
+    loopx_engine: L3-CITIZENS/LOOPX
+    commit_isolated: true
+    proof_wal: WAL-0x243
+- port_id: skill-ontology
+  description: Design ontologique du Skill — unité d'automatisation réutilisable, traçable et versionnée ; interdiction des scripts inline quand un Skill existe (L4-TOOLS / gerivdb/SKILLS)
+  consumers:
+  - gerivdb/SKILLS
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    skill_registry: skills-index.json
+    skill_catalog: gerivdb/SKILLS/catalog/skills.index.yaml
+    skill_dir: gerivdb/SKILLS/skills/
+    skill_design: gerivdb/SKILLS/designs/skill-ontology/design.yaml
+    skill_spec: gerivdb/SKILLS/SPEC-SKILL-FORMAT.md
+    lifecycle: draft->active->superseded->archived
+    inline_script_forbidden: true
+    proof_wal: WAL-0x243
+- port_id: citizen-ontology
+  description: Design ontologique du Citizen — processus résident déclaratif, traçable et redémarrable ; interdiction des processus ad hoc quand un Citizen existe (L3-CITIZENS / gerivdb/CITIZENS)
+  consumers:
+  - gerivdb/CITIZENS
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    citizen_registry: vex.yaml
+    citizen_dir: gerivdb/CITIZENS/citizens/
+    citizen_design: gerivdb/CITIZENS/designs/citizen-ontology/design.yaml
+    citizen_spec: gerivdb/CITIZENS/CITIZENS.yaml
+    lifecycle: enrolled->active->superseded->archived
+    ad_hoc_process_forbidden: true
+    proof_wal: WAL-0x243
+- port_id: skill-citizen-ontology-base
+  description: Ontologie fondamentale des concepts Skill et Citizen — concepts et anticoncepts partagés (L0-CANON / gerivdb/ONTOLOGY)
+  consumers:
+  - gerivdb/ONTOLOGY
+  - gerivdb/SKILLS
+  - gerivdb/CITIZENS
+  - gerivdb/ENV3-repo
+  profile: STANDARD
+  parameters:
+    ontology_base_design: gerivdb/ONTOLOGY/designs/skill-citizen-ontology-base/design.yaml
+    concept_repo: gerivdb/ONTOLOGY
+    concept_strate: L0-CANON
+    proof_wal: WAL-0x243
+- port_id: engine-ontology
+  description: Ontologie fondamentale des engines — concept d'engine comme unité d'exécution déterministe, traçable et versionnée ; anticoncepts : engine orphelin, engine zombie, engine en double (L0-CANON / gerivdb/unified-design)
+  consumers:
+  - gerivdb/unified-design
+  - gerivdb/JEVX
+  - gerivdb/LOOPX
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    engine_design: gerivdb/unified-design/designs/engine-ontology/design.yaml
+    engine_registry: gerivdb/ENV3-repo/.kilocode/rules/
+    lifecycle: draft->active->superseded->archived
+    engine_zombie_forbidden: true
+    proof_wal: WAL-0x243
+- port_id: supreme-design
+  description: Design Suprême — design des designs qui coordonne tous les designs de l'écosystème ; format canonique, enregistrement dans le registre des designs, parcours par JEVX via intent_hash (L0-CANON / gerivdb/unified-design)
+  consumers:
+  - gerivdb/unified-design
+  - gerivdb/JEVX
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    supreme_design: gerivdb/unified-design/designs/supreme-design/design.yaml
+    design_registry: gerivdb/unified-design/designs/
+    jevx_traversable: true
+    intent_hash_indexed: true
+    proof_wal: WAL-0x243
+- port_id: jevx-supreme-engine
+  description: JEVX comme Engine Suprême de Parcours — indexe tous les designs par intent_hash, traverse les cross_references, livre tout design en O(1) avec preuve d'intégrité (L4-TOOLS / gerivdb/JEVX)
+  consumers:
+  - gerivdb/JEVX
+  - gerivdb/unified-design
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    jevx_engine_design: gerivdb/unified-design/designs/jevx-supreme-engine/design.yaml
+    jevx_index: intent_hash -> {chemin, strate, domaine, statut, cross_references}
+    jevx_complexity: O(1)
+    jevx_integrity_check: true
+    proof_wal: WAL-0x243
 design_rules:
 - name: no-circular-inheritance
   check: graph_is_acyclic
@@ -147,6 +248,9 @@ design_rules:
 - name: trace-replay-verification
   check: replay_assertions_pass
   description: Replay trace exacte contre code modifie + assertions SQL valident corrections
+- name: skill-citizen-prealable
+  check: skill_or_citizen_exists_before_inline
+  description: Interdiction des scripts inline et processus ad hoc quand un Skill ou Citizen existe pour le même besoin
 complexity_gates:
   cognitive_complexity: 15
   max_capabilities_per_design: 8

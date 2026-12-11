@@ -6,7 +6,7 @@ date: 2026-07-16
 title: "Interface Contract — Formalisation explicite des exports C pour FFI"
 intent_hash: 0xATOM_INTERFACE_CONTRACT_20260716
 status: approved
-strate: L1b
+strate: L1-INFRA
 ---
 
 # ATOM-005 — Interface Contract

@@ -41,12 +41,12 @@ Les repos suivants sont identifiés comme **structurants** (`memory_role`, rôle
 | HERMES | L0_CONSTITUTIONAL | orchestrator | SOT mémoire hiérarchique |
 | VOLTX | L0_CANON | conversational_memory | Vault Orchestrator Root |
 | BRAIN | L0_CANON | cognitive_memory | Couche IA, agents cognitifs |
-| TOPOS | L1b_INFRA | topology | Registre canonique ENV |
-| N243 | L4_TOOLS | memory_gate | Méta-orchestrateur ternaire |
+| TOPOS | L1-INFRA | topology | Registre canonique ENV |
+| N243 | L4-TOOLS | memory_gate | Méta-orchestrateur ternaire |
 | WAZAA | L3_CITIZENS | event_bus | Event bus |
 | VERSES | L4-TOOLS | ontological_memory | Ontologie / VERSES sync |
 | INFX | L4-TOOLS | toroidal_interface | Interface toroïdale |
-| TIMX | L2_PLATFORM | — | TIMeline Event eXtractor / Feature Store |
+| TIMX | L2-PLATFORM | — | TIMeline Event eXtractor / Feature Store |
 
 **Règle** : ces 13 repos doivent avoir **tous leurs flux documentés** dans `repo-relations/` avant tout autre repo de leur strate respective.
 
@@ -61,7 +61,7 @@ ARGUS est déclaré **indispensable** à l'écosystème car :
 - Il possède son propre `atoms_registry.yaml` et `SKILL.md`, démontrant sa maturité.
 
 **Décision** : ARGUS est ajouté à la SOT avec les attributs suivants :
-- `layer: L1_CAUSALITY`
+- `layer: L1-INFRA`
 - `status: ACTIVE`
 - `entity_type: REPO`
 - `role: Scanner/gap detector — détection GAP/GHOST/ORPHAN/DRIFT/COLLISION cross-repo`
@@ -269,7 +269,7 @@ structural_relations:
 
 ## 6. Critères d'acceptation
 
-- [ ] `ARGUS` est ajouté à `known_repositories.yaml` avec `layer: L1_CAUSALITY`, `status: ACTIVE`, `role`, `local_path` et `memory_role: ecosystem_scanner`.
+- [ ] `ARGUS` est ajouté à `known_repositories.yaml` avec `layer: L1-INFRA`, `status: ACTIVE`, `role`, `local_path` et `memory_role: ecosystem_scanner`.
 - [ ] Les 12 repos structurants listés en section 1.3 ont tous leurs flux documentés dans `repo-relations/flows/`.
 - [ ] Les 18 flux obligatoires listés en section 2.3 sont instanciés et validés.
 - [ ] `repo-relations/registry.yaml` existe et référence 100% des repos `ACTIVE` de `known_repositories.yaml`.

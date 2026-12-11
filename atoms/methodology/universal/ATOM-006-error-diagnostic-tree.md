@@ -6,7 +6,7 @@ date: 2026-07-16
 title: "Error Diagnostic Tree — Transformation des bugs en arbre de décision pour diagnostic"
 intent_hash: 0xATOM_ERROR_DIAGNOSTIC_TREE_20260716
 status: approved
-strate: L1b
+strate: L1-INFRA
 ---
 
 # ATOM-006 — Error Diagnostic Tree

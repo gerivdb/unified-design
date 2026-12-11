@@ -1,0 +1,62 @@
+---
+# entity-init-template.yaml — Template d'initialisation conforme au standard boot_verified
+# Couche : L0-CANON / unified-design
+# Version : 1.0.0
+# IntentHash : 0xENTITY_INIT_TEMPLATE_20261207
+
+version: "1.0.0"
+intent_hash: 0xENTITY_INIT_TEMPLATE_20261207
+date: "2026-12-07"
+status: draft
+ontological_term: entity.init.template
+
+# À remplir pour chaque nouvelle entité
+entity:
+  name: "{{ENTITY_NAME}}"
+  layer: "{{LAYER}}"            # ex: L0-CANON, L1-INFRA, L2-PLATFORM, L3-CITIZENS, L4-TOOLS
+  repo: "{{REPO}}"              # ex: gerivdb/unified-design
+  local_path: "D:\\DO\\WEB\\TOOLS\\{{LOCAL_PATH}}"
+
+triad:
+  manager:
+    declared: true
+    path: "D:\\DO\\WEB\\TOOLS\\L0-CANON\\GOVERNANCE-HUB\\manager_{{ENTITY_NAME}}.yaml"
+    role: "Pilote de l'entité, responsable du cycle de vie"
+  citizen:
+    declared: true
+    vex_file: "D:\\DO\\WEB\\TOOLS\\L3-CITIZENS\\VEX\\vex.yaml"
+    dax_table: "citizens"
+    auto_start: false
+    restart_policy: "on-failure"
+    max_restarts: 3
+    lock_file: "D:\\DO\\WEB\\TOOLS\\L3-CITIZENS\\VEX\\locks\\{{ENTITY_NAME}}.lock"
+    log_file: "D:\\DO\\WEB\\TOOLS\\L3-CITIZENS\\VEX\\logs\\{{ENTITY_NAME}}.log"
+  design_engineering:
+    declared: true
+    design_path: "D:\\DO\\WEB\\TOOLS\\L0-CANON\\unified-design\\designs\\{{ENTITY_NAME}}.md"
+    contract_path: "D:\\DO\\WEB\\TOOLS\\L0-CANON\\unified-design\\contracts\\{{ENTITY_NAME}}-contract.yaml"
+
+healthcheck:
+  required: true
+  type: "http"
+  endpoint: "http://127.0.0.1:{{HEALTHCHECK_PORT}}/health"
+  timeout_sec: 3
+  expected_status: 200
+  boot_verified: false
+
+activation:
+  gate: "entity-startup-validator/validate.py"
+  condition: "manager_declared AND citizen_declared AND design_linked AND healthcheck_ok"
+  status_transition: "pending -> active"
+
+proof:
+  dax_table: "proofs"
+  dax_db: "D:\\DO\\WEB\\TOOLS\\L1-INFRA\\DAX\\data\\skills_database.db"
+  required_fields:
+    - targetId
+    - sha256
+    - timestamp_utc
+    - skill
+    - citizen
+    - url_fragment
+  recording_mode: "synchronous_blocking"

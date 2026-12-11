@@ -12,7 +12,7 @@ consumers:
 name: Gateway Manager
 version: "1.0.0"
 status: active
-strate: L1_CAUSALITY
+strate: L1-INFRA
 type: gateway
 intent_hash: 0xGATEWAY_MANAGER_RUNNER_20260820
 description: >

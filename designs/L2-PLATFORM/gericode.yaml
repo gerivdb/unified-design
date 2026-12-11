@@ -32,7 +32,7 @@ capabilities:
     parameters:
       stratum_relay: STRATUM_RELAY.md
       lifecycle: ACTIVE
-stratum: L2_COMPOSITION
+stratum: L2-PLATFORM
 status: active
 profile: ACTIVE
 intent_hash: 0xGERICODE_DESIGN_20260715

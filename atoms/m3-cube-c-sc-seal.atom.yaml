@@ -1,0 +1,87 @@
+---
+name: m3-cube-c-sc-seal
+version: "1.0.0"
+type: atom
+stratum: L0-CANON
+level_transition: "N5->N6"
+gate_id: gate_N5_N6
+description: >
+  Atome M3 pour le scellement SYNGREP du cube CUBE-C.
+  Génère une preuve fraîche (hash SHA-256, timestamp UTC, registre AX,
+  commit Git Atomic) pour chaque niveau du cube.
+parameters:
+  gate_c: "gate_N5_N6"
+  stratum: "L0-CANON"
+  niveau: "N5"
+  moteur: "VOLTX"
+  domaine: "Scaling (pools, replicas, partitions, shards)"
+  cube: "CUBE-C"
+invariants:
+  - chaque_niveau_doit_avoir_son_trio_sx_sg_sc: true
+  - gate_c_valide_avant_cloture: true
+  - six_est_la_cloture_verticale: true
+  - sept_n_existe_pas: true
+references:
+  - CONCEPT-CHECK-GATE-CYCLE.md
+  - CONCEPT-MAPPING-L-N-METAENGINEERING.md
+  - SC_SEAL_UNIVERSEL_v1.md
+  - CUBE-C/README.md
+---
+
+# Atome M3 m3-cube-c-sc-seal — Scellement SYNGREP du cube CUBE-C
+
+## Rôle
+
+Sceller chaque niveau du cube CUBE-C avec le trio SYNGREP SX+SG+SC :
+- SX : sérialisation linéaire des cellules et faces du niveau (JSONL)
+- SG : graphe des dépendances entre les niveaux du cube
+- SC : scellement universel (hash SX + hash SG + timestamp UTC + preuve fraîche)
+
+## Prérequis
+
+- Atome M3 `m3-cube-c-homology` doit avoir été exécuté
+- Ontologie C : CONCEPT-CHECK-GATE-CYCLE.md
+- Mapping L↔N : CONCEPT-MAPPING-L-N-METAENGINEERING.md
+- Repo CUBE-C : gerivdb/CUBE-C (L0-CANON)
+- Repo SYNGREP : gerivdb/SYNGREP (L0-CANON)
+
+## Entrées
+
+| Paramètre | Type | Description |
+|-----------|------|-------------|
+| `niveau` | str | Niveau du cube (N0→N6) |
+| `domaine` | str | Domaine du niveau (Tables, Indexes, Transactions, etc.) |
+| `moteur` | str | Moteur temporel associé |
+
+## Sorties
+
+| Élément | Type | Description |
+|---------|------|-------------|
+| `fichier .sx` | fichier | Sérialisation linéaire du niveau |
+| `fichier .sg` | fichier | Graphe des dépendances du niveau |
+| `fichier .sc` | fichier | Scellement cryptographique du niveau |
+| `hash_sha256` | str | Empreinte du scellement |
+| `timestamp_utc` | str | Horodatage de création |
+
+## Preuve fraîche requise
+
+- Hash SHA-256 du fichier .sc généré
+- Timestamp UTC de création
+- Référence au registre AX
+- Lien vers le commit Git Atomic
+
+## Invariants
+
+- Chaque niveau doit avoir son trio SX+SG+SC complet
+- Le gate C gate_N6_closure doit être validé avant clôture
+- 6 est la clôture verticale, pas de N7
+
+## Exemple d'utilisation
+
+```python
+from syngrep_cube_a import sceller_niveau
+resultat = sceller_niveau(niveau_info, index)
+# resultat contient sx_hash, sg_hash, sc_hash, timestamp_utc
+```
+
+---

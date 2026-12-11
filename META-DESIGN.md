@@ -382,6 +382,15 @@ git push origin main
 | artifact-layers-auditor | 1.0.0 | Audit structure repos |
 | session-boot-citizen | 1.0.0 | Exécution BOOT/CLOSEOUT |
 
+### AGENTS.md enregistrés
+
+| AGENTS.md | Strate | Description |
+|---|---|---|
+| GOVERNANCE-HUB/AGENTS.md | L0-CANON | Contrat d'interface et contraintes matérielles du dépôt de gouvernance |
+| PIANO/AGENTS.md | L4-TOOLS | Contrat d'interface et contraintes matérielles du dépôt PIANO |
+| VEX/AGENTS.md | L3-CITIZENS | Contrat d'interface et contraintes matérielles du dépôt VEX |
+| KIX/AGENTS.md | L2-PLATFORM | Contrat d'interface et contraintes matérielles du dépôt KIX |
+
 ### Atoms L0-L3 (extraits)
 
 | Atom | Type | Description |

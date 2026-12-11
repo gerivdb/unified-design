@@ -198,10 +198,10 @@ class RiddlerCitizens:
         if fields.get('type') == 'ADR':
             return 'L1-INFRA'  # ADR = governance layer
         if 'pipeline' in fields.get('title', '').lower():
-            return 'L3_EMERGENCE'
+            return 'L3-CITIZENS'
         if 'sync' in fields.get('title', '').lower():
-            return 'L3_EMERGENCE'
-        return 'L4_TOOLS'
+            return 'L3-CITIZENS'
+        return 'L4-TOOLS'
 
     def _can_be_citizen(self, fields: Dict) -> bool:
         """Dtermine si un document peut devenir un citizen."""

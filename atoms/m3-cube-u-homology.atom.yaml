@@ -1,0 +1,74 @@
+---
+name: m3-cube-u-homology
+version: "1.0.0"
+type: atom
+stratum: L0-CANON
+level_transition: "N4->N5"
+gate_id: gate_N4_N5
+description: >
+  Atome M3 pour le calcul de l'homologie H⁰, H¹, H² du cube CUBE-U
+  par réduction GF(2) du complexe cubique.
+parameters:
+  gate_c: "gate_N4_N5"
+  stratum: "L0-CANON"
+  niveau: "N4"
+  moteur: "TALEX"
+  domaine: "Storage (pages, WAL, B-tree vs LSM)"
+  cube: "CUBE-U"
+invariants:
+  - nombres_de_betti_invariants_par_filtration: true
+  - h0_compte_composantes_connexes: true
+  - h1_compte_boucles: true
+  - h2_compte_vides_3d: true
+  - gate_c_valide_avant_utilisation: true
+references:
+  - CONCEPT-CHECK-GATE-CYCLE.md
+  - CONCEPT-MAPPING-L-N-METAENGINEERING.md
+  - CUBE-U/README.md
+---
+
+# Atome M3 m3-cube-u-homology — Homologie du cube CUBE-U
+
+## Rôle
+
+Calculer l'homologie H⁰ (composantes connexes), H¹ (boucles), H² (vides)
+du cube CUBE-U par réduction GF(2) du complexe cubique.
+
+## Prérequis
+
+- Atome M3 `m3-cube-u-filtration` doit avoir été exécuté
+- Ontologie C : CONCEPT-CHECK-GATE-CYCLE.md
+- Mapping L↔N : CONCEPT-MAPPING-L-N-METAENGINEERING.md
+- Repo CUBE-U : gerivdb/CUBE-U (L0-CANON)
+
+## Entrées
+
+| Paramètre | Type | Description |
+|-----------|------|-------------|
+| `filtration` | LowerStarFiltration | Filtration des cellules du cube |
+| `config` | GridConfig | Configuration de la grille |
+
+## Sorties
+
+| Élément | Type | Description |
+|---------|------|-------------|
+| `homology_groups` | dict | Groupes d'homologie H⁰, H¹, H² avec nombres de Betti |
+| `barcode` | list | Diagramme de persistance (barcode) |
+| `betti_numbers` | dict | Nombres de Betti β₀, β₁, β₂ |
+
+## Preuve fraîche requise
+
+- Hash SHA-256 des groupes d'homologie générés
+- Timestamp UTC de création
+- Référence au registre AX
+- Lien vers le commit Git Atomic
+
+## Invariants
+
+- Les nombres de Betti doivent être invariants par filtration
+- H⁰ doit compter les composantes connexes
+- H¹ doit compter les boucles
+- H² doit compter les vides 3D
+- Le gate C gate_N4_N5 doit être validé avant utilisation
+
+---

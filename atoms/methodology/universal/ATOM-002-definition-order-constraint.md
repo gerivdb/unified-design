@@ -6,7 +6,7 @@ date: 2026-07-16
 title: "Definition Order Constraint — Contrainte d'ordre de déclaration dans les compilateurs stricts"
 intent_hash: 0xATOM_DEFINITION_ORDER_CONSTRAINT_20260716
 status: approved
-strate: L1b
+strate: L1-INFRA
 ---
 
 # ATOM-002 — Definition Order Constraint

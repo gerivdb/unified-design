@@ -5,14 +5,14 @@ date: "2026-09-18"
 intent_hash: 0xPRD_MOC_CODEDB_E5620_DESIGN_20260918
 governance: gerivdb/REPO-STANDARDS
 status: approved
-strate: L0-CANONICAL
+strate: L0-CANON
 profil: TOOL
 rss_depth: 4
 ---
 
 # PRD-MOC-CODEDB-E5620-DESIGN — Design codeDB pour Xeon E5620
 
-**Repo** : `gerivdb/unified-design` (designs/codedb-e5620) | **Strate** : L0-CANONICAL | **Profil** : TOOL  
+**Repo** : `gerivdb/unified-design` (designs/codedb-e5620) | **Strate** : L0-CANON | **Profil** : TOOL  
 **Rôle** : Document d’intégration du design codeDB-E5620 dans l’écosystème HERMES/FLEX/INFX  
 **Source** : `design.yaml` + audit cross-repo 2026-09-18
 
@@ -132,7 +132,7 @@ constraints:
 
 ---
 
-*PRD-MOC-CODEDB-E5620-DESIGN — Profil TOOL, Strate L0-CANONICAL, RSS Depth 4*
+*PRD-MOC-CODEDB-E5620-DESIGN — Profil TOOL, Strate L0-CANON, RSS Depth 4*
 
 ## Proof-of-Life
 - [x] 2026-09-18T19:12:00+02:00 — PRD-MOC créé : design codeDB-E5620

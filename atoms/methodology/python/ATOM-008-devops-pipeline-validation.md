@@ -6,7 +6,7 @@ date: 2026-07-17
 title: "DevOps Pipeline Validation — Validation des pipelines CI/CD cross-repo"
 intent_hash: 0xATOM_DEVOPS_PIPELINE_VALIDATION_20260717
 status: proposed
-strate: L1b
+strate: L1-INFRA
 lang: yaml
 ---
 

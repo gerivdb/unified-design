@@ -10,7 +10,7 @@ status: active
 ## Ontologie
 
 - repo: gerivdb/CTULU
-- layer: L3_EMERGENCE
+- layer: L3-CITIZENS
 - status: ACTIVE
 
 ## Contrat

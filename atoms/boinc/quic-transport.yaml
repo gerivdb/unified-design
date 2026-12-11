@@ -13,7 +13,7 @@ atom:
     Transport reseau QUIC avec protocole Noise pour communication P2P chiffree.
     Fallback TCP desactive par defaut (mode BDCP).
   intent_hash: "0xATOM_QUIC_TRANSPORT_20260726"
-  layer: L1_CAUSALITY
+  layer: L1-INFRA
   governance: BOUNC-ADR-0022
 
 parameters:
