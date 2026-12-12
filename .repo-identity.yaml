@@ -6,6 +6,8 @@ remote: https://github.com/gerivdb/unified-design.git
 entity_type: REPO
 status: active
 strate: L0-CANON
+stratum: L0-CANON
+version: "1.0.0"
 layer: N+4
 owner: L0-CANON
 author: gerivdb
