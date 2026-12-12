@@ -1,13 +1,18 @@
--
+---
 name: rlm-243-laplace-optimization
+version: 1.0.0
+status: proposed
+layer: L0
+description: rlm-243-laplace-optimization
+consumers:
+
 description: "rlm-243-laplace-optimization"
 version: "1.0.0"
 parent: unified-design
 inherits: []
 capabilities: []
-stratum: L2_PLATFORM
+stratum: L2-PLATFORM
 status: proposed
 intent_hash: 0xDESIGN_RLM243_LAPLACE_OPTIMIZATION_20260808
 bridges: []
 consumers: []
----

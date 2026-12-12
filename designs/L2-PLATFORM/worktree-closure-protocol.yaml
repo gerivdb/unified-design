@@ -1,13 +1,18 @@
--
+---
 name: worktree-closure-protocol
+version: 1.0.0
+status: proposed
+layer: L0
+description: "Worktree Closure Protocol"
+consumers:
+
 description: "Worktree Closure Protocol"
 version: "1.0.0"
 parent: unified-design
 inherits: []
 capabilities: []
-stratum: L2_PLATFORM
+stratum: L2-PLATFORM
 status: proposed
 intent_hash: 0xWORKTREE_CLOSURE_PROTOCOL_20260809
 bridges: []
 consumers: []
----

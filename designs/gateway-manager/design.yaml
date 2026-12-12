@@ -1,8 +1,18 @@
 ---
+name: "Gateway Manager"
+version: 1.0.0
+status: active
+layer: L0
+description: "Gateway Manager — Passerelle BDCP-CORE du metacluster. Clapet 18000, routage reseau, anonymat.
+"
+consumers:
+  - bootstrap
+  - kix
+
 name: Gateway Manager
 version: "1.0.0"
 status: active
-strate: L1_CAUSALITY
+strate: L1-INFRA
 type: gateway
 intent_hash: 0xGATEWAY_MANAGER_RUNNER_20260820
 description: >

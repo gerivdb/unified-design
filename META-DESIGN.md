@@ -382,6 +382,15 @@ git push origin main
 | artifact-layers-auditor | 1.0.0 | Audit structure repos |
 | session-boot-citizen | 1.0.0 | Exécution BOOT/CLOSEOUT |
 
+### AGENTS.md enregistrés
+
+| AGENTS.md | Strate | Description |
+|---|---|---|
+| GOVERNANCE-HUB/AGENTS.md | L0-CANON | Contrat d'interface et contraintes matérielles du dépôt de gouvernance |
+| PIANO/AGENTS.md | L4-TOOLS | Contrat d'interface et contraintes matérielles du dépôt PIANO |
+| VEX/AGENTS.md | L3-CITIZENS | Contrat d'interface et contraintes matérielles du dépôt VEX |
+| KIX/AGENTS.md | L2-PLATFORM | Contrat d'interface et contraintes matérielles du dépôt KIX |
+
 ### Atoms L0-L3 (extraits)
 
 | Atom | Type | Description |
@@ -555,3 +564,13 @@ RSR est verifie par check-prd-structure.ps1 (croisement artefacts x roles).
 - inter-repo-migration
 - limbo-governance
 - recovery-tooling-governance
+
+---
+
+## Référence — Repo Identity Schema (2026-09-27)
+
+- **Schéma** : schemas/REPO_IDENTITY_v1.yaml
+- **IntentHash** : 0xHERMES_REPO_IDENTITY_SCHEMA_20260927
+- **Enum** : primitives/repo-identity-enum.yaml
+- **Règle** : tout repo actif doit avoir un .repo-identity.yaml conforme à REPO_IDENTITY_v1.
+- **Validation** : registry_sync_checker.py vérifie la cohérence .repo-identity.yaml ↔ known_repositories.yaml ↔ TOPOS/registry/repos.json.

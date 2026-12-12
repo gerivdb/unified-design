@@ -13,7 +13,7 @@ atom:
     Orchestration des taches BOINC distribuees via KIVA-CLI broker local.
     KIVA-CLI gere le WAL, la validation souveraine (ADR-024), et le rollback.
   intent_hash: "0xATOM_BOINC_KIVA_ORCHESTRATION_20260726"
-  layer: L2_COMPOSITION
+  layer: L2-PLATFORM
   governance: BOUNC-ADR-0022
 
 parameters:

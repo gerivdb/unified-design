@@ -48,11 +48,11 @@ STRATE_ENFORCEMENT = {
         "ci": "full", "branch_protection": "status-checks-only", "hooks": "full",
         "rss_lint": "all-checks", "vyoa": "full", "brgs": "naming-only"
     },
-    "L4_TOOLS": {
+    "L4-TOOLS": {
         "ci": "hooks-only", "branch_protection": "status-checks-only", "hooks": "minimal",
         "rss_lint": "profile-only", "vyoa": "commit-only", "brgs": "none"
     },
-    "L5_ARCHIVE": {
+    "L5-ARCHIVE": {
         "ci": "none", "branch_protection": "none", "hooks": "none",
         "rss_lint": "none", "vyoa": "none", "brgs": "none"
     },
@@ -82,7 +82,7 @@ FORK_SOURCES = {
 }
 
 def get_layer(repo: dict) -> str:
-    return repo.get("layer") or repo.get("strate") or "L4_TOOLS"
+    return repo.get("layer") or repo.get("strate") or "L4-TOOLS"
 
 def is_external(repo: dict) -> bool:
     name = repo.get("name", "")
@@ -100,7 +100,7 @@ def get_enforcement_mode(layer: str, is_ext: bool) -> dict:
             "ci": "none", "branch_protection": "none", "hooks": "none",
             "rss_lint": "none", "vyoa": "none", "brgs": "none"
         }
-    return STRATE_ENFORCEMENT.get(layer, STRATE_ENFORCEMENT["L4_TOOLS"])
+    return STRATE_ENFORCEMENT.get(layer, STRATE_ENFORCEMENT["L4-TOOLS"])
 
 def main():
     # Backup

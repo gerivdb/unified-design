@@ -10,7 +10,7 @@ triade:
   name: "Triade Cognitive L4"
   version: "1.0.0"
   description: "Orchestration integree PIANO + SPIDX + LLUX pour inference LLM locale"
-  stratum: L4_TOOLS
+  stratum: L4-TOOLS
   repos:
     - "L4-TOOLS/PIANO"
     - "L4-TOOLS/SPIDX"

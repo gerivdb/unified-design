@@ -15,7 +15,7 @@ atom:
     Protocole obligatoire que tout agent HITL doit suivre avant toute action mutante.
     Derive de l'analyse post-mortem de la session 2026-07-26 (6 erreurs recurrentes).
   intent_hash: "0xATOM_HITL_SESSION_PROTOCOL_20260726"
-  layer: L1_CAUSALITY
+  layer: L1-INFRA
   governance: ADR-030
 
 parameters:

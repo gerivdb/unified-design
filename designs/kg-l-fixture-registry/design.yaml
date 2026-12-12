@@ -1,6 +1,9 @@
+---
 name: kg-l-fixture-registry
 version: 1.0.0
 status: draft
+layer: L0
+description: "Single source of truth for cross-repo fixtures. Fixtures.yaml as canonical registry with checksums, generators, consumers, and pre-push validation."
 profile: STANDARD
 consumers: []
 
@@ -64,15 +67,15 @@ pre_push_hook:
 # Verification Logic
 verification:
   steps:
-    1. "Parse fixtures.yaml"
-    2. "For each fixture:"
-       - "Resolve path (relative to repo root)"
-       - "Check file exists"
-       - "Compute sha256, compare to registry"
-       - "Verify generator script exists and is executable"
-       - "For each consumer: verify repo exists locally (optional)"
-    3. "Report: OK / MISMATCH (path missing / checksum drift / generator missing)"
-    4. "If --fix: update checksum in fixtures.yaml"
+    - "Parse fixtures.yaml"
+    - "For each fixture:"
+    - "Resolve path (relative to repo root)"
+    - "Check file exists"
+    - "Compute sha256, compare to registry"
+    - "Verify generator script exists and is executable"
+    - "For each consumer: verify repo exists locally (optional)"
+    - "Report: OK / MISMATCH (path missing / checksum drift / generator missing)"
+    - "If --fix: update checksum in fixtures.yaml"
 
 # Fixture Lifecycle
 lifecycle:
@@ -95,19 +98,19 @@ cross_repo:
   generators:
     - repo: PIANO
       scripts:
-        - "scripts/export_q40_fixtures.py → q40_block.bin + q40_summary.json"
-        - "scripts/export_q243.py → q243_runnable.q243 + summary"
-    consumers:
-      - repo: LLUX
-        components:
-          - "q243_loader.zig:dequantizeTensor (uses q40_block.bin)"
-          - "q243_loader.zig:loadAuto (uses q243_runnable.q243)"
-      - repo: CTULU
-        components:
-          - "tools/benchmark_q243.py (uses q40_block.bin)"
+        - "scripts/export_q40_fixtures.py -> q40_block.bin + q40_summary.json"
+        - "scripts/export_q243.py -> q243_runnable.q243 + summary"
+  consumers:
+    - repo: LLUX
+      components:
+        - "q243_loader.zig:dequantizeTensor (uses q40_block.bin)"
+        - "q243_loader.zig:loadAuto (uses q243_runnable.q243)"
+    - repo: CTULU
+      components:
+        - "tools/benchmark_q243.py (uses q40_block.bin)"
   sync_protocol:
-    - "Generator repo updates fixture → updates fixtures.yaml with new checksum/version"
-    - "Consumer repos pull fixtures.yaml → pre-push validates → auto-adapt if --fix"
+    - "Generator repo updates fixture -> updates fixtures.yaml with new checksum/version"
+    - "Consumer repos pull fixtures.yaml -> pre-push validates -> auto-adapt if --fix"
 
 # Tests
 tests:

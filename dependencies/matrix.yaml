@@ -8,7 +8,7 @@ description: "Matrice de dependances complete entre composants de l'ecosysteme g
 
 # Matrice de dependances - Composants principaux
 
-## LLUX (L3_EMERGENCE)
+## LLUX (L3-CITIZENS)
 depends_on:
   - TRIX: runtime_isolation
   - GATEWAY-MANAGER: routing_unifie
@@ -22,7 +22,7 @@ provides_to:
   - ARGUS: gap_analysis
   - KiloCode: user_interface
 
-## TRIX (L4_TOOLS)
+## TRIX (L4-TOOLS)
 depends_on:
   - LLUX: backend_gere
 provides_to:
@@ -30,7 +30,7 @@ provides_to:
   - PIANO: lifecycle_management
   - RLM-DEPLOY: deployment_automation
 
-## GATEWAY-MANAGER (L1_CAUSALITY)
+## GATEWAY-MANAGER (L1-INFRA)
 depends_on:
   - TRIX: llux_backend
   - LLUX: local_backend
@@ -44,7 +44,7 @@ provides_to:
   - KiloCode: unified_routing
   - all_clients: mcp_endpoints
 
-## PIANO (L4_TOOLS / L2_COMPOSITION)
+## PIANO (L4-TOOLS / L2-PLATFORM)
 depends_on:
   - LLUX: llm_inference
   - SPIDX: semantic_indexing
@@ -53,7 +53,7 @@ provides_to:
   - GATEWAY-MANAGER: advanced_orchestration
   - RLM: release_orchestration
 
-## SPIDX (L4_TOOLS / L1_INFRA)
+## SPIDX (L4-TOOLS / L1-INFRA)
 depends_on:
   - LLUX: embeddings_generation
   - KG-SPIDX: knowledge_graph
@@ -63,7 +63,7 @@ provides_to:
   - ARGUS: analysis
   - RLM-METRICS: metrics
 
-## RLM (L2_COMPOSITION - 8 modules)
+## RLM (L2-PLATFORM - 8 modules)
 depends_on:
   - KIX: orchestration
   - TRIX: deployment
@@ -74,7 +74,7 @@ provides_to:
   - all_repos: release_lifecycle
   - KIX: pipeline_execution
 
-## KIX (L2_COMPOSITION)
+## KIX (L2-PLATFORM)
 depends_on:
   - RLM: modules_rlm
   - TIMX: feature_store
@@ -83,7 +83,7 @@ provides_to:
   - KiloCode: runner_orchestration
   - KIX_CLI: cli_execution
 
-## TIMX (L2_COMPOSITION)
+## TIMX (L2-PLATFORM)
 depends_on:
   - LLUX: embeddings
   - TLM: ternary_logic
@@ -91,7 +91,7 @@ provides_to:
   - KIX: feature_storage
   - RLM: feature_serving
 
-## VERSES (L2_COMPOSITION)
+## VERSES (L2-PLATFORM)
 depends_on:
   - LLUX: inference
   - SPIDX: indexing
@@ -99,18 +99,18 @@ provides_to:
   - KIX: query_resolution
   - RLM: semantic_search
 
-## ARGUS (L3_EMERGENCE)
+## ARGUS (L3-CITIZENS)
 depends_on:
   - LLUX: analysis
 provides_to:
   - RLM: gap_detection
 
-## FLUENCE (L1_INFRA / L3_EMERGENCE)
+## FLUENCE (L1-INFRA / L3-CITIZENS)
 depends_on: []
 provides_to:
   - KIX: agent_orchestration
 
-## KiloCode (L0_CANONICAL)
+## KiloCode (L0-CANON)
 depends_on:
   - GATEWAY-MANAGER: llm_routing
   - KIX: orchestration
@@ -120,14 +120,14 @@ provides_to: []
 
 # Matrice par strate
 
-## L0_CANONICAL -> L1_CAUSALITY
+## L0-CANON -> L1-INFRA
 - KiloCode -> GATEWAY-MANAGER
 - GOVERNANCE-HUB -> FLUENCE, KIVA, TOPOS, TQL
 - ONTOLOGY -> SPIDX, KG-SPIDX
 - BRAIN -> FLUENCE, ECOS-CLI
 - unified-design -> conventions partagees
 
-## L1_CAUSALITY -> L2_COMPOSITION
+## L1-INFRA -> L2-PLATFORM
 - GATEWAY-MANAGER -> RLM, KIX, PIANO
 - FLUENCE -> KIX
 - SPIDX -> VERSES, RLM-METRICS
@@ -135,14 +135,14 @@ provides_to: []
 - TQL -> VERSES
 - ECOS-CLI -> RLM, KIX
 
-## L2_COMPOSITION -> L3_EMERGENCE
+## L2-PLATFORM -> L3-CITIZENS
 - RLM -> LLUX, ARGUS
 - KIX -> LLUX, ROOTX, TLM
 - TIMX -> LLUX, TLM
 - VERSES -> LLUX, SPIDX
 - PIANO -> LLUX, SPIDX
 
-## L3_EMERGENCE -> L4_TOOLS
+## L3-CITIZENS -> L4-TOOLS
 - LLUX -> TRIX, PIANO, SPIDX
 - ROOTX -> TLM-LANG
 - TLM -> TLM-LANG, FLUENCE
@@ -158,7 +158,7 @@ provides_to: []
 - BATVERSE -> CTULU
 - RACINES -> ROOTX
 
-## L4_TOOLS -> L5_ARCHIVE
+## L4-TOOLS -> L5-ARCHIVE
 - TRIX -> archive benchmarks
 - PIANO -> archive versions
 - SPIDX -> archive indexes
@@ -267,3 +267,4 @@ provides_to: []
 - Deploiement RLM: < 10min
 - Rollback: < 2min
 - Incident L1 response: < 5min
+

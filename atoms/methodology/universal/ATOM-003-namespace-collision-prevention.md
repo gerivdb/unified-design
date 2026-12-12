@@ -6,7 +6,7 @@ date: 2026-07-16
 title: "Namespace Collision Prevention — Stratégie de préfixage pour éviter les collisions de noms"
 intent_hash: 0xATOM_NAMESPACE_COLLISION_PREVENTION_20260716
 status: approved
-strate: L1b
+strate: L1-INFRA
 ---
 
 # ATOM-003 — Namespace Collision Prevention

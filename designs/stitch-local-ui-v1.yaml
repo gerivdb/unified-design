@@ -1,0 +1,18 @@
+name: stitch-local-ui-v1
+version: 1.0.0
+strate: L0-CANON
+profile: UI_GENERATION
+status: ACTIVE
+intent_hash: 0xSTITCH_LOCAL_UI_V1_20261119
+description: Design de référence pour la génération d'UI souveraine multi-écrans.
+constraints:
+  - cpu_only: true
+  - zero_external_dependencies: true
+  - max_latency_ms: 45
+components:
+  - name: dashboard
+    type: container
+    layout: grid
+  - name: metrics_panel
+    type: widget
+    data_source: local_mvp

@@ -20,7 +20,7 @@ phase_e:
     source: D:/DO/WEB/TOOLS/L2-PLATFORM/GeriCode
     target: D:/DO/WEB/TOOLS/L3-CITIZENS/GeriCode/refactored
     type: full_refactor
-    stratum_update: L2_COMPOSITION -> L3_CITIZENS
+    stratum_update: L2-PLATFORM -> L3-CITIZENS
     modules:
       - bat-family-chat
       - ecos-cli-bridge
@@ -93,7 +93,7 @@ ontology_fill_schema:
       phase: "E"
       
     - concept: "gericode_stratum"
-      source: "L2_COMPOSITION"
+      source: "L2-PLATFORM"
       target: "L3_CITIZENS"
       type: "stratum_update"
       validation: "design.yaml"

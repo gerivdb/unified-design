@@ -13,7 +13,7 @@ atom:
     Pont de traduction bidirectionnelle entre concepts BOINC (projet, tache, shard)
     et ontologie ECOS (repos, strates, intent_hash, phi-CPS).
   intent_hash: "0xATOM_BOINC_ONTOLOGY_BRIDGE_20260726"
-  layer: L2_COMPOSITION
+  layer: L2-PLATFORM
   governance: BOUNC-ADR-0022
 
 parameters:

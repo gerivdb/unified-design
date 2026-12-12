@@ -13,7 +13,7 @@ atom:
     Compilation distribuee d'IR ternaire (base-243) via KEEL-CORE.
     Validation phi-CPS automatique, output base243 blob pour execution P2P.
   intent_hash: "0xATOM_BOINC_KEEL_COMPILATION_20260726"
-  layer: L2_COMPOSITION
+  layer: L2-PLATFORM
   governance: BOUNC-ADR-0022
 
 parameters:

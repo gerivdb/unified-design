@@ -5,19 +5,28 @@ inherits: []
 capabilities:
 - port_id: latency-bound
   description: Le design impose une limite de latence
-  consumers: []
+  consumers:
+  - KIX
+  - TRIX
+  - CTULU
   profile: STANDARD
   parameters:
     max_latency_ms: 10
 - port_id: power-capped
   description: Le design impose une limite de puissance
-  consumers: []
+  consumers:
+  - KIX
+  - TRIX
+  - CTULU
   profile: STANDARD
   parameters:
     max_power_w: 150
 - port_id: attention-mechanism
   description: Mecanisme d'attention universelle inspire d'UAE
-  consumers: []
+  consumers:
+  - TALEX
+  - NEXUS
+  - KIX
   profile: STANDARD
   parameters:
     scaling_factor: 1/sqrt(d)
@@ -26,14 +35,22 @@ capabilities:
 - port_id: symbol-retrieval
   description: Recuperation symboles via MCP au lieu lecture fichiers complets (L3
     Serena)
-  consumers: []
+  consumers:
+  - KIVA-CLI
+  - ECOS-CLI
+  - ARGUS
+  - NEXUS
   profile: STANDARD
   parameters:
     max_symbols_per_call: 50
     context_savings_tokens: 16000
 - port_id: worktree-isolation
   description: Isolation physique agents via git worktree avec dry-run pre-merge (G2)
-  consumers: []
+  consumers:
+  - KIVA-CLI
+  - ECOS-CLI
+  - LOOPX
+  - NEXUS
   profile: STANDARD
   parameters:
     dry_run_enabled: true
@@ -43,7 +60,11 @@ capabilities:
 - port_id: beads-sql-memory
   description: Memoire SQL versionnee (SQLite+WAL) - graphe insights + compression
     70% (L1 Beads)
-  consumers: []
+  consumers:
+  - KIVA-CLI
+  - ECOS-CLI
+  - LOOPX
+  - NEXUS
   profile: STANDARD
   parameters:
     compression_ratio: 0.7
@@ -56,7 +77,11 @@ capabilities:
 - port_id: exit-interceptor
   description: Stop hook bloquant exit agent + validation cross-model avant liberation
     (L5)
-  consumers: []
+  consumers:
+  - KIVA-CLI
+  - ECOS-CLI
+  - LOOPX
+  - NEXUS
   profile: STANDARD
   parameters:
     block_on_exit: true
@@ -67,7 +92,13 @@ capabilities:
 - port_id: tdd-airain-law
   description: No Test No Code - suppression code prod sans test echoue prealable
     (L4 Superpowers)
-  consumers: []
+  consumers:
+  - KIVA-CLI
+  - ECOS-CLI
+  - ARGUS
+  - CTULU
+  - LOOPX
+  - NEXUS
   profile: STANDARD
   parameters:
     enforce_test_first: true
@@ -78,7 +109,11 @@ capabilities:
 - port_id: trace-replay-proof
   description: Preuve par re-execution trace - capture + replay + assertions SQL (L6
     Workshop)
-  consumers: []
+  consumers:
+  - KIVA-CLI
+  - ECOS-CLI
+  - VOLTX
+  - NEXUS
   profile: STANDARD
   parameters:
     capture_mode: full_trace
@@ -87,6 +122,107 @@ capabilities:
     trace_storage: sqlite+wal
     comparison_strategy: exact_trace_match
     pass_criteria: all_assertions_pass
+- port_id: m3-tree-deployment
+  description: Déploiement coordonné M3 TREE + M3 BRANCH avec vérification de cycle, preuve WAL et compatibilité LOOPX (L0-CANON)
+  consumers:
+  - GOVERNANCE-HUB
+  - LOOPX
+  - ENV3-repo
+  profile: STANDARD
+  parameters:
+    m3_branch_central: GOVERNANCE-HUB/m3-branch/TREE.md
+    cycle_check_algo: DFS
+    wal_hash_algorithm: SHA-256
+    loopx_engine: L3-CITIZENS/LOOPX
+    commit_isolated: true
+    proof_wal: WAL-0x243
+- port_id: skill-ontology
+  description: Design ontologique du Skill — unité d'automatisation réutilisable, traçable et versionnée ; interdiction des scripts inline quand un Skill existe (L4-TOOLS / gerivdb/SKILLS)
+  consumers:
+  - gerivdb/SKILLS
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    skill_registry: skills-index.json
+    skill_catalog: gerivdb/SKILLS/catalog/skills.index.yaml
+    skill_dir: gerivdb/SKILLS/skills/
+    skill_design: gerivdb/SKILLS/designs/skill-ontology/design.yaml
+    skill_spec: gerivdb/SKILLS/SPEC-SKILL-FORMAT.md
+    lifecycle: draft->active->superseded->archived
+    inline_script_forbidden: true
+    proof_wal: WAL-0x243
+- port_id: citizen-ontology
+  description: Design ontologique du Citizen — processus résident déclaratif, traçable et redémarrable ; interdiction des processus ad hoc quand un Citizen existe (L3-CITIZENS / gerivdb/CITIZENS)
+  consumers:
+  - gerivdb/CITIZENS
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    citizen_registry: vex.yaml
+    citizen_dir: gerivdb/CITIZENS/citizens/
+    citizen_design: gerivdb/CITIZENS/designs/citizen-ontology/design.yaml
+    citizen_spec: gerivdb/CITIZENS/CITIZENS.yaml
+    lifecycle: enrolled->active->superseded->archived
+    ad_hoc_process_forbidden: true
+    proof_wal: WAL-0x243
+- port_id: skill-citizen-ontology-base
+  description: Ontologie fondamentale des concepts Skill et Citizen — concepts et anticoncepts partagés (L0-CANON / gerivdb/ONTOLOGY)
+  consumers:
+  - gerivdb/ONTOLOGY
+  - gerivdb/SKILLS
+  - gerivdb/CITIZENS
+  - gerivdb/ENV3-repo
+  profile: STANDARD
+  parameters:
+    ontology_base_design: gerivdb/ONTOLOGY/designs/skill-citizen-ontology-base/design.yaml
+    concept_repo: gerivdb/ONTOLOGY
+    concept_strate: L0-CANON
+    proof_wal: WAL-0x243
+- port_id: engine-ontology
+  description: Ontologie fondamentale des engines — concept d'engine comme unité d'exécution déterministe, traçable et versionnée ; anticoncepts : engine orphelin, engine zombie, engine en double (L0-CANON / gerivdb/unified-design)
+  consumers:
+  - gerivdb/unified-design
+  - gerivdb/JEVX
+  - gerivdb/LOOPX
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    engine_design: gerivdb/unified-design/designs/engine-ontology/design.yaml
+    engine_registry: gerivdb/ENV3-repo/.kilocode/rules/
+    lifecycle: draft->active->superseded->archived
+    engine_zombie_forbidden: true
+    proof_wal: WAL-0x243
+- port_id: supreme-design
+  description: Design Suprême — design des designs qui coordonne tous les designs de l'écosystème ; format canonique, enregistrement dans le registre des designs, parcours par JEVX via intent_hash (L0-CANON / gerivdb/unified-design)
+  consumers:
+  - gerivdb/unified-design
+  - gerivdb/JEVX
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    supreme_design: gerivdb/unified-design/designs/supreme-design/design.yaml
+    design_registry: gerivdb/unified-design/designs/
+    jevx_traversable: true
+    intent_hash_indexed: true
+    proof_wal: WAL-0x243
+- port_id: jevx-supreme-engine
+  description: JEVX comme Engine Suprême de Parcours — indexe tous les designs par intent_hash, traverse les cross_references, livre tout design en O(1) avec preuve d'intégrité (L4-TOOLS / gerivdb/JEVX)
+  consumers:
+  - gerivdb/JEVX
+  - gerivdb/unified-design
+  - gerivdb/ENV3-repo
+  - gerivdb/GOVERNANCE-HUB
+  profile: STANDARD
+  parameters:
+    jevx_engine_design: gerivdb/unified-design/designs/jevx-supreme-engine/design.yaml
+    jevx_index: intent_hash -> {chemin, strate, domaine, statut, cross_references}
+    jevx_complexity: O(1)
+    jevx_integrity_check: true
+    proof_wal: WAL-0x243
 design_rules:
 - name: no-circular-inheritance
   check: graph_is_acyclic
@@ -112,6 +248,9 @@ design_rules:
 - name: trace-replay-verification
   check: replay_assertions_pass
   description: Replay trace exacte contre code modifie + assertions SQL valident corrections
+- name: skill-citizen-prealable
+  check: skill_or_citizen_exists_before_inline
+  description: Interdiction des scripts inline et processus ad hoc quand un Skill ou Citizen existe pour le même besoin
 complexity_gates:
   cognitive_complexity: 15
   max_capabilities_per_design: 8
@@ -280,6 +419,12 @@ designs:
   intent_hash: 0xDESIGN_META_KG_ENGINE_20260916
   consumers: []
   profile: DRAFT
+- name: kg-causal-integration-pattern
+  path: designs/kg-causal-integration-pattern/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_KG_CAUSAL_INTEGRATION_PATTERN_20260921
+  consumers: []
+  profile: ACTIVE
 - name: deterministic-execution-log-clipping
   path: atoms/ATOM-DETERMINISTIC-EXECUTION-LOG-CLIPPING.md
   version: 1.0.0
@@ -326,6 +471,12 @@ designs:
   path: designs/ecosystem-meta-coherence/design.yaml
   version: 1.0.0
   intent_hash: 0xDESIGN_ECOSYSTEM_META_COHERENCE_20260920
+  consumers: []
+  profile: ACTIVE
+- name: meta-design-self-healing
+  path: designs/meta-design-self-healing/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_META_DESIGN_SELF_HEALING_20260921
   consumers: []
   profile: ACTIVE
 - name: jevx
@@ -424,6 +575,130 @@ designs:
   intent_hash: 0xDESIGN_SAFE_ACTION_GATE_20260921
   consumers: []
   profile: ACTIVE
+- name: ecosystem-meta-coherence-gate
+  path: designs/ecosystem-meta-coherence-gate/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_ECOSYSTEM_META_COHERENCE_GATE_20260921
+  consumers: []
+  profile: ACTIVE
+- name: talex-friction-analyzer
+  path: designs/talex-friction-analyzer/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_TALEX_FRICTION_ANALYZER_20260922
+  consumers: []
+  profile: ACTIVE
+- name: integration-framework
+  path: designs/integration-framework/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_INTEGRATION_FRAMEWORK_20260928
+  consumers: []
+  profile: ACTIVE
+- name: documentation-technique
+  path: designs/documentation-technique/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_DOC_TECH_20261117
+  consumers: []
+  profile: STANDARD
+- name: documentation-universitaire
+  path: designs/documentation-universitaire/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_DOC_UNIV_20261117
+  consumers: []
+  profile: STANDARD
+- name: topologie-roles-repartition
+  path: designs/topologie-roles-repartition/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_TOPO_ROLES_20261117
+  consumers: []
+  profile: STANDARD
+- name: documentation-sync-gate
+  path: designs/documentation-sync-gate/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_DOC_SYNC_GATE_20261117
+  consumers: []
+  profile: STANDARD
+- name: documentation-ragx-integration
+  path: designs/documentation-ragx-integration/design.yaml
+  version: 1.0.0
+  intent_hash: 0xDESIGN_DOC_RAGX_INTEGRATION_20261117
+  consumers: []
+  profile: STANDARD
+skills:
+  - name: doc-metadata-auditor
+    path: skills/doc-metadata-auditor/SKILL.md
+    version: 1.0.0
+    intent_hash: 0xSKILL_DOC_METADATA_AUDITOR_20261117
+    consumers: []
+    profile: STANDARD
+  - name: doc-structure-creator
+    path: skills/doc-structure-creator/SKILL.md
+    version: 1.0.0
+    intent_hash: 0xSKILL_DOC_STRUCTURE_CREATOR_20261117
+    consumers: []
+    profile: STANDARD
+  - name: ki-injector
+    path: skills/ki-injector/SKILL.md
+    version: 1.0.0
+    intent_hash: 0xSKILL_KI_INJECTOR_20261117
+    consumers: []
+    profile: STANDARD
+  - name: browser-version-gate
+    path: skills/browser-version-gate/SKILL.md
+    version: 1.0.0
+    intent_hash: 0xSKILL_BROWSER_VERSION_GATE_20261117
+    consumers: []
+    profile: STANDARD
+  - name: repo-push-manager
+    path: skills/repo-push-manager/SKILL.md
+    version: 1.0.0
+    intent_hash: 0xSKILL_REPO_PUSH_MANAGER_20261117
+    consumers: []
+    profile: STANDARD
+citizens:
+  - name: doc-metadata-auditor
+    path: citizens/doc-metadata-auditor/citizen.yaml
+    version: 1.0.0
+    intent_hash: 0xCITIZEN_DOC_METADATA_AUDITOR_20261117
+    consumers: []
+    profile: STANDARD
+  - name: ki-sync
+    path: citizens/ki-sync/citizen.yaml
+    version: 1.0.0
+    intent_hash: 0xCITIZEN_KI_SYNC_20261117
+    consumers: []
+    profile: STANDARD
+  - name: browser-version-gate
+    path: citizens/browser-version-gate/citizen.yaml
+    version: 1.0.0
+    intent_hash: 0xCITIZEN_BROWSER_VERSION_GATE_20261117
+    consumers: []
+    profile: STANDARD
+workflows:
+  - name: doc-full-pipeline
+    path: workflows/doc-full-pipeline.md
+    version: 1.0.0
+    intent_hash: 0xWORKFLOW_DOC_FULL_PIPELINE_20261117
+    consumers: []
+    profile: STANDARD
+  - name: doc-pre-push-doc-guard
+    path: workflows/doc-pre-push-doc-guard.md
+    version: 1.0.0
+    intent_hash: 0xWORKFLOW_DOC_SYNC_20261117
+    consumers: []
+    profile: STANDARD
+pipelines:
+  - name: doc-completeness
+    path: pipelines/ki-completeness.yaml
+    version: 1.0.0
+    intent_hash: 0xPIPELINE_DOC_COMPLETENESS_20261117
+    consumers: []
+    profile: STANDARD
+  - name: ragx-completeness
+    path: pipelines/ragx-completeness.yaml
+    version: 1.0.0
+    intent_hash: 0xPIPELINE_RAGX_COMPLETENESS_20261117
+    consumers: []
+    profile: STANDARD
 piliers:
 - name: Sonar-Driven Design
   abbr: SDD
@@ -567,13 +842,14 @@ governance_atoms:
 - harness-engineering-reliable-agents
 - safe-action-gate
 - ecosystem-meta-coherence-gate
+- primitive-atomicity-contract
+- mdu-catalog-sync
 - typed-decision-api
-# Artifact Extraction System (2026-09-20)
+- ATOM-TALEX-FRICTION-ANALYZER
 - artifact-extraction-status
 - conversation-anchoring
 - extraction-report-format
 - confidence-threshold
-# MDU Extensions (2026-09-21)
 - mdu-integrity-checker
 - sync-mdu-catalog
 - mdu-lint
@@ -730,6 +1006,21 @@ workflows:
   version: 1.0.0
   intent_hash: 0xWORKFLOW_MDU_DAILY_SYNC_20260921
   status: active
+- name: workflow-artifact-layers-validation
+  path: workflows/workflow-artifact-layers-validation.md
+  version: 1.0.0
+  intent_hash: 0xWORKFLOW_ARTIFACT_LAYERS_VALIDATION_20260920
+  status: active
+- name: workflow-talex-friction-analysis
+  path: workflows/workflow-talex-friction-analysis.md
+  version: 1.0.0
+  intent_hash: 0xWORKFLOW_TALEX_FRICTION_ANALYSIS_20260922
+  status: active
+- name: workflow-design-ops-loop
+  path: workflows/workflow-design-ops-loop.md
+  version: 1.0.0
+  intent_hash: 0xWORKFLOW_DESIGN_OPS_LOOP_20260920
+  status: active
 primitives:
 - name: design-ops-loop-primitive
   path: primitives/design-ops-loop-primitive.yaml
@@ -755,6 +1046,26 @@ primitives:
   path: primitives/safe-action-gate-primitive.yaml
   version: 1.0.0
   intent_hash: 0xPRIMITIVE_SAFE_ACTION_GATE_20260921
+  status: active
+- name: ecosystem-meta-coherence-gate-primitive
+  path: primitives/ecosystem-meta-coherence-gate-primitive.yaml
+  version: 1.0.0
+  intent_hash: 0xPRIMITIVE_ECOSYSTEM_META_COHERENCE_GATE_20260921
+  status: active
+- name: primitive-atomicity-contract
+  path: primitives/primitive-atomicity-contract.yaml
+  version: 1.0.0
+  intent_hash: 0xPRIMITIVE_ATOMICITY_CONTRACT_20260921
+  status: active
+- name: talex-friction-analyzer-primitive
+  path: primitives/talex-friction-analyzer-primitive.yaml
+  version: 1.0.0
+  intent_hash: 0xPRIMITIVE_TALEX_FRICTION_ANALYZER_20260922
+  status: active
+- name: integration-framework-primitive
+  path: primitives/integration-framework-primitive.yaml
+  version: 1.0.0
+  intent_hash: 0xPRIMITIVE_INTEGRATION_FRAMEWORK_20260928
   status: active
 skills:
 - name: design-ops-loop-skill
@@ -792,6 +1103,16 @@ skills:
   version: 1.0.0
   intent_hash: 0xSKILL_MDU_INTEGRITY_CHECKER_20260921
   status: active
+- name: jevx-backend-selector
+  path: skills/jevx-backend-selector/SKILL.md
+  version: 1.0.0
+  intent_hash: 0xSKILL_JEVX_BACKEND_SELECTOR_20260920
+  status: active
+- name: talex-friction-analyzer
+  path: skills/talex-friction-analyzer/SKILL.md
+  version: 1.0.0
+  intent_hash: 0xSKILL_TALEX_FRICTION_ANALYZER_20260922
+  status: active
 citizens:
 - name: design-ops-loop-citizen
   path: citizens/design-ops-loop-citizen/citizen.yaml
@@ -807,4 +1128,9 @@ citizens:
   path: citizens/session-boot-citizen/citizen.yaml
   version: 1.0.0
   intent_hash: 0xCITIZEN_SESSION_BOOT_20260920
+  status: active
+- name: talex-friction-analyzer-citizen
+  path: citizens/talex-friction-analyzer-citizen/citizen.yaml
+  version: 1.0.0
+  intent_hash: 0xCITIZEN_TALEX_FRICTION_ANALYZER_20260922
   status: active

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord de gouvernance - Écosystème gerivdb</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+        h1 { color: #3b82f6; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px; }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 20px; }
+        .card h2 { color: #60a5fa; margin-top: 0; font-size: 1.1rem; }
+        .metric { font-size: 2rem; font-weight: bold; color: #22d3ee; margin: 10px 0; }
+        .label { color: #94a3b8; font-size: 0.9rem; }
+        .status-ok { color: #22c55e; }
+        .status-warn { color: #f59e0b; }
+        .status-error { color: #ef4444; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid #334155; }
+        th { color: #94a3b8; font-size: 0.8rem; }
+        tr:hover { background: #334155; }
+        .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+        .badge-active { background: #22c55e; color: #ffffff; }
+        .badge-proposed { background: #f59e0b; color: #ffffff; }
+        .badge-draft { background: #64748b; color: #ffffff; }
+        .timestamp { font-size: 0.8rem; color: #64748b; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>🏛️ Tableau de bord de gouvernance - Écosystème gerivdb</h1>
+    <div class="timestamp">Généré le : <span id="date-heure"></span></div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>📊 Métriques de session</h2>
+            <div class="metric" id="metriques-commits">-</div>
+            <div class="label">Commits atomiques (session)</div>
+            <div class="metric" id="metriques-tests">-</div>
+            <div class="label">Tests d'intégration PASS</div>
+            <div class="metric" id="metriques-depots">-</div>
+            <div class="label">Dépôts assainis</div>
+        </div>
+
+        <div class="card">
+            <h2>🔧 Citizens résidents</h2>
+            <table>
+                <thead>
+                    <tr><th>Citizen</th><th>Statut</th><th>Clusters</th></tr>
+                </thead>
+                <tbody id="tbody-citizens">
+                    <tr><td>stub-eradicator</td><td class="status-ok">● Actif</td><td><span class="badge badge-active">governance</span> <span class="badge badge-active">quality</span></td></tr>
+                    <tr><td>phantom-hunter</td><td class="status-ok">● Actif</td><td><span class="badge badge-active">governance</span> <span class="badge badge-active">quality</span></td></tr>
+                    <tr><td>topology-guardian</td><td class="status-ok">● Actif</td><td><span class="badge badge-active">governance</span> <span class="badge badge-active">quality</span></td></tr>
+                    <tr><td>stratum-maintainer</td><td class="status-ok">● Actif</td><td><span class="badge badge-active">governance</span></td></tr>
+                    <tr><td>commit-watcher</td><td class="status-ok">● Actif</td><td><span class="badge badge-active">governance</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>⚙️ Engines CTULU</h2>
+            <table>
+                <thead>
+                    <tr><th>Engine</th><th>Rôle</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Stub Eradicator Engine</td><td>Éradication des stubs menteurs</td></tr>
+                    <tr><td>Phantom Dependency Hunter</td><td>Éradication des dépendances fantômes</td></tr>
+                    <tr><td>Topology Consistency Guardian</td><td>Vérification cohérence ports/strates</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>📋 ADR & Gouvernance</h2>
+            <table>
+                <thead>
+                    <tr><th>ADR</th><th>Titre</th><th>Statut</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>ADR-2026-11-19-001</td><td>Autopoïétique - Éradication des stubs</td><td><span class="badge badge-proposed">Proposed</span></td></tr>
+                    <tr><td>ADR-2026-06-24-004</td><td>Registre STRATUM_RELAYS</td><td><span class="badge badge-proposed">Proposed</span></td></tr>
+                    <tr><td>ADR-2026-07-11-002</td><td>Framework Topology Registry</td><td><span class="badge badge-proposed">Proposed</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>🗺️ Registres par strate (L0-L4)</h2>
+            <table>
+                <thead>
+                    <tr><th>Strate</th><th>Registre</th><th>Statut</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>L0-CANON</td><td>STRATUM_RELAYS_L0.md</td><td><span class="badge badge-proposed">À créer</span></td></tr>
+                    <tr><td>L1-INFRA</td><td>STRATUM_RELAYS_L1.md</td><td><span class="badge badge-proposed">À créer</span></td></tr>
+                    <tr><td>L2-PLATFORM</td><td>STRATUM_RELAYS_L2.md</td><td><span class="badge badge-proposed">À créer</span></td></tr>
+                    <tr><td>L3-CITIZENS</td><td>STRATUM_RELAYS_L3.md</td><td><span class="badge badge-proposed">À créer</span></td></tr>
+                    <tr><td>L4-TOOLS</td><td>STRATUM_RELAYS_L4.md</td><td><span class="badge badge-active">✅ Créé</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>🚀 Prochaines étapes</h2>
+            <ul style="padding-left: 20px; color: #cbd5e1;">
+                <li>Créer les registres L0, L1, L2, L3 (en cours)</td></li>
+                <li>Créer les registres L5, L6 (archives et work)</td></li>
+                <li>Implémenter le skill.m3.extract.commit-analyzer</td></li>
+                <li>Clôturer la session et archiver dans le WAL 0x243</td></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('date-heure').textContent = new Date().toLocaleString('fr-FR');
+    </script>
+</body>
+</html>

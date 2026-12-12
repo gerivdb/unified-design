@@ -13,7 +13,7 @@ atom:
     Delegation du stockage des modeles LLM (shards) vers PLIX codec.
     PLIX assure format binaire ternaire, registry schemas, GPU decode NVDEC.
   intent_hash: "0xATOM_BOINC_PLIX_STORAGE_20260726"
-  layer: L2_COMPOSITION
+  layer: L2-PLATFORM
   governance: BOUNC-ADR-0022
 
 parameters:

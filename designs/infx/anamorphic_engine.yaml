@@ -1,4 +1,10 @@
-# Anamorphic Inference Engine Design
+---
+name: anamorphic_engine
+version: 1.0.0
+status: active
+layer: L0
+description: "Design artifact for anamorphic_engine."
+
 # Source: PRD-MOC-INFX-ANAMORPHIC-2026-09-03
 # IntentHash: 0xDESIGN_INFX_ANAMORPHIC_ENGINE_20260903
 
@@ -291,12 +297,12 @@ algorithms:
       - "Attendre completion des 3 workers parallèles"
       - "Valider cohérence: χ(D1) == χ(D3)"
       - "Construire morphisme Source→Cible (ref: anamorphic_morphism.yaml)"
-      - "Déterminer interprétation finale:"
-        - "SI χ==2 ET stabilité==CONVERGÉ → SYNESTHÉSIE TOTALE"
-        - "SI χ==2 → TOPOLOGIE STABLE"
-        - "SI structure==ionisé → PLASMA (chaos)"
-        - "SI structure==cristallin → GLACE (ordre)"
-        - "SINON → CARBONE (intermédiaire)"
+      - "Déterminer interprétation finale"
+      - "SI χ==2 ET stabilité==CONVERGÉ → SYNESTHÉSIE TOTALE"
+      - "SI χ==2 → TOPOLOGIE STABLE"
+      - "SI structure==ionisé → PLASMA (chaos)"
+      - "SI structure==cristallin → GLACE (ordre)"
+      - "SINON → CARBONE (intermédiaire)"
       - "Calculer métriques performance"
       - "Distribuer vers cibles (async)"
 

@@ -23,6 +23,16 @@ concepts:
     status: "actif"
     nexus_index: "gerivdb/NEXUS/concepts/loopx-routines"
     last_updated: "2026-09-01"
+citizens:
+  - id: design-ops-loop-citizen
+    version: "1.0.0"
+    agent_md_path: 'D:\DO\WEB\TOOLS\L0-CANON\unified-design\AGENTS.md'
+  - id: artifact-layers-auditor
+    version: "1.0.0"
+    agent_md_path: 'D:\DO\WEB\TOOLS\L0-CANON\unified-design\AGENTS.md'
+  - id: session-boot-citizen
+    version: "1.0.0"
+    agent_md_path: 'D:\DO\WEB\TOOLS\L0-CANON\unified-design\AGENTS.md'
 ontology_lifecycle: "SPEC/ontology-lifecycle-protocol.md"
 nexus_indexer: "SPEC/nexus-concept-indexer-protocol.md"
 argus_wiring: "SPEC/argus-wiring-protocol.md"

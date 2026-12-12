@@ -13,7 +13,7 @@ atom:
     Émission de beacon vers FLUX pour digestion cognitive post-execution.
     Permet le tracking phi-CPS, la detection d'anomalies, et l'irrigation wavefront.
   intent_hash: "0xATOM_BOINC_FLUX_BEACON_20260726"
-  layer: L3_EMERGENCE
+  layer: L3-CITIZENS
   governance: BOUNC-ADR-0022
 
 parameters:
