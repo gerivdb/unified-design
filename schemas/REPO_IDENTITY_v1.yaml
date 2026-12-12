@@ -4,7 +4,7 @@ status: active
 intent_hash: 0xREPO_IDENTITY_SCHEMA_V1_20260929
 
 fields:
-  - name: full_name
+  - name: repo
     type: string
     required: true
     pattern: "^gerivdb/[A-Za-z0-9._-]+$"
@@ -31,3 +31,34 @@ fields:
     type: string
     required: false
     pattern: "^L[0-6]"
+  - name: inherits
+    type: list
+    required: false
+    items:
+      type: string
+      pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+    description: "Dépôts dont les contrats/patrons L0 sont hérités (profondeur <= 3, grammaire unified-design)"
+  - name: depends_on
+    type: list
+    required: false
+    items:
+      type: string
+      pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+    description: "Dépôts dont les services/contrats sont consommés, avec résolution locale"
+  - name: bridges
+    type: list
+    required: false
+    items:
+      type: object
+      fields:
+        - name: target
+          type: string
+          required: true
+          pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+        - name: role
+          type: string
+          required: true
+        - name: protocol
+          type: string
+          required: true
+    description: "Ponts d'interoperabilite reliant les noeuds horizontaux et le bus vertical (grammaire unified-design)"

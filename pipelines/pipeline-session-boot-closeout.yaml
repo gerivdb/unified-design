@@ -2,63 +2,48 @@
 name: pipeline-session-boot-closeout
 version: "1.0.0"
 status: active
-layer: L0
-intent_hash: 0xPIPELINE_SESSION_BOOT_CLOSEOUT_20260920
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xPIPELINE_SESSION_BOOT_CLOSEOUT_20261206
 description: >
-  Pipeline session boot/closeout : exécute les checks BOOT au démarrage et
-  la clôture à la fin de session. Inclut TALEX, WAZAA, 5sexter, auto-commit,
-  push optionnel.
+  Pipeline de closeout de session qui enchaîne les post-routines d'opérationnalité
+  100% : preuve matérielle, enregistrement DAX, traçage pôle mémorial, nettoyage doublons.
 inherits:
-  - ecosystem-meta-coherence
-  - chain-fluidity
+  - session-boot-design
 depends_on:
-  - ATOM-GATE-LAYERS
-  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
-  - ATOM-STOP-CONDITION
-capabilities:
-  - name: boot-checks
-    description: "Exécute les checks BOOT (TALEX, WAZAA, 5sexter)"
-  - name: closeout
-    description: "Clôture de session : auto-commit, push optionnel"
-  - name: git-status
-    description: "Vérifie le statut git"
-states:
-  - name: BOOT
-    gate_to_next: BOOT_OK
-  - name: WORK
-    gate_to_next: WORK_DONE
-  - name: CLOSEOUT
-    gate_to_next: CLOSEOUT_OK
-functions:
-  - id: F1
-    name: BOOT_CHECKS
-    state: BOOT
-    description: "Exécute les checks BOOT"
-  - id: F2
-    name: WORK
-    state: WORK
-    description: "Travail de session"
-  - id: F3
-    name: CLOSEOUT
-    state: CLOSEOUT
-    description: "Clôture de session"
-invariant: "Toute session multi-repo passe par BOOT et CLOSEOUT."
-genes:
-  - id: G1
-    name: boot-first
-    description: "Toujours boot avant de travailler"
-  - id: G2
-    name: closeout-last
-    description: "Toujours closeout après le travail"
-anti_patterns:
-  - missing_gene: boot-first
-    pathology: "Session sans boot → frictions non détectées"
-  - missing_gene: closeout-last
-    pathology: "Session sans closeout → working tree sale"
+  - post-proof-material
+  - post-dax-register
+  - post-memory-pole-trace
+  - post-duplicate-cleanup
+steps:
+  - id: S1
+    name: post-proof-material
+    description: "Produit preuve SHA-256 + UTC pour chaque fichier modifié"
+    command: "python post-proof-material.py <fichiers>"
+    timeout_s: 30
+    retry_count: 1
+  - id: S2
+    name: post-dax-register
+    description: "Enregistre les entités dans skills_database.db (entities + proofs)"
+    command: "python post-dax-register.py <fichiers>"
+    timeout_s: 30
+    retry_count: 1
+  - id: S3
+    name: post-memory-pole-trace
+    description: "Trace la décision dans Hermes + Mnemo + Mimir"
+    command: "python post-memory-pole-trace.py <décision> <détail> <source>"
+    timeout_s: 30
+    retry_count: 1
+  - id: S4
+    name: post-duplicate-cleanup
+    description: "Détecte et supprime les doublons de skills avec sauvegarde .TRASH"
+    command: "python post-duplicate-cleanup.py <nouveau> <anciens...>"
+    timeout_s: 30
+    retry_count: 1
+invariant: "Toute session closeout doit exécuter les 4 post-routines d'opérationnalité 100%."
 cross_references:
-  - repo: gerivdb/GOVERNANCE-HUB
-    relation: uses
-  - script: scripts/session_boot.py
-  - design: ecosystem-meta-coherence
-  - design: session-boot-design
-  - workflow: workflow-session-boot-closeout
+  - design: kilo-shard-boot
+    relation: implements-closeout
+  - skill: pre-execution-import-validator
+    relation: uses-in-pre-routine
+  - citizen: import-validator-citizen
+    relation: enforces

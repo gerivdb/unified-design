@@ -54,3 +54,9 @@ citizens:
     status: active
     m3_role: driver
     engineering_ref: loop_engine/
+  - name: git-upstream-sentinel
+    path: citizens/git-upstream-sentinel/citizen.yaml
+    version: 1.0.0
+    intent_hash: 0xCITIZEN_GIT_UPSTREAM_SENTINEL_20261211
+    status: active
+    engineering_ref: designs/git-upstream-remediation/design.yaml
