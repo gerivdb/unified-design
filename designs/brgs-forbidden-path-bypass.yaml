@@ -1,0 +1,116 @@
+type: DESIGN
+version: 1.0.0
+status: proposed
+date: '2026-12-14'
+intent_hash: 0xBRGS_FORBIDDEN_PATH_BYPASS_20261214
+layer: L0
+citizen: unified-design
+source_repo: gerivdb/unified-design
+source_path: designs/brgs-forbidden-path-bypass.yaml
+name: brgs-forbidden-path-bypass
+
+description: >
+  Contournement systématique des forbidden paths du pre-push BRGS (Behind CDP /
+  KIVA-CLI workflow) par création d'une branche propre depuis main, ne
+  transportant que les fichiers cibles de la modification à livrer. Les
+  forbidden paths préexistants (PRD-MOC/, INTENTS/, docs/, .githooks/,
+  .github/, etc.) restent en dehors de la branche de livraison.
+
+problem:
+  - code: BRGS_FORBIDDEN_PATH_BLOCK
+    severity: CRITICAL
+    definition: >
+      Le hook pre-push BRGS bloque toute branche contenant des forbidden paths
+      (PRD-MOC/, INTENTS/, docs/, .githooks/, .github/, etc.), indépendamment
+      des fichiers effectivement modifiés par la session en cours. Une branche
+      de travail peut être bloquée par des forbidden paths préexistants sans
+      rapport avec le livrable, empêchant le push vers origin.
+  - code: NO_FORCE_PUSH_ALLOWED
+    severity: CRITICAL
+    definition: >
+      L'interdiction d'utiliser `git push --no-verify` sur Gericode (et
+      l'interdiction de modifier les forbidden paths, zone rouge HITL) laisse
+      impasse quand une branche de travail est polluée par des forbidden paths
+      préexistants.
+
+principles:
+  - id: P1
+    name: no-force-push
+    statement: >
+      Interdit d'utiliser `git push --no-verify` pour contourner BRGS. Le push
+      doit passer les 4 guards (remote, ancestry, forbidden paths, prefix feat/).
+  - id: P2
+    name: clean-branch-from-main
+    statement: >
+      La branche de livraison est créée depuis `main`, propre de tout forbidden
+      path préexistant. Seuls les fichiers cibles de la modification y sont
+      inclus.
+  - id: P3
+    name: one-subject-per-branch
+    statement: >
+      Une branche feat ne transporte qu'un seul sujet. Les modifications
+      préexistantes non liées restent en stash (HITL séparé) et n'entrent
+      jamais dans la branche de livraison.
+  - id: P4
+    name: atomic-commit
+    statement: >
+      Commit atomique : maximum 3 fichiers liés par commit, message conventional
+      (conventional commits), un sujet par commit.
+  - id: P5
+    name: stash-pending-hitl
+    statement: >
+      Le stash des modifications préexistantes reste en attente, non commité.
+      Son traitement relève d'un HITL séparé, jamais de la procédure de bypass.
+
+procedure:
+  - step: 1
+    name: stash-preexisting
+    action: >
+      Stasher les modifications préexistantes non liées :
+      `git stash push -m "preexisting-<date>"`.
+  - step: 2
+    name: clean-branch
+    action: >
+      Créer une branche propre depuis `main` :
+      `git checkout main && git checkout -b feat/<jurisdiction>-<slug>-<id>`.
+  - step: 3
+    name: checkout-targets
+    action: >
+      Récupérer uniquement les fichiers cibles depuis la branche d'origine :
+      `git checkout <branche-origine> -- <chemins-cibles>`.
+  - step: 4
+    name: atomic-commit
+    action: >
+      Commiter atomiquement (≤ 3 fichiers liés) :
+      `git add <fichiers-cibles> && git commit -m "feat(epic): <description>"`.
+  - step: 5
+    name: push-clean-branch
+    action: >
+      Pousser la branche propre : tous les guards BRGS passent (0 forbidden
+      path violation).
+  - step: 6
+    name: leave-stash
+    action: >
+      Laisser le stash en attente (non commité). Les modifications
+      préexistantes relèvent d'un HITL séparé.
+
+invariants:
+  - Pas de `--no-verify` sur le push.
+  - Pas de modification des fichiers forbidden (zone rouge HITL).
+  - Un seul sujet par branche feat, préfixée `feat/`.
+  - Branche créée depuis `main` uniquement.
+  - Les 4 guards BRGS (remote, ancestry, forbidden paths, prefix feat/) doivent
+    passer à chaque push.
+
+references:
+  - rule: push-bloque-forbidden-paths-brgs
+    path: CTULU/.kilo/rules/push-bloque-forbidden-paths-brgs.md
+  - rule: git-atomic-commit
+    path: gerivdb/GOVERNANCE-HUB/ADR/ADR-099-git-atomic-commit
+  - rule: bdcp-kiva-workflow
+    path: gerivdb/GOVERNANCE-HUB/.kilocode/rules/bdcp-kiva-workflow.md
+  - validation: >
+    Validé sur Gericode : branche feat/kilo-modes-identites-env2 créée depuis
+    main, 14 fichiers .kilo/identities/* commités et poussés sans violation de
+    forbidden path, alors que feat/shard-manager-integration était bloqué sur
+    15 forbidden paths préexistants.
