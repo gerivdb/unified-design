@@ -1,0 +1,82 @@
+# POST-MORTEM SOTA — Contrat canonique L0 d'intégrité post-mortem
+# Source de vérité pour tous les gates post-mortem ENV2
+# Couche L0-CANON — applicable aux dépôts unifié-design, GOVERNANCE-HUB, SKILLS et tout dépôt ENV2
+
+contract_id: post-mortem-sota
+version: 2.0.0
+status: active
+layer: L0-CANON
+namespace: gerivdb/post-mortem-sota
+intent_hash: 0xPOST_MORTEM_SOTA_SPEC_20261214
+
+# ============================================================================
+# COUCHE META-ENGINEERING — Principes premiers & invariants
+# ============================================================================
+meta_engineering:
+  invariant_bijection:
+    statement: "Etat IDE == Etat Gate. Zero angle mort."
+    enforcement: "Si un outil tiers (IDE, Desktop) voit N fichiers modifies et le gate en voit 0, l'instant est viole -> INTEGRITY_DRIFT, jamais OK."
+  fail_closed:
+    statement: "Defaut DEFER / ESCALATE pour toute dependance absente, timeout, submodule non inspectable, ou exception non classee."
+    allowed_terminal_verdicts:
+      - PASS
+      - PASS_WITH_EXCEPTIONS
+    forbidden_implicit_ok:
+      - allow
+      - OK_when_exception_unclassified
+  regime_separation:
+    statement: "Chaque verification appartient a un regime clair : Repo Parent vs Submodules/Worktrees vs Environnement."
+    prohibition: "Interdiction de sommer dans un seul ExpectedDirty sans separation nominative."
+
+# ============================================================================
+# COUCHE ENGINEERING — Mecanique & implentation
+# ============================================================================
+engineering:
+  recursive_submodule_inspection:
+    mandatory: true
+    command_template: "git -C <subpath> status --porcelain"
+    output_format: "vecteur structurel par perimetre, jamais scalaire aggrege"
+    scopes:
+      - parent_repo
+      - submodules_declares
+      - worktrees_actifs
+  gitlink_verification:
+    mode: "160000"
+    verification_command: "git ls-files --stage <submodule_path>"
+    expected_mode: 160000
+    nomination_required: true
+    prohibition: "Interdiction des compteurs numeriques seuls (-ExpectedDirty N sans verification nominative)."
+  proofs:
+    positive_proof: "Au moins 1 preuve PASS nominal par routine LOOPX / M3 Loop."
+    negative_proof: "Au moins 1 preuve negative (rejet prouve sur injection de faute) par routine."
+
+# ============================================================================
+# COUCHE DESIGN — UX / DX des verdicts
+# ============================================================================
+design:
+  verdict_taxonomy:
+    states:
+      - PASS
+      - PASS_WITH_EXCEPTIONS
+      - DEFER
+      - BLOCKED
+  prohibited_messages:
+    - "working tree propre" when submodules_dirty > 0
+  info_hierarchy:
+    line_1: "Verdict + Hash SHA-256 + Timestamp UTC (ISO-8601)"
+    line_2: "Delta exact per perimetre : Parent / Submodules / Remote"
+
+# ============================================================================
+# COUCHE OPERATIONS — LOOPX / M3 Loop
+# ============================================================================
+operations:
+  cycle:
+    phase_0: "Pre-flight (T0) — verification des pre-requis, profils, ports, submodules"
+    phase_1: "Execution borned — perimetre limite a l'IntentHash declare"
+    phase_2: "Post-mortem differential (T1 - T0) — comparaison etat avant/apres"
+    phase_3: "Preuve scellee — hash_chain + verification_hash archive dans CHECK HUB (PULSE / ARGUS / DAX / RHAI)"
+  evidence_storage:
+    backends:
+      - DAX
+      - RHAI
+    hash_chain_required: true
