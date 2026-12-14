@@ -17,6 +17,7 @@ depends_on:
   - timx
   - rootx
   - curx
+  - dag-3
 hardware_profile:
   cpu: "E5620 Westmere, SSE4.2"
   gpu: "FORBIDDEN"
@@ -195,6 +196,37 @@ anomalies_detectees:
       Tous les ponts KG-CAUSAL -> {TIMX, ROOTX, TALEX, LLUX} sont des stubs
       Phase 0 (examples/*_bridge_example.py, NotImplemented). Pas de transport
       do-calculus operationnel inter-repo actuel.
+  - id: A4
+    code: DAG3_STUBS_RESOLVED
+    severity: INFO
+    definition: >
+      DAG-3 causal_validator et meta_coherence_fixer etaient des stubs
+      (TODO non implemente, endpoint localhost:8795). Desormais connects au
+      moteur RHAI de KG-CAUSAL (bin\rhai-run.exe, validation locale BDCP).
+      Le port 8795 est conserve comme endpoint declaratif mais la validation
+      reelle s'appuie sur rhai_validator sans appel reseau.
+  - id: A5
+    code: DAG3_STRATE_L2_IMPORT_L4
+    severity: WARN
+    definition: >
+      DAG-3 est en strate L2-PLATFORM mais importe KG-CAUSAL (L4-TOOLS) via
+      rhai_validator. Conforme aux allowed_imports de BRIDGES.yaml
+      (L0-CANON, L1-INFRA, L4-TOOLS autorises). Pas de violation de strate.
+  - id: A6
+    code: MULTI_ENDPOINT_CAUSAL
+    severity: WARNING
+    definition: >
+      Multiplication d'endpoints causaux non unifies: DAG-3 (localhost:8795,
+      stubs), KG-CAUSAL VEX (localhost:8040, contrat declare non utilise en
+      BDCP), KG-L (localhost:8787, validate_causal). Pas d'unification
+      actuelle; la validation reelle utilise rhai_validator local uniquement.
+  - id: A7
+    code: DAG3_GATE4_ABSENT
+    severity: WARNING
+    definition: >
+      Gate #4 "Validation de chaîne causale" de INTENT-MDU-GATES est absent
+      de DAG-3 (pas de pre-commit, pas de CI). Le composant causal_validator
+      expose une methode validate() utilisable dans un futur hook pre-commit.
 
 integration_transverse:
   - repo: TIMX
@@ -227,5 +259,11 @@ integration_transverse:
     consomme_causal: Non (stubs uniquement)
     statut: Non implémenté
     port: 8795 (stubs)
+  - repo: DAG-3
+    role: Moteur de graphe triadique + métacohérence causale (L2-PLATFORM)
+    produit_causal: Non
+    consomme_causal: Oui (valide via rhai_validator de KG-CAUSAL, lie hash_chain aux preuves DAX)
+    statut: Déployé (causal_validator + meta_coherence_fixer connectés à RHAI)
+    port: 8795 (stubs conservés, validation locale RHAI uniquement, BDCP)
 
 # Note: le mode Orchestrator est déprécié et n'est pas couvert.
