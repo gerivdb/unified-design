@@ -14,6 +14,9 @@ source_path: designs/kilo-modes-causal-traceability.yaml
 depends_on:
   - kg-causal
   - git-atomic-commit
+  - timx
+  - rootx
+  - curx
 hardware_profile:
   cpu: "E5620 Westmere, SSE4.2"
   gpu: "FORBIDDEN"
@@ -169,5 +172,60 @@ modes_couverts:
   - agent_id: cline-cdp-nav
     role: default
     write_policy: read_write
+
+anomalies_detectees:
+  - id: A1
+    code: ROOTX_TIMX_STRATE_MISMATCH
+    severity: WARN
+    definition: >
+      ROOTX et TIMX declares stratum L2-PLATFORM dans REPO.yaml mais physiques
+      sous L4-TOOLS (D:\DO\WEB\TOOLS\L4-TOOLS\ROOTX et D:\DO\WEB\TOOLS\L4-TOOLS\TIMX).
+      Incoherence de strate nominale vs emplacement reèl.
+  - id: A2
+    code: VEX_CONTRACT_NON_DECLARE
+    severity: WARNING
+    definition: >
+      Le contrat VEX KG_CAUSAL_CONTRACT (localhost:8040, REST/JSON, /health)
+      declare dans le design mais aucun fichier vex.yaml ne le declare
+      concrètement. Utilisation RHAI local uniquement (BDCP), aucun appel reseau.
+  - id: A3
+    code: PONTS_PHASE_0_STUBS
+    severity: INFO
+    definition: >
+      Tous les ponts KG-CAUSAL -> {TIMX, ROOTX, TALEX, LLUX} sont des stubs
+      Phase 0 (examples/*_bridge_example.py, NotImplemented). Pas de transport
+      do-calculus operationnel inter-repo actuel.
+
+integration_transverse:
+  - repo: TIMX
+    role: Horloge logique LCLOCK + séquences temporelles (Lamport)
+    produit_causal: Oui (génère .causal via timx_clock_integrator.py)
+    consomme_causal: Oui (valide via rhai_validator de KG-CAUSAL)
+    statut: Actif
+    port: — (local, scripts uniquement)
+  - repo: ROOTX
+    role: Validateur de chemins causaux (serveur MVP http://localhost:8030)
+    produit_causal: Non
+    consomme_causal: Oui (pre-valide via rhai_validator avant appel HTTP)
+    statut: Squelette opérationnel
+    port: 8030 (localhost uniquement, non appelé en BDCP)
+  - repo: CURX
+    role: Curriculum learning + validation .causal avant injection KG-L
+    produit_causal: Non
+    consomme_causal: Oui (valide via rhai_validator de KG-CAUSAL)
+    statut: Déployé (79/100)
+    port: — (local, bibliothèque Python)
+  - repo: LLUX
+    role: Inférence GBNF sur causal_path (modèle GGUF)
+    produit_causal: Non
+    consomme_causal: Non (consomme JSON causal_path + GBNF causal.gbnf)
+    statut: Modèle GGUF
+    port: 9333 (VEX daemon actif)
+  - repo: TALEX
+    role: Moteur narratif causal
+    produit_causal: Non
+    consomme_causal: Non (stubs uniquement)
+    statut: Non implémenté
+    port: 8795 (stubs)
 
 # Note: le mode Orchestrator est déprécié et n'est pas couvert.
