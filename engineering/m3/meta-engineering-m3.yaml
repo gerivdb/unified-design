@@ -1,0 +1,69 @@
+---
+type: spec
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xSPEC_META_ENGINEERING_M3_20261216
+design_id: U-S3-META-ENG
+layer: L0
+---
+
+# Spécifications M3 — Méta-Engineering (M3-TREE, M3-BRANCH, M3-DRIVER, M3-SYNAPSE)
+
+## Objet
+
+Définir les spécifications techniques du mécanisme M3 appliqué au méta-engineering : M3-TREE (arbre des nodes méta), M3-BRANCHE (branches des évolutions méta), M3-DRIVER (gestionnaire des opérations méta), M3-SYNAPSE (liens entre nodes méta).
+
+## M3-TREE — Arbre des nodes méta
+
+L'arbre M3-TREE organisé les nodes de régulation méta (règles de méta-ingénierie, ADR de méta, citizens de méta) dans une structure hiérarchique avec dépendances et enfants.
+
+### Node M3-TREE méta
+
+Chaque node est un fichier YAML dans :
+`D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\nodes\<node_id>.yaml`
+
+Champs obligatoires : `node_id`, `type`, `intent_hash`, `name`, `chemin_fichier`, `statut`, `date_creation`, `date_modification`, `hash_sha256`, `dependances`, `enfants`, `hash_arbre`.
+
+### Branche M3 méta
+
+Chaque branche est un fichier YAML dans :
+`D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\branches\<branch_id>.yaml`
+
+Champs obligatoires : `branch_id`, `type`, `intent_hash`, `name`, `parent_node_ids`, `chemin_cible`, `date_creation`, `date_modification`, `hash_sha256`, `hash_arbre`, `statut`, `enfants`.
+
+## M3-DRIVER — Gestionnaire de nodes méta
+
+Le M3-DRIVER est le gestionnaire CRUD des nodes M3 méta. Il est implémenté dans :
+`D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-driver-manager.py`
+
+Sous-commandes : `create`, `read`, `update`, `delete`, `list`.
+
+Chaque opération consigne une preuve DAX (proofs + wal_entries) et une preuve de propagation (git_proofs).
+
+## M3-SYNAPSE — Liens entre nodes méta
+
+Les synapses M3 lient les nodes méta entre eux dans la table `m3_synapses` de DAX.
+
+Champs : `id`, `source_provider`, `target_provider`, `contract_type`, `status`, `hash_sha256`, `created_utc`.
+
+Types de contrat : `meta_rule_to_adr_backing`, `meta_citizen_to_rule`, `meta_branch_to_node`, `meta_engineering_to_design`.
+
+## Mécanisme de remontée ENV2 → ENV3
+
+Chaque création/modification de node ou branche méta :
+1. Consigne une preuve dans `proofs` (DAX)
+2. Consigne une preuve dans `wal_entries` (DAX)
+3. Consigne une preuve dans `git_proofs` pour `gerivdb/NEXUS` et `gerivdb/REPO-STANDARDS`
+4. Propage les fichiers vers NEXUS et REPO-STANDARDS avec vérification hash SHA-256
+
+## Relation avec le préfixe méta
+
+Le M3 appliqué au méta-engineering réalise l'**Aufhebung** : l'ingénierie classique (N) devient l'objet du méta-engineering (N+1). Le M3-TREE organise les nodes méta, le M3-BRANCHE organise les évolutions méta, le M3-DRIVER gère les opérations méta, et le M3-SYNAPSE relie les nodes méta entre eux.
+
+## Référence ADR
+
+- **ADR** : ADR-META-ENGINEERING.md (à créer)
+- **IntentHash** : 0xSPEC_META_ENGINEERING_M3_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed

@@ -1,0 +1,69 @@
+---
+type: flow
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xFLOW_META_ENGINEERING_20261216
+design_id: U-F-META-ENG
+layer: L0
+---
+
+# Flux de données — Méta-Engineering (ingénierie méta)
+
+## Objet
+
+Définir le flux de propagation des opérations de méta-ingénierie depuis RULES et ONTOLOGY vers NEXUS et REPO-STANDARDS, avec vérification hash SHA-256 à chaque étape.
+
+## Étapes du flux
+
+### Étape 1 — Création dans RULES ou ONTOLOGY (source de vérité)
+
+| Élément | Chemin | Preuve |
+|---------|--------|--------|
+| Règle de protection | `D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\rules\<nom>.md` | hash SHA-256 + timestamp UTC |
+| ADR | `D:\DO\WEB\TOOLS\L0-CANON\RULES\ADR\<nom>.md` | hash SHA-256 + timestamp UTC |
+| Concept ONTOLOGY | `D:\DO\WEB\TOOLS\L0-CANON\ONTOLOGY\concepts\<nom>.md` | hash SHA-256 + timestamp UTC |
+| Design unified-design | `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\<nom>.yaml` | hash SHA-256 + timestamp UTC |
+| Node M3 | `D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\nodes\<id>.yaml` | hash SHA-256 + timestamp UTC |
+| Branche M3 | `D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\branches\<id>.yaml` | hash SHA-256 + timestamp UTC |
+
+### Étape 2 — Opération méta (audit/verify/evaluate)
+
+| Élément | Chemin | Preuve |
+|---------|--------|--------|
+| Opération méta | `D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\scripts\<script>.py` | hash SHA-256 + timestamp UTC |
+| Preuve DAX | `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\skills_database.db` (table `proofs`) | insertion confirmée |
+| Preuve Git | `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\skills_database.db` (table `git_proofs`) | insertion confirmée |
+
+### Étape 3 — Propagation vers NEXUS
+
+| Cible | Chemin | Vérification |
+|-------|--------|--------------|
+| Règles/ADR/nodes/branches/designs/concepts | `D:\DO\WEB\TOOLS\L1-INFRA\NEXUS\.kilo\rules\` | hash SHA-256 identique à la source |
+
+### Étape 4 — Propagation vers REPO-STANDARDS
+
+| Cible | Chemin | Vérification |
+|-------|--------|--------------|
+| Règles/ADR/nodes/branches/designs/concepts | `D:\DO\WEB\TOOLS\REPO-STANDARDS\.kilo\rules\` | hash SHA-256 identique à la source |
+
+## Preuves DAX
+
+Chaque opération méta consigne :
+- Une entrée dans `proofs` (action=`meta_operation`, entity_name=<nom de l'entité>)
+- Une entrée dans `git_proofs` (repo=`gerivdb/NEXUS` et repo=`gerivdb/REPO-STANDARDS`)
+- Une entrée dans `wal_entries` (provider=`meta-engineering`)
+
+## Invariants
+
+- **I-1** : hash SHA-256 source = hash SHA-256 cible (à chaque étape)
+- **I-2** : aucune opération méta n'est propagée sans preuve DAX correspondante
+- **I-3** : le push sur `origin/main` se fait sans `--force`
+- **I-4** : l'Aufhebung doit être explicitement appliquée (champ `aufhebung_applied=true`) avant toute opération méta
+
+## Référence ADR
+
+- **ADR** : ADR-META-ENGINEERING.md (à créer)
+- **IntentHash** : 0xFLOW_META_ENGINEERING_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed
