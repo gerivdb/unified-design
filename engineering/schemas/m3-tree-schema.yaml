@@ -1,0 +1,60 @@
+---
+type: schema
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xSCHEMA_M3_TREE_20261216
+design_id: U-S1
+layer: L0
+---
+
+# Schéma M3-TREE — validation des nodes et branches
+
+## Objet
+
+Définir le schéma de validation pour les nodes M3-TREE et les branches M3 dans le Pôle 3 (Régulation).
+
+## Schéma de node M3
+
+| Champ | Type | Obligatoire | Contrainte | Description |
+|-------|------|-------------|------------|-------------|
+| node_id | string | Oui | `^m3-[a-f0-9-]{36}$` | Identifiant unique du node |
+| type | string | Oui | `rule`\|`adr` | Type du node |
+| intent_hash | string | Oui | `^0x[A-Fa-f0-9]+$` | IntentHash de la cible |
+| name | string | Oui | non vide | Nom du node |
+| chemin_fichier | string | Oui | chemin absolu | Chemin vers le fichier cible |
+| statut | string | Oui | `active`\|`merged`\|`deprecated` | Statut du node |
+| date_creation | string | Oui | ISO-8601 UTC | Timestamp de création |
+| date_modification | string | Oui | ISO-8601 UTC | Timestamp de modification |
+| hash_sha256 | string | Oui | 64 hex chars | Hash SHA-256 du fichier cible |
+| dependances | list[string] | Oui | liste | IDs des nodes dépendants |
+| enfants | list[string] | Oui | liste | IDs des nodes enfants |
+| hash_arbre | string | Oui | 64 hex chars | Hash de l'arbre (hash_sha256 + date_creation) |
+
+## Schéma de branche M3
+
+| Champ | Type | Obligatoire | Contrainte | Description |
+|-------|------|-------------|------------|-------------|
+| branch_id | string | Oui | `^m3-branch-.+$` | Identifiant unique de la branche |
+| type | string | Oui | `rule`\|`adr`\|`citizen`\|`propagation` | Type de branche |
+| intent_hash | string | Oui | `^0x[A-Fa-f0-9]+$` | IntentHash de la cible liée |
+| name | string | Oui | non vide | Nom de la branche |
+| parent_node_ids | list[string] | Oui | liste | IDs des nodes M3 parents |
+| chemin_cible | string | Oui | chemin absolu | Chemin vers le fichier cible |
+| date_creation | string | Oui | ISO-8601 UTC | Timestamp de création |
+| date_modification | string | Oui | ISO-8601 UTC | Timestamp de modification |
+| hash_sha256 | string | Oui | 64 hex chars | Hash SHA-256 du fichier cible |
+| hash_arbre | string | Oui | 64 hex chars | Hash de l'arbre |
+| statut | string | Oui | `active`\|`merged`\|`deprecated` | Statut de la branche |
+| enfants | list[string] | Non | liste | IDs des branches enfants |
+
+## Validation
+
+Toute création/modification de node ou branche doit produire une preuve DAX (table `proofs`) et une preuve de propagation (`git_proofs` pour `gerivdb/NEXUS` et `gerivdb/REPO-STANDARDS`).
+
+## Référence ADR
+
+- **ADR** : ADR-CHARTE-3-POLES-ENV2.md
+- **IntentHash** : 0xSCHEMA_M3_TREE_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed

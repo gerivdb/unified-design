@@ -1,0 +1,65 @@
+---
+type: spec
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xSPEC_M3_ENGINEERING_20261216
+design_id: U-S3
+layer: L0
+---
+
+# Spécifications M3 — TREE, BRANCH, DRIVER, SYNAPSE
+
+## Objet
+
+Définir les spécifications techniques du mécanisme M3 (M3-TREE, M3-BRANCH, M3-DRIVER, M3-SYNAPSE) du Pôle 3 (Régulation) ENV2.
+
+## M3-TREE — Arbre des nodes
+
+L'arbre M3-TREE organise tous les nodes de régulation (règles, ADR, citizens) dans une structure hiérarchique avec dépendances et enfants.
+
+### Node M3-TREE
+
+Chaque node est un fichier YAML dans :
+`D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\nodes\<node_id>.yaml`
+
+Champs obligatoires : `node_id`, `type`, `intent_hash`, `name`, `chemin_fichier`, `statut`, `date_creation`, `date_modification`, `hash_sha256`, `dependances`, `enfants`, `hash_arbre`.
+
+### Branche M3
+
+Chaque branche est un fichier YAML dans :
+`D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\branches\<branch_id>.yaml`
+
+Champs obligatoires : `branch_id`, `type`, `intent_hash`, `name`, `parent_node_ids`, `chemin_cible`, `date_creation`, `date_modification`, `hash_sha256`, `hash_arbre`, `statut`, `enfants`.
+
+## M3-DRIVER — Gestionnaire de nodes
+
+Le M3-DRIVER est le gestionnaire CRUD des nodes M3. Il est implémenté dans :
+`D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-driver-manager.py`
+
+Sous-commandes : `create`, `read`, `update`, `delete`, `list`.
+
+Chaque opération consigne une preuve DAX (proofs + wal_entries) et une preuve de propagation (git_proofs).
+
+## M3-SYNAPSE — Liens entre nodes
+
+Les synapses M3 lient les nodes entre eux dans la table `m3_synapses` de DAX.
+
+Champs : `id`, `source_provider`, `target_provider`, `contract_type`, `status`, `hash_sha256`, `created_utc`.
+
+Types de contrat : `rule_to_adr_backing`, `citizen_to_rule`, `branch_to_node`.
+
+## Mécanisme de remontée ENV2 → ENV3
+
+Chaque création/modification de node ou branche :
+1. Consigne une preuve dans `proofs` (DAX)
+2. Consigne une preuve dans `wal_entries` (DAX)
+3. Consigne une preuve dans `git_proofs` pour `gerivdb/NEXUS` et `gerivdb/REPO-STANDARDS`
+4. Propage les fichiers vers NEXUS et REPO-STANDARDS avec vérification hash SHA-256
+
+## Référence ADR
+
+- **ADR** : ADR-CHARTE-3-POLES-ENV2.md, ADR-MAPPING-GOVHUB-TO-RULES.md
+- **IntentHash** : 0xSPEC_M3_ENGINEERING_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed
