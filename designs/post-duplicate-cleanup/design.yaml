@@ -1,0 +1,55 @@
+---
+name: post-duplicate-cleanup
+version: "1.0.0"
+status: active
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xDESIGN_POST_DUPLICATE_CLEANUP_20261206
+description: >
+  Post-routine de nettoyage doublons. Après création d'un skill, vérifie
+  qu'il n'existe pas déjà dans DAX. Si doublon, déplace l'ancien dans .TRASH
+  daté avec sauvegarde hash-vérifiée avant suppression.
+inherits: []
+depends_on: []
+capabilities:
+  - name: duplicate-cleanup
+    description: "Détecte et supprime les doublons de skills avec sauvegarde"
+states:
+  - name: IDLE
+    gate_to_next: CHECKING
+  - name: CHECKING
+    gate_to_next: CLEANING
+  - name: CLEANING
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: CHECK_DUPLICATE
+    state: IDLE→CHECKING
+    description: "Compare le hash du nouveau skill avec les existants dans DAX"
+  - id: F2
+    name: BACKUP_AND_DELETE
+    state: CHECKING→CLEANING
+    description: "Sauvegarde dans .TRASH avec vérification hash, puis supprime"
+  - id: F3
+    name: VERIFY_DELETION
+    state: CLEANING→DONE
+    description: "Vérifie que le doublon est bien supprimé et le backup intact"
+invariant: "Aucun doublon de skill ne peut subsister sans sauvegarde préalable."
+genes:
+  - id: G1
+    name: backup-first
+    description: "Toujours sauvegarder avant de supprimer"
+  - id: G2
+    name: hash-verify
+    description: "Toujours vérifier le hash après sauvegarde et suppression"
+anti_patterns:
+  - missing_gene: backup-first
+    pathology: "Suppression sans sauvegarde → perte de données"
+  - missing_gene: hash-verify
+    pathology: "Sauvegarde non vérifiée → corruption silencieuse"
+cross_references:
+  - repo: gerivdb/LOOPX
+    relation: implements
+  - design: kilo-shard-boot
+    relation: used-by
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in

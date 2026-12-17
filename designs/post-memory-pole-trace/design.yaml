@@ -1,0 +1,54 @@
+---
+name: post-memory-pole-trace
+version: "1.0.0"
+status: active
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xDESIGN_POST_MEMORY_POLE_TRACE_20261206
+description: >
+  Post-routine de traçage pôle mémorial. Après validation d'une décision,
+  la trace dans Hermes (SOT constitutionnel), Mnemo (cache sémantique) et
+  Mimir (wiki vivant) pour survie inter-shard.
+inherits: []
+depends_on: []
+capabilities:
+  - name: memory-pole-trace
+    description: "Trace la décision dans Hermes + Mnemo + Mimir"
+states:
+  - name: IDLE
+    gate_to_next: TRACING
+  - name: TRACING
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: TRACE_HERMES
+    state: IDLE→TRACING
+    description: "Écrit dans Hermes (SOT constitutionnel, USER.md, learning_loop)"
+  - id: F2
+    name: TRACE_MNEMO
+    state: TRACING→TRACING
+    description: "Écrit dans Mnemo (cache sémantique hot/warm/cold)"
+  - id: F3
+    name: TRACE_MIMIR
+    state: TRACING→DONE
+    description: "Écrit dans Mimir (wiki vivant, fractal, source de vérité)"
+invariant: "Chaque décision importante doit être tracée dans le pôle mémorial."
+genes:
+  - id: G1
+    name: trace-everywhere
+    description: "Toujours tracer dans les 3 pôles du mémorial"
+anti_patterns:
+  - missing_gene: trace-everywhere
+    pathology: "Décision non tracée → oubli au shard suivant"
+cross_references:
+  - repo: gerivdb/LOOPX
+    relation: implements
+  - design: kilo-shard-boot
+    relation: used-by
+  - design: hermes-pole
+    relation: writes-to
+  - design: mnemo-pole
+    relation: writes-to
+  - design: mimir-pole
+    relation: writes-to
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in
