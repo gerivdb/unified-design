@@ -1,0 +1,78 @@
+---
+name: tool-selection-pre-routine
+version: "1.0.0"
+status: active
+layer: L0-CANON/unified-design
+intent_hash: 0xDESIGN_TOOL_SELECTION_PRE_ROUTINE_20261207
+description: >
+  Ingénierie du préparatif préalable : avant toute implémentation ou exécution,
+  sélectionner explicitement quels outils (skills, scripts, CDP, services, ressources)
+  seront utilisés pour quelle action, et pourquoi. Ce choix est documenté avec hash
+  SHA-256 + timestamp UTC comme preuve matérielle. Il s'appuie sur la méta-roadmap
+  fractale et le kilo-tool-inventory (V-1 du KILO SHARD BOOT). L'objectif est d'éviter
+  le mauvais emploi d'outils, la mauvaise gestion des ressources et l'exécution aveugle.
+inherits:
+  - kilo-tool-inventory
+  - session-boot-design
+depends_on:
+  - ATOM-062-protocol-triad
+  - ATOM-HARNESS-ENGINEERING-RELIABLE-AGENTS
+capabilities:
+  - name: tool-selection
+    description: "Choisit les outils adaptés à l'action avant exécution"
+  - name: resource-allocation
+    description: "Vérifie que les ressources (RAM, CPU, ports, réseau BDCP) sont disponibles"
+  - name: tool-proof
+    description: "Produit une preuve matérielle du choix d'outils (hash SHA-256 + UTC)"
+states:
+  - name: IDLE
+    gate_to_next: ANALYZE_ACTION
+  - name: ANALYZE_ACTION
+    gate_to_next: SELECT_TOOLS
+  - name: SELECT_TOOLS
+    gate_to_next: ALLOCATE_RESOURCES
+  - name: ALLOCATE_RESOURCES
+    gate_to_next: DOCUMENT_PROOF
+  - name: DOCUMENT_PROOF
+    gate_to_next: READY_TO_EXECUTE
+functions:
+  - id: F1
+    name: ANALYZE_ACTION_TYPE
+    state: IDLE→ANALYZE_ACTION
+    description: "Détermine le type d'action (navigation CDP, écriture fichier, exécution script, etc.)"
+  - id: F2
+    name: SELECT_MATCHING_TOOLS
+    state: ANALYZE_ACTION→SELECT_TOOLS
+    description: "Sélectionne les outils compatibles avec l'action et les contraintes (BDCP, profil 2, port 9222)"
+  - id: F3
+    name: CHECK_RESOURCE_AVAILABILITY
+    state: SELECT_TOOLS→ALLOCATE_RESOURCES
+    description: "Vérifie RAM, CPU, ports, services réseau avant engagement"
+  - id: F4
+    name: DOCUMENT_TOOL_PROOF
+    state: ALLOCATE_RESOURCES→DOCUMENT_PROOF
+    description: "Écrit le choix d'outils avec hash SHA-256 + timestamp UTC"
+invariant: "Aucune action ne démarre sans sélection et documentation préalables des outils."
+genes:
+  - id: G1
+    name: select-before-execute
+    description: "Toujours choisir les outils avant d'agir"
+  - id: G2
+    name: prove-selection
+    description: "Toujours produire une preuve matérielle du choix d'outils"
+anti_patterns:
+  - missing_gene: select-before-execute
+    pathology: "Exécution aveugle → mauvais outil, mauvaise ressource, échec silencieux"
+  - missing_gene: prove-selection
+    pathology: "Choix non documenté → non traçable, non reproductible"
+cross_references:
+  - design: kilo-shard-boot
+    relation: extends-v-1
+  - design: no-silent-import-masking
+    relation: complements
+  - design: auto-dev
+    relation: uses-for-resource-check
+  - skill: tool-selection-pre-routine
+    relation: implements
+  - workflow: pipeline-session-boot-closeout
+    relation: called-in-pre-routine
