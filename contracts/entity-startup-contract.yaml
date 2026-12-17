@@ -3,7 +3,9 @@
 # Version : 1.0.0
 # IntentHash : 0xENTITY_STARTUP_CONTRACT_20261207
 
+contract_id: entity-startup
 version: "1.0.0"
+layer: L0-CANON
 intent_hash: 0xENTITY_STARTUP_CONTRACT_20261207
 date: "2026-12-07"
 status: active
