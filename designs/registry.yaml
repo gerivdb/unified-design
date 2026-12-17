@@ -1,0 +1,137 @@
+# Registre des designs Unified-Design (L0-CANON)
+# Source of truth pour le Design Suprême et le parcours JEVX
+# Généré et maintenu mécaniquement — ne pas éditer à la main sans mettre à jour l'index JEVX
+
+version: "1.0.0"
+intent_hash: 0xDESIGN_REGISTRY_20261123
+status: active
+layer: L0
+generated_at_utc: "2026-11-23T23:45:00Z"
+
+designs:
+  - name: engine-ontology
+    path: designs/engine-ontology/design.yaml
+    intent_hash: 0xONTOLOGY_ENGINE_20261123
+    layer: L0
+    domain: ontology.engine
+    status: active
+    repo_proprietaire: gerivdb/unified-design
+    inherits:
+      - ecosystem-meta-coherence
+      - safe-action-pattern
+      - design-ops-loop
+    depends_on:
+      - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+      - ATOM-STOP-CONDITION
+      - ATOM-GATE-LAYERS
+      - ATOM-INDEPENDENT-SOURCES-RULE
+      - ATOM-DELTA-CHECK
+      - ATOM-CARRY-FORWARD-PRINCIPLE
+
+  - name: supreme-design
+    path: designs/supreme-design/design.yaml
+    intent_hash: 0xDESIGN_SUPREME_20261123
+    layer: L0
+    domain: design.meta
+    status: active
+    repo_proprietaire: gerivdb/unified-design
+    inherits:
+      - ecosystem-meta-coherence
+      - meta-cluster-design
+      - meta-design-self-healing
+      - safe-action-pattern
+    depends_on:
+      - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+      - ATOM-STOP-CONDITION
+      - ATOM-GATE-LAYERS
+      - ATOM-INDEPENDENT-SOURCES-RULE
+      - ATOM-DELTA-CHECK
+      - ATOM-CARRY-FORWARD-PRINCIPLE
+
+  - name: jevx-supreme-engine
+    path: designs/jevx-supreme-engine/design.yaml
+    intent_hash: 0xDESIGN_JEVX_SUPREME_ENGINE_20261123
+    layer: L4
+    domain: engine.jevx
+    status: active
+    repo_proprietaire: gerivdb/unified-design
+    inherits:
+      - supreme-design
+      - engine-ontology
+      - jevx-engineering
+      - ecosystem-meta-coherence
+      - safe-action-pattern
+    depends_on:
+      - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+      - ATOM-STOP-CONDITION
+      - ATOM-GATE-LAYERS
+      - ATOM-INDEPENDENT-SOURCES-RULE
+      - ATOM-DELTA-CHECK
+      - ATOM-CARRY-FORWARD-PRINCIPLE
+
+  - name: skill-ontology
+    path: designs/skill-ontology/design.yaml
+    intent_hash: 0xONTOLOGY_SKILL_20261123
+    layer: L4
+    domain: ontology.skill
+    status: active
+    repo_proprietaire: gerivdb/SKILLS
+    inherits:
+      - ecosystem-meta-coherence
+      - safe-action-pattern
+      - design-ops-loop
+    depends_on:
+      - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+      - ATOM-STOP-CONDITION
+      - ATOM-GATE-LAYERS
+      - ATOM-INDEPENDENT-SOURCES-RULE
+      - ATOM-DELTA-CHECK
+      - ATOM-CARRY-FORWARD-PRINCIPLE
+
+  - name: citizen-ontology
+    path: designs/citizen-ontology/design.yaml
+    intent_hash: 0xONTOLOGY_CITIZEN_20261123
+    layer: L3
+    domain: ontology.citizen
+    status: active
+    repo_proprietaire: gerivdb/CITIZENS
+    inherits:
+      - ecosystem-meta-coherence
+      - safe-action-pattern
+      - design-ops-loop
+    depends_on:
+      - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+      - ATOM-STOP-CONDITION
+      - ATOM-GATE-LAYERS
+      - ATOM-INDEPENDENT-SOURCES-RULE
+      - ATOM-DELTA-CHECK
+      - ATOM-CARRY-FORWARD-PRINCIPLE
+
+cross_references:
+  - design: engine-ontology
+    relates_to: skill-ontology
+    type: domaine_ontologique
+  - design: engine-ontology
+    relates_to: citizen-ontology
+    type: domaine_ontologique
+  - design: supreme-design
+    relates_to: engine-ontology
+    type: coordonne
+  - design: supreme-design
+    relates_to: skill-ontology
+    type: coordonne
+  - design: supreme-design
+    relates_to: citizen-ontology
+    type: coordonne
+  - design: jevx-supreme-engine
+    relates_to: supreme-design
+    type: parcourt
+  - design: jevx-supreme-engine
+    relates_to: engine-ontology
+    type: parcourt
+
+invariants:
+  - chaque design doit avoir un intent_hash unique
+  - chaque design doit avoir un implementation_contract
+  - chaque design doit être parcourable par JEVX (intent_hash indexable)
+  - aucun design orphelin n'est autorisé

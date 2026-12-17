@@ -1,0 +1,78 @@
+---
+name: ragx-pipeline-integration
+version: "1.0.0"
+status: active
+layer: L0-CANON/unified-design
+intent_hash: 0xDESIGN_RAGX_PIPELINE_INTEGRATION_20261207
+description: >
+  Intégration de RAGX (L0-CANON) comme couche de stockage/distribution de preuves
+  matérielles dans le pipeline d'opérationnalité 100% LOOPX L3.
+  RAGX fournit : WAL durable (wal_fsync, wal_durable_commit), stockage de preuves
+  SHA-256, recherche/distillation (ragx_query), vérification d'invariants (grounding,
+  homology, persistence, filtration, gradient, points-topology, scalar-ghost),
+  et contrat de cohérence causale (barcode pairs, persistence pairs).
+inherits:
+  - ragx-grounding
+  - ragx-persistence
+  - ragx-retrieval
+  - ragx-filtration
+  - ragx-gradient
+  - ragx-homology
+  - ragx-points-topology
+  - ragx-scalar-ghost
+depends_on:
+  - design: no-silent-import-masking
+  - design: kilo-shard-boot
+  - design: post-proof-material
+  - design: post-dax-register
+capabilities:
+  - name: ragx-distill
+    description: "Envoie les preuves matérielles dans le vault RAGX pour stockage durable"
+  - name: ragx-query
+    description: "Recherche/distillation dans le vault RAGX via ragx_query.py"
+  - name: ragx-invariant-check
+    description: "Vérifie les invariants de cohérence causale (barcode, persistence, homology)"
+states:
+  - name: IDLE
+    gate_to_next: DISTILL
+  - name: DISTILL
+    gate_to_next: VERIFY
+  - name: VERIFY
+    gate_to_next: STORE
+  - name: STORE
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: DISTILL_TO_RAGX
+    state: IDLE→DISTILL
+    description: "Post-routine post-ragx-distill : envoie les preuves dans vault ragx-governance"
+  - id: F2
+    name: VERIFY_INVARIANTS
+    state: DISTILL→VERIFY
+    description: "Vérifie les invariants RAGX (grounding, homology, persistence)"
+  - id: F3
+    name: STORE_WAL
+    state: VERIFY→STORE
+    description: "Écrit dans le WAL RAGX avec wal_fsync, wal_durable_commit"
+invariant: "Toute preuve matérielle doit être stockée dans RAGX avec WAL durable et vérifiée par invariants de cohérence."
+genes:
+  - id: G1
+    name: ragx-distill
+    description: "Toute preuve doit être distillée dans RAGX"
+  - id: G2
+    name: ragx-invariant
+    description: "Toute preuve doit passer les vérifications d'invariants RAGX"
+anti_patterns:
+  - missing_gene: ragx-distill
+    pathology: "Preuve non stockée dans RAGX → perte de traçabilité causale"
+  - missing_gene: ragx-invariant
+    pathology: "Preuve non vérifiée par invariants → risque d'hallucination"
+cross_references:
+  - repo: gerivdb/RAGX
+    relation: stores_proofs
+  - design: post-proof-material
+    relation: consumes_proofs
+  - design: post-dax-register
+    relation: consumes_dax_entries
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in-post-routines
