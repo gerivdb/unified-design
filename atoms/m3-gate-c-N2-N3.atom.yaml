@@ -1,0 +1,57 @@
+---
+name: m3-gate-c-N2-N3
+version: "1.0.0"
+type: atom
+stratum: L0-CANON
+level_transition: "N2->N3"
+gate_id: gate_N2_N3
+description: >
+  Primitive M3 du gate C de passage N2→N3. Vérifie que ROOTX et CURX passent
+  (causalité validée, curriculum de validation opérationnel) avant d'autoriser
+  la transition vers N3.
+parameters:
+  coverage_required: 1.0
+  n2n3_requirements:
+    - rootx_passe: true
+    - curx_passe: true
+    - curriculum_validation_operationnel: true
+  proof_required:
+    - hash_sha256
+    - timestamp_utc
+    - registre_ax
+    - commit_git_atomic
+invariants:
+  - rootx_et_curx_passent: true
+  - preuve_fraiche_obligatoire: true
+  - pas_de_passage_silencieux_n2_vers_n3: true
+references:
+  - CONCEPT-CHECK-GATE-CYCLE.md
+  - CONCEPT-MAPPING-L-N-METAENGINEERING.md
+  - ADR-0221-plan-totalite-mapping-l-n
+---
+
+# M3 Gate C — N2→N3
+
+## Rôle
+
+Contrôle de passage du niveau N2 (causalité, ROOTX) vers N3 (curriculum, CURX).
+
+## Condition de passage
+
+- ROOTX passe (causalité validée, absence de cycles)
+- CURX passe (curriculum de validation opérationnel, cycles P1→P7)
+
+## Preuve fraîche requise (4 éléments)
+
+- Hash SHA-256 de chaque fichier créé/déclaré
+- Timestamp UTC de la validation
+- Référence au registre AX mis à jour
+- Lien vers le commit Git Atomic (branche feat/, PR via API GitHub)
+
+## Invariants
+
+- I-C1 : Aucun passage N2→N3 sans gate C validé
+- I-C2 : Preuve fraîche complète (4 éléments)
+- I-C3 : Pas de passage silencieux
+
+---
