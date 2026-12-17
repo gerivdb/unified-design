@@ -1,0 +1,76 @@
+---
+name: git-branch-lifecycle
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_GIT_BRANCH_LIFECYCLE_20261211
+description: >
+  Design du cycle de vie d'une branche git : création, renommage pour
+  conformité taxonomie ALFRED, suppression protégée, merge. Toute mutation
+  de branche passe par une vérification dirty state et une preuve DAX.
+inherits:
+  - git-upstream-remediation
+  - safe-action-gate
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-STOP-CONDITION
+capabilities:
+  - name: create-branch
+    description: "Création de branche conforme pattern ALFRED"
+  - name: rename-branch
+    description: "Renommage branche non conforme avant push"
+  - name: delete-branch
+    description: "Suppression protégée uniquement après push vers origin"
+  - name: merge-branch
+    description: "Merge PR avec inspection des conflits"
+states:
+  - name: IDLE
+    gate_to_next: DIRTY_CHECK
+  - name: DIRTY_CHECK
+    gate_to_next: ACTION_OK
+  - name: ACTION
+    gate_to_next: ACTION_OK
+  - name: ACTION_OK
+    gate_to_next: PROOF_OK
+  - name: PROOF
+    gate_to_next: PROOF_OK
+functions:
+  - id: F1
+    name: CHECK_DIRTY_STATE
+    state: IDLE→DIRTY_CHECK
+    description: "Vérification git status --short avant toute mutation"
+    veto: true
+  - id: F2
+    name: VALIDATE_TAXONOMY
+    state: DIRTY_CHECK→ACTION
+    description: "Vérification pattern ^[a-z]+/[a-z0-9-]+-[a-z0-9-]+-\d+$"
+  - id: F3
+    name: EXECUTE_ACTION
+    state: ACTION_OK→PROOF
+    description: "Création / rename / delete / merge de branche"
+  - id: F4
+    name: RECORD_PROOF
+    state: PROOF_OK→DONE
+    description: "Enregistrement DAX git_proofs (action, branche, hash SHA-256, UTC)"
+invariant: "Aucune branche n'est supprimée sans avoir d'abord été poussée vers origin."
+genes:
+  - id: G1
+    name: dirty-state-mandatory
+    description: "Vérification dirty state avant toute mutation de branche"
+  - id: G2
+    name: no-loss-principle
+    description: "Sauvegarde distante obligatoire avant suppression"
+  - id: G3
+    name: taxonomy-compliance
+    description: "Pattern ALFRED obligatoire pour toute nouvelle branche"
+anti_patterns:
+  - missing_gene: dirty-state-mandatory
+    pathology: "Mutation sur repo dirty → perte de changements"
+  - missing_gene: no-loss-principle
+    pathology: "Suppression sans push → perte définitive de commits"
+cross_references:
+  - design: git-upstream-remediation
+  - design: branch-taxonomy-gate
+  - primitive: git-dirty-state-check
+  - primitive: git-branch-taxonomy-validate
+  - skill: git-branch-upstream-configurer
