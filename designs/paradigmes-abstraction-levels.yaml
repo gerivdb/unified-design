@@ -1,0 +1,93 @@
+---
+name: paradigms-abstraction-levels
+version: "1.0.0"
+status: active
+stratum: L0-CANON
+repo: gerivdb/unified-design
+intent_hash: 0xMAPPING_PARADIGMES_NIVEAUX_20261217
+date: "2026-12-17"
+description: >
+  Mapping des 9 paradigmes de unified-design sur l'espace latent discrétisé
+  (triade N/L/C, niveaux 0->6, cloture a 6, pas de N7). Chaque paradigme est
+  declare avec son niveau d'abstraction N, sa strate L, son gate C, son depot
+  gardien, le lien vers sa source et le statut de sa preuve fraiche.
+conforme_a:
+  - docs/architecture/ESPACE-LATENT-DISCRETISE-v1.md
+  - designs/routine-abstraction-levels/design.yaml
+  - atoms/m3-gate-c-N6-closure.atom.yaml
+invariant:
+  - aucun_paradigme_n7: true
+  - routine_xn_appelle_x_inf_seulement: true
+paradigmes:
+  - id: P1
+    nom: Autopoïèse
+    niveau_N: 6
+    strate_L: 0
+    gate_C: 6
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P2
+    nom: Preuve Materielle
+    niveau_N: 5
+    strate_L: 1
+    gate_C: 5
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P3
+    nom: Pole de Regulation
+    niveau_N: 4
+    strate_L: 2
+    gate_C: 4
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P4
+    nom: FFI Hybride
+    niveau_N: 2
+    strate_L: 1
+    gate_C: 2
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P5
+    nom: Taxonomie des Gaps
+    niveau_N: 1
+    strate_L: 0
+    gate_C: 1
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P6
+    nom: Gouvernance BDCP
+    niveau_N: 6
+    strate_L: 0
+    gate_C: 6
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P7
+    nom: Dualite Matiere-Esprit
+    niveau_N: 3
+    strate_L: 3
+    gate_C: 3
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P8
+    nom: Cache Cognitif prealable
+    niveau_N: 2
+    strate_L: 2
+    gate_C: 2
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md#section-7
+    preuve_fraiche: non_applicable_declare_dans_paradigme_9
+  - id: P9
+    nom: Cache Cognitif Causal Geometrique ENV2
+    niveau_N: 3
+    strate_L: 0
+    gate_C: 3
+    depot_guardien: gerivdb/unified-design
+    source: paradigms/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md
+    preuve_fraiche: generee_T3
