@@ -1,0 +1,51 @@
+---
+name: git-branch-taxonomy-validate
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xPRIMITIVE_GIT_BRANCH_TAXONOMY_VALIDATE_20261211
+description: >
+  Primitive de validation de la taxonomie ALFRED pour les branches git.
+  Vérifie qu'une branche respecte le pattern ^[a-z]+/[a-z0-9-]+-[a-z0-9-]+-\d+$
+  avant tout push (Guard 6 du pre-push hook).
+inherits:
+  - safe-action-gate-primitive
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+states:
+  - name: IDLE
+    question: "Une branche doit-elle être validée contre la taxonomie ALFRED ?"
+  - name: CHECK_PATTERN
+    question: "Le nom de branche correspond-il au pattern obligatoire ?"
+  - name: VERDICT
+    question: "La branche est-elle conforme (OK) ou non conforme (BLOCK) ?"
+functions:
+  - id: F1
+    name: EXTRACT_BRANCH_NAME
+    state: IDLE→CHECK_PATTERN
+    description: "Récupération du nom de branche courant"
+  - id: F2
+    name: MATCH_PATTERN
+    state: CHECK_PATTERN→VERDICT
+    description: "Regex ^[a-z]+/[a-z0-9-]+-[a-z0-9-]+-\d+$ avec exemptions main/dev"
+  - id: F3
+    name: RETURN_VERDICT
+    state: VERDICT→DONE
+    description: "Retour OK (conforme) ou BLOCK (non conforme, renommage requis)"
+invariant: "Aucune branche non conforme à la taxonomie ALFRED ne peut être poussée vers origin."
+genes:
+  - id: G1
+    name: pattern-mandatory
+    description: "Pattern ALFRED obligatoire pour toute branche poussée"
+  - id: G2
+    name: exemptions-allowed
+    description: "Exemptions explicites : main, dev"
+anti_patterns:
+  - missing_gene: pattern-mandatory
+    pathology: "Push bloqué par Guard 6 du pre-push hook (non détecté en amont)"
+cross_references:
+  - design: git-upstream-remediation
+  - design: git-branch-lifecycle
+  - design: branch-taxonomy-gate
+  - skill: git-branch-upstream-configurer
