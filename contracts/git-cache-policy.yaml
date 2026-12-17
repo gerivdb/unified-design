@@ -1,0 +1,59 @@
+---
+type: CONTRACT
+name: git-cache-policy
+contract_id: git-cache-policy
+version: "1.0.0"
+layer: L0-CANON
+intent_hash: 0xCONTRACT_GIT_CACHE_20261208
+date: "2026-12-08"
+status: active
+owner: L4-TOOLS
+repo: gerivdb/SKILLS
+local_path: D:\DO\WEB\TOOLS\L0-CANON\unified-design\contracts\git-cache-policy.yaml
+
+description: |
+  Contrat de politique de cache de build.
+  Définit les règles de cache basé sur hash SHA-256 des fichiers pour
+  éviter les recompilations et re-tests inutiles.
+
+inputs:
+  - name: repo_path
+    type: string
+    description: Chemin absolu du dépôt
+    required: true
+  - name: cache_max_size_mb
+    type: int
+    default: 1024
+    description: Taille maximale du cache en Mo
+  - name: cache_ttl_days
+    type: int
+    default: 7
+    description: Durée de vie du cache en jours
+  - name: hash_algorithm
+    type: string
+    default: "sha256"
+    description: Algorithme de hash utilisé pour le cache
+
+outputs:
+  - name: cache_hit
+    type: boolean
+    description: Le cache est valide (pas de recompilation nécessaire)
+  - name: cached_result
+    type: object
+    description: Résultat mis en cache (statut, artefacts, timestamps)
+  - name: proof
+    type: object
+    description: hash SHA-256 + timestamp UTC
+
+rules:
+  - cache_based_on_hash_sha256: true
+  - cache_invalidation_on_dependency_change: true
+  - preuve_materielle_obligatoire: true
+
+relationships:
+  upstream:
+    - ONTOLOGY.Entity.GitRepo
+    - SKILL.git-sync-scan
+  downstream:
+    - SKILL.git-atomic-committer
+    - CITIZEN.build-cache-citizen

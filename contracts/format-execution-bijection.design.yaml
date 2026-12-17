@@ -1,0 +1,57 @@
+# format-execution-bijection.design.yaml — Contrat L0 M2 : PIANO q_type <-> chemins d'exécution LLUX
+# Découlant du fix LLUX q243 : ggml-model-i2_s.q243 valide côté header mais incompatible avec le chemin packed de --q243-native
+# Lie les q_type produits par PIANO aux chemins d'exécution supportés par LLUX (RAW=0, TRITS_PACKED=1, ggml_type 0/1/2/36).
+
+contract_id: format-execution-bijection
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_FORMAT_EXECUTION_BIJECTION_20261215
+date: "2026-12-15"
+
+invariant:
+  id: M2
+  name: Format-Execution-Bijection
+  statement: "Il doit exister une bijection entre les q_type produits par le format binaire PIANO (.q243) et les chemins d'exécution supportés par LLUX. Aucun q_type ne peut être produit sans chemin d'exécution correspondant, et aucun chemin d'exécution ne peut consommer un q_type non déclaré."
+  source_format: "PIANO .q243 (magic Q243, v1, 332 tensors, q_type, ggml_type 0/1/2/36, dequantizeTensor, I2_S)"
+  moteurs_concernes:
+    - PIANO (producteur .q243)
+    - LLUX (consommateur .q243 via q243_loader.zig, i2s_decode.c)
+    - PLIX (codec cible)
+
+q_type_map:
+  - q_type: 0
+    nom: Q_TYPE_RAW
+    ggml_type: [0, 1, 2, 36]
+    chemin_llux: "dequantizeTensor -> f32 buffer (loadLenient fallback)"
+    support: "oui (chargement f32 via loadLenient)"
+  - q_type: 1
+    nom: Q_TYPE_TRITS_PACKED
+    ggml_type: []
+    chemin_llux: "trit decode (loadLenient)"
+    support: "oui (packed natif)"
+
+ggml_type_map:
+  - ggml_type: 0
+    nom: F32
+    dequant: "direct (copie)"
+  - ggml_type: 1
+    nom: F16
+    dequant: "dequantizeTensor"
+  - ggml_type: 2
+    nom: Q4_0
+    dequant: "dequantizeTensor"
+  - ggml_type: 36
+    nom: I2_S
+    dequant: "i2s_decode.c (raw_len >= n_elems/4 + 4)"
+
+enforcement:
+  fail_fast: true
+  verification_chargement: "q243_loader valide que chaque q_type rencontré possède un chemin d'exécution LLUX déclaré avant de accepter le modèle."
+  incompatibilite: "En cas d'absence de chemin, le chargement échoue (jamais de segfault en forward)."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque validation de bijection q_type/chemin est consignée avec hash SHA-256 et timestamp UTC"
