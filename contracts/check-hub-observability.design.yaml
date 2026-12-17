@@ -1,0 +1,39 @@
+# check-hub-observability.design.yaml — Contrat L0 D3 : agregation PULSE (runtime) + ARGUS (audit) + RLM-METRICS (phi-CPS)
+# Formalise le contrat d'aggregation entre PULSE, ARGUS et RLM-METRICS pour l'observabilite du hub.
+
+contract_id: check-hub-observability
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_CHECK_HUB_OBSERVABILITY_20261215
+date: "2026-12-15"
+
+invariant:
+  id: D3
+  name: Check-Hub-Observability
+  statement: "L'observabilite du hub est assuree par l'agregation de trois sources : PULSE (telemetrie runtime), ARGUS (audit/securite) et RLM-METRICS (score phi-CPS, sante de production, detection de deriva). Aucune de ces sources ne peut etre omise sans degradation declaree."
+  composants:
+    - nom: PULSE
+      role: "Telemetrie et metriques runtime du hub"
+      couche: N3 (orchestration/execution)
+    - nom: ARGUS
+      role: "Audit, detection de gaps/impenses/contradictions (couche N+2)"
+      couche: N+2
+    - nom: RLM-METRICS
+      role: "Score phi-CPS, pret-a-produire, detection de deriva (couche N+4)"
+      couche: N+4
+
+aggregation:
+  mode: "agregation zentrale via check-hub (POLE-CHECK-001)"
+  donnees_agregees: [metriques_runtime_PULSE, alertes_securite_ARGUS, score_phi_CPS_RLM]
+  fail_policy: "Si une source d'observabilite est indisponible, le hub declare un statut degrade (jamais de silence)."
+
+enforcement:
+  sources_obligatoires: [PULSE, ARGUS, RLM-METRICS]
+  pas_de_silence: "Indisponibilite d'une source -> statut degrade declare, jamais d'omission silencieuse."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque cycle d'aggregation PULSE+ARGUS+RLM-METRICS est consigne avec hash SHA-256 et timestamp UTC"
