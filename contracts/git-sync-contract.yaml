@@ -1,0 +1,78 @@
+---
+type: CONTRACT
+name: git-sync-contract
+contract_id: git-sync-contract
+version: "1.0.0"
+layer: L0-CANON
+intent_hash: 0xCONTRACT_GIT_SYNC_20261208
+date: "2026-12-08"
+status: active
+owner: L4-TOOLS
+repo: gerivdb/SKILLS
+local_path: D:\DO\WEB\TOOLS\L0-CANON\unified-design\contracts\git-sync-contract.yaml
+
+description: |
+  Contrat de scan et synchronisation des dépôts git.
+  Définit les règles de scan, de classement par thème, et de détection des changements.
+
+inputs:
+  - name: repo_path
+    type: string
+    description: Chemin absolu du dépôt git
+    required: true
+  - name: include_untracked
+    type: boolean
+    default: true
+    description: Inclure les fichiers non trackés
+  - name: include_modified
+    type: boolean
+    default: true
+    description: Inclure les fichiers modifiés
+  - name: include_deleted
+    type: boolean
+    default: true
+    description: Inclure les fichiers supprimés
+  - name: group_by
+    type: string
+    default: "theme"
+    description: Mode de regroupement (theme, extension, none)
+
+outputs:
+  - name: repo_path
+    type: string
+    description: Chemin du dépôt scanné
+  - name: current_branch
+    type: string
+    description: Branche courante
+  - name: total_changes
+    type: int
+    description: Nombre total de changements
+  - name: themes
+    type: object
+    description: Dictionnaire theme -> liste de fichiers
+  - name: untracked_count
+    type: int
+    description: Nombre de fichiers non trackés
+  - name: modified_count
+    type: int
+    description: Nombre de fichiers modifiés
+  - name: deleted_count
+    type: int
+    description: Nombre de fichiers supprimés
+  - name: proof
+    type: object
+    description: hash SHA-256 + timestamp UTC
+
+rules:
+  - scan_avant_commit: true
+  - classement_par_theme: true
+  - detection_fichiers_non_trackes: true
+  - preuve_materielle_obligatoire: true
+
+relationships:
+  upstream:
+    - ONTOLOGY.entity-git-repo
+    - ONTOLOGY.lifecycle-commit
+  downstream:
+    - SKILL.git-atomic-committer
+    - CITIZEN.git-sync-daemon

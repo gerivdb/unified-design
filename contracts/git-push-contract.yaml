@@ -1,0 +1,58 @@
+---
+type: CONTRACT
+name: git-push-contract
+contract_id: git-push-contract
+version: "1.0.0"
+layer: L0-CANON
+intent_hash: 0xCONTRACT_GIT_PUSH_20261208
+date: "2026-12-08"
+status: active
+owner: L4-TOOLS
+repo: gerivdb/SKILLS
+local_path: D:\DO\WEB\TOOLS\L0-CANON\unified-design\contracts\git-push-contract.yaml
+
+description: |
+  Contrat de push git sécurisé.
+  Définit les règles de push séquentiel vers un remote avec vérification de divergence et d'absence de secrets.
+
+inputs:
+  - name: repo_path
+    type: string
+    description: Chemin absolu du dépôt
+    required: true
+  - name: branch
+    type: string
+    description: Branche à pousser
+    required: true
+  - name: remote
+    type: string
+    default: origin
+    description: Nom du remote (défaut: origin)
+  - name: auto_force
+    type: boolean
+    default: false
+    description: Autoriser --force (déconseillé)
+
+outputs:
+  - name: push_status
+    type: string
+    description: "success", "rejected", "error"
+  - name: remote_hash
+    type: string
+    description: Hash du commit distant après push
+  - name: proof
+    type: object
+    description: hash SHA-256 + timestamp UTC
+
+rules:
+  - verification_remote_avant_push: true
+  - verification_divergence: true
+  - push_sequentiel_par_depot: true
+  - preuve_materielle_obligatoire: true
+
+relationships:
+  upstream:
+    - SKILL.git-atomic-committer
+    - ONTOLOGY.lifecycle-push
+  downstream:
+    - CITIZEN.git-push-sentinel
