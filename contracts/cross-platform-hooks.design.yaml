@@ -1,0 +1,40 @@
+# cross-platform-hooks.design.yaml — Contrat L0 E2 : standard hooks Windows/PowerShell compatible
+# Découlant du pre-commit casse sur Windows (les deux commits utilises git commit --no-verify)
+# Les hooks .githooks/ doivent etre executables sous Windows sans interface graphique ni prompt interactif.
+
+contract_id: cross-platform-hooks
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_CROSS_PLATFORM_HOOKS_20261215
+date: "2026-12-15"
+
+invariant:
+  id: E2
+  name: Cross-Platform-Hooks
+  statement: "Tout hook git (.githooks/pre-commit.ps1, pre-push, etc.) doit s'executer sous Windows sans declencher de fenetre console visible, de popup UAC ni de prompt interactif. Les appels PowerShell passent par un wrapper silencieux (cmd /c ou shebang POSIX ; pwsh avec -WindowStyle Hidden)."
+  interdiction:
+    - pwsh -Command inline dans un hook
+    - powershell -Command / -File sans -WindowStyle Hidden
+    - Read-Host / ReadKey / pause dans un hook
+    - appel direct a pwsh sans masquage de fenetre
+
+standard_execution:
+  wrapper_recommande: "cmd /c \"powershell -NoProfile -ExecutionPolicy Bypass -File <script.ps1>\""
+  shebang_posix: "#!/bin/sh ou #!/usr/bin/env bash (jamais #!/usr/bin/env pwsh)"
+  communication: "codes de sortie (0 = succes, 1 = echec) + JSON sur stdout uniquement ; aucune interaction utilisateur."
+
+repos_concernes:
+  - gerivdb/LLUX
+  - gerivdb/JEVX
+  - gerivdb/REPO-STANDARDS
+
+enforcement:
+  pre_commit_windows: "Reparer .githooks/pre-commit.ps1 dans LLUX, JEVX, REPO-STANDARDS pour execution compatible PowerShell Windows."
+  verification_pre_commit: "Le hook debug_enforcer scanne les fichiers staging et bloque le commit si pattern pwsh -Command / powershell -Command / shebang #!/usr/bin/env pwsh detecte."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque execution de hook est consignee avec code de sortie, hash SHA-256, timestamp UTC"

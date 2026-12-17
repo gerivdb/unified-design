@@ -1,0 +1,50 @@
+# causal-probe.design.yaml — Contrat L0 E3 : sondes REA sandbox/lecture seule, pas d'auto-promotion
+# Découlant du besoin de reconstruire les arêtes manquantes dans KG-CAUSAL sans auto-promotion (contrat rea-causal-probe deja present).
+
+contract_id: causal-probe
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_CAUSAL_PROBE_20261215
+date: "2026-12-15"
+
+invariant:
+  id: E3
+  name: Causal-Probe
+  statement: "Une sonde de retro-ingenierie causale (REA) opere en sandbox, lecture seule, sur une copie de l'artefact/binaire/repo cible. Elle produit une hypothese causale structuree (Observation -> Cause -> Effet) et n'a aucun droit d'ecriture directe sur L0-CANON, NEXUS, ni KG-CAUSAL. Aucune auto-promotion vers KG-CAUSAL / CURX sans confirmation HITL ecrite et explicite."
+  contrat_source: "D:\DO\WEB\TOOLS\L0-CANON\unified-design\contracts\rea-causal-probe.yaml"
+
+pipeline:
+  etape_1_loopx:
+    role: "Detection trou causal et transmission artefact a REA"
+    action: "LOOPX invoque REA comme sonde de reconstruction sur copie sandbox"
+  etape_2_rea:
+    role: "Production d'hypothese causale"
+    output: "JSON Observation -> Cause -> Effet (hypothese, pas verite)"
+    fail_policy: "Aucune hypothese non structuree n'est acceptee"
+  etape_3_rootx:
+    role: "Validateur de syntaxe/structure"
+    latency_max_ms: 50
+    fail_policy: "ROOTX echoue (exit 1) si la structure est invalide — pas de fallback allow"
+  etape_4_dag3:
+    role: "Evaluateur de cohérence causale, mode fail-closed"
+    implementation: "metagate_m3.py en mode strict"
+    verdicts: [PASS, PASS_WITH_EXCEPTIONS, DEFER, BLOCKED]
+    prohibition: "Interdiction du fallback allow qui brise la causalité stricte"
+  etape_5_hitl:
+    role: "Validation humaine obligatoire avant injection"
+    condition: "GO HITL explicite et ecrit requis avant toute injection dans KG-CAUSAL ou apprentissage CURX"
+    refus: "DEFER — hypothese conservee en sandbox, non injectee"
+
+enforcement:
+  lecture_seule: true
+  sandbox_obligatoire: true
+  auto_promotion_interdite: true
+  ecriture_directe_interdite: [L0-CANON, NEXUS]
+  profil_chromium_temporaire_interdit: true
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque cycle LOOPX -> REA -> DAG-3 -> (KG-CAUSAL/CURX) est journalise avec hash SHA-256 et timestamp UTC"
