@@ -1,0 +1,197 @@
+---
+name: engine-ontology
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xONTOLOGY_ENGINE_20261123
+inherits:
+  - ecosystem-meta-coherence
+  - safe-action-pattern
+  - design-ops-loop
+depends_on:
+  - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - ATOM-STOP-CONDITION
+  - ATOM-GATE-LAYERS
+  - ATOM-INDEPENDENT-SOURCES-RULE
+  - ATOM-DELTA-CHECK
+  - ATOM-CARRY-FORWARD-PRINCIPLE
+implementation_contract:
+  repo: gerivdb/unified-design
+  repo_root: D:\DO\WEB\TOOLS\L0-CANON\unified-design
+  artifacts:
+    - path: designs/engine-ontology/design.yaml
+      must_contain:
+        - "name: engine-ontology"
+        - "intent_hash: 0xONTOLOGY_ENGINE_20261123"
+        - "concept_engine"
+        - "anticoncept_engine_orphelin"
+        - "anticoncept_engine_zombie"
+        - "anticoncept_engine_en_double"
+  tests:
+    - scripts/design_impl_verifier.py
+description: >
+  Ontologie fondamentale des engines dans l'écosystème gerivdb. Définit le concept Engine
+  comme unité d'exécution déterministe, traçable et versionnée. Les engines (JEVX, LOOPX,
+  CTULU, KIX, ARGUS, ROOTX, TALEX, etc.) sont les moteurs qui transforment les designs en
+  exécution effective. Définit également les anticoncepts : engine orphelin (non déclaré),
+  engine zombie (processus résident sans declaration VEX), engine en double (deux engines
+  pour le même besoin).
+states:
+  - name: IDLE
+    nature: en attente de déclenchement d'opération sur un engine
+    gate_to_next: ONTOLOGY_CHECK
+    question: "Un engine existe-t-il déjà pour ce besoin d'exécution ?"
+  - name: ONTOLOGY_CHECK
+    nature: vérification ontologique de l'engine (concept, anticoncept, cycle de vie, enregistrement)
+    gate_to_next: ENGINE_USE | ENGINE_REGISTER | BLOCKED
+    question: "L'engine cible est-il déclaré dans le registre des engines ? Statut 'active' ?"
+  - name: ENGINE_USE
+    nature: usage de l'engine existant via son contrat canonique
+    gate_to_next: PROOF | FAIL
+    question: "L'invocation passe-t-elle par le contrat canonique de l'engine (point d'entrée, API, CLI) ?"
+  - name: ENGINE_REGISTER
+    nature: enregistrement d'un nouvel engine dans le registre des engines
+    gate_to_next: PROOF | FAIL
+    question: "Le nouvel engine respecte-t-il le format canonique (nom, type, point_d'entree, contrat, invariants) ?"
+  - name: PROOF
+    nature: enregistrement de la preuve d'usage ou d'enregistrement dans le WAL
+    gate_to_next: DONE | FAIL
+    question: "La preuve d'exécution (hash SHA-256, code de retour, trace) est-elle enregistrée ?"
+  - name: DONE
+    nature: opération engine terminée et validée
+    gate_to_next: IDLE
+    question: "L'opération est-elle terminée et l'engine indexé ?"
+  - name: BLOCKED
+    nature: opération bloquée (engine manquant, engine zombie, anticoncept détecté)
+    gate_to_next: IDLE
+    question: "L'anticoncept a-t-il été résolu par HITL ?"
+  - name: FAIL
+    nature: opération échouée (ontologie invalide, preuve manquante)
+    gate_to_next: IDLE
+    question: "L'échec est-il documenté ?"
+functions:
+  - id: F1
+    name: VERIFIER_ENGINE_EXISTANT
+    state: IDLE→ONTOLOGY_CHECK
+    description: "Vérifie qu'un engine existe déjà dans le registre des engines pour ce besoin d'exécution"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+    veto: true
+  - id: F2
+    name: VERIFIER_STATUT_ENGINE
+    state: ONTOLOGY_CHECK
+    description: "Vérifie que l'engine cible a le statut 'active' dans le registre des engines"
+    implements: ATOM-GATE-LAYERS
+    veto: true
+  - id: F3
+    name: INTERDIRE_ENGINE_ZOMBIE
+    state: ONTOLOGY_CHECK→ENGINE_USE
+    description: "Si un engine existe, interdit tout processus résident ad hoc qui ferait office d'engine non déclaré"
+    implements: ATOM-STOP-CONDITION
+    veto: true
+  - id: F4
+    name: INVOQUER_ENGINE
+    state: ENGINE_USE
+    description: "Invoque l'engine existant via son contrat canonique (point d'entrée, API, CLI, contrat VEX)"
+    implements: ecosystem-meta-coherence
+  - id: F5
+    name: ENREGISTRER_ENGINE
+    state: ONTOLOGY_CHECK→ENGINE_REGISTER
+    description: "Enregistre un nouvel engine dans le registre des engines (nom, type, point_d'entree, contrat, invariants, strate)"
+    implements: safe-action-pattern
+  - id: F6
+    name: ENREGISTRER_PREUVE_WAL
+    state: ENGINE_USE|ENGINE_REGISTER→PROOF
+    description: "Enregistre la preuve d'usage ou d'enregistrement dans le WAL (WAL-0x243) avec hash SHA-256"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+    veto: true
+  - id: F7
+    name: VALIDER_HEALTH_CHECK_ENGINE
+    state: PROOF→DONE
+    description: "Valide que l'engine passe son health check et que son état est cohérent"
+    implements: ATOM-DELTA-CHECK, ATOM-CARRY-FORWARD-PRINCIPLE
+invariant: "Aucun processus résident ne peut faire office d'engine sans déclaration dans le registre des engines. Tout besoin d'exécution déterministe doit passer par un engine déclaré."
+genes:
+  - id: G1
+    name: engine-prealable
+    description: "Avant tout processus d'exécution, vérifier qu'aucun engine existant ne couvre le besoin"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+  - id: G2
+    name: engine-actif
+    description: "Un engine doit avoir le statut 'active' pour être invoqué"
+    implements: ATOM-GATE-LAYERS
+  - id: G3
+    name: pas-de-engine-zombie
+    description: "Interdiction absolue de lancer un processus résident faisant office d'engine sans déclaration"
+    implements: ATOM-STOP-CONDITION
+  - id: G4
+    name: preuve-horodatee
+    description: "Toute opération engine doit produire une preuve horodatée dans le WAL"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+anti_patterns:
+  - missing_gene: engine-prealable
+    pathology: "Processus d'exécution lancé sans vérification d'un engine existant → duplication, dette technique"
+    mdu_atom: ATOM-INDEPENDENT-SOURCES-RULE
+  - missing_gene: pas-de-engine-zombie
+    pathology: "Processus résident fait office d'engine sans déclaration → zombie process, perte de traçabilité"
+    mdu_atom: ATOM-STOP-CONDITION
+  - missing_gene: preuve-horodatee
+    pathology: "Opération engine sans preuve WAL → échec silencieux, non auditable"
+    mdu_atom: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+concepts:
+  - id: C1
+    name: engine-concept
+    description: "Un engine est une unité d'exécution déterministe, traçable et versionnée, déclarée dans le registre des engines avec un contrat canonique (nom, type, point_d_entree, contrat, invariants, strate, cycle_de_vie)"
+    category: ontologique
+    implante_par: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - id: C2
+    name: engine-registry
+    description: "Registre unique des engines, source of truth pour l'invocation des engines"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+anticoncepts:
+  - id: A1
+    name: engine-orphelin
+    description: "Engine non déclaré dans le registre, ou processus d'exécution sans contrat canonique"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_engine_existant
+  - id: A2
+    name: engine-zombie
+    description: "Processus résident faisant office d'engine sans déclaration dans le registre des engines"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_engine_existant
+  - id: A3
+    name: engine-en-double
+    description: "Deux engines déclarés pour le même besoin d'exécution, créant de la redondance et de l'ambiguïté"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_doublon_engine
+inheritance_loop: |
+  IDLE → ONTOLOGY_CHECK → ENGINE_USE|ENGINE_REGISTER → PROOF → DONE → IDLE
+                                         │
+                                         ▼
+                            injecté dans le IDLE suivant (prochaine opération engine)
+cross_references:
+  - repo: gerivdb/ONTOLOGY
+    relation: host_ontologie_engine
+    path: ONTOLOGY.yaml / concepts.engine
+  - repo: gerivdb/unified-design
+    relation: documents
+    path: designs/engine-ontology/design.yaml
+  - repo: gerivdb/ENV3-repo
+    relation: hosts_rule
+    path: .kilocode/rules/
+  - design: ecosystem-meta-coherence-gate
+  - design: safe-action-pattern
+  - design: design-ops-loop
+  - design: harness-engineering-reliable-agents
+  - atom: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - atom: ATOM-STOP-CONDITION
+  - atom: ATOM-GATE-LAYERS
+  - primitive: engine-ontology-primitive
+  - skill: mdu-integrity-checker
+  - skill: ontology-term-gate-skill
+  - adr: ADR-2026-11-23-008-COORDONNEE-DEPLOIEMENT-M3-TREE-BRANCH
+  - prd_moc: PRD-MOC-ENGINE-ONTOLOGY-20261123
+  - moc: MOC-ENGINE-ONTOLOGY-20261123

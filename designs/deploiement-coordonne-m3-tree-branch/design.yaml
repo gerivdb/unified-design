@@ -1,0 +1,230 @@
+---
+name: deploiement-coordonne-m3-tree-branch
+version: "1.1.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_COORDONNEE_DEPLOIEMENT_M3_TREE_BRANCH_20261123
+inherits:
+  - ecosystem-meta-coherence
+  - safe-action-pattern
+  - design-ops-loop
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - ATOM-STOP-CONDITION
+  - ATOM-CONFIDENCE-THRESHOLD
+  - ATOM-INDEPENDENT-SOURCES-RULE
+  - ATOM-DELTA-CHECK
+  - ATOM-CARRY-FORWARD-PRINCIPLE
+  - ATOM-LOOPX-COMPATIBILITY
+  - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+description: >
+  Pattern de déploiement coordonné M3 TREE + M3 BRANCH pour tout déploiement
+  multi-dépôt d'arbres décisionnels topologiques. Transforme un déploiement
+  linéaire et répétitif en une opération d'ingénierie coordonnée, traçable et
+  reproductible. Formalise le réflexe de coordination émergé lors du déploiement
+  M3 TREE sur 53 dépôts : M3-BRANCH central préalable, vérification de cycle
+  obligatoire, preuve d'absence de cycle enregistrée dans le WAL, un fichier
+  par commit, et compatibilité avec LOOPX (engine de loops) et les concepts/
+  anticoncepts ontologiques (ADMG > DAG, DCG pour les designs basés sur les
+  loops, concept = structure valide acyclique, anticoncept = cycle/référence
+  circulaire).
+states:
+  - name: IDLE
+    nature: en attente de déclenchement de déploiement
+    gate_to_next: PREPARE
+    question: "Un déploiement M3 TREE sur un nouveau dépôt est-il demandé ?"
+  - name: PREPARE
+    nature: préparation du M3-BRANCH central, vérification du SOT, chargement ontologique LOOPX
+    gate_to_next: CYCLE_CHECK | BLOCKED
+    question: "Le M3-BRANCH central existe-t-il et est-il valide ? Le dépôt cible est-il répertorié dans known_repositories.yaml ? LOOPX est-il accessible ?"
+  - name: CYCLE_CHECK
+    nature: détection de cycle dans le graphe de dépendances (ADMG / DCG)
+    gate_to_next: LOOP_CHECK | BLOCKED
+    question: "L'algorithme DFS détecte-t-il un cycle dans le graphe de dépendances inter-dépôts ? Le graphe est-il un ADMG valide ?"
+  - name: LOOP_CHECK
+    nature: vérification de compatibilité avec LOOPX (loops, antiloops, concept/anticoncept)
+    gate_to_next: DEPLOY | BLOCKED
+    question: "Le déploiement est-il compatible avec LOOPX ? Aucun antilope n'est-il introduit ? Le concept ontologique est-il respecté ?"
+  - name: DEPLOY
+    nature: écriture du M3-TREE-ADR.md et commit isolé
+    gate_to_next: PROOF | FAIL
+    question: "Le M3-TREE-ADR.md a-t-il été écrit avec la structure 5 niveaux, les règles de cohérence et la dimension DCG/loops ?"
+  - name: PROOF
+    nature: enregistrement de la preuve d'absence de cycle et de compatibilité LOOPX dans le WAL
+    gate_to_next: DONE | FAIL
+    question: "Le hash WAL, le graphe sérialisé, le résultat du cycle check, le résultat du loop check et l'état ontologique sont-ils enregistrés ?"
+  - name: DONE
+    nature: déploiement terminé et poussé sur le remote
+    gate_to_next: IDLE
+    question: "Le commit est-il poussé sur le remote du dépôt cible ?"
+  - name: BLOCKED
+    nature: déploiement bloqué, cycle détecté, antilope, ou prérequis manquant
+    gate_to_next: IDLE
+    question: "Le cycle, l'antilope ou les prérequis ont-ils été résolus par HITL ?"
+  - name: FAIL
+    nature: déploiement échoué, preuve manquante
+    gate_to_next: IDLE
+    question: "L'échec est-il documenté et le dépôt remis en état cohérent ?"
+functions:
+  - id: F1
+    name: VERIFIER_SOT
+    state: IDLE→PREPARE
+    description: "Vérifie que le dépôt cible est présent dans known_repositories.yaml avec local_path et strate valides"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+  - id: F2
+    name: VALIDER_M3_BRANCH_CENTRAL
+    state: PREPARE
+    description: "Vérifie que GOVERNANCE-HUB/m3-branch/TREE.md existe et est à jour"
+    implements: ATOM-GATE-LAYERS
+    veto: true
+  - id: F3
+    name: CHARGER_ONTOLOGIE_LOOPX
+    state: PREPARE
+    description: "Charge l'ontologie LOOPX (loops, antiloops, concept, anticoncept) depuis le dépôt LOOPX (L3-CITIZENS)"
+    implements: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+    veto: true
+  - id: F4
+    name: DETECTER_CYCLE
+    state: PREPARE→CYCLE_CHECK
+    description: "Exécute l'algorithme DFS sur le graphe de dépendances inter-dépôts (ADMG/DCG)"
+    implements: ATOM-GATE-LAYERS
+  - id: F5
+    name: BLOQUER_SI_CYCLE
+    state: CYCLE_CHECK→BLOCKED
+    description: "Blocage immédiat si un cycle est détecté (anticoncept) ; signalement du cycle pour correction HITL"
+    implements: ATOM-STOP-CONDITION
+    veto: true
+  - id: F6
+    name: VERIFIER_COMPATIBILITE_LOOPX
+    state: CYCLE_CHECK→LOOP_CHECK
+    description: "Vérifie que le déploiement ne crée pas d'antilope incompatible avec LOOPX et respecte le concept ontologique"
+    implements: ATOM-LOOPX-COMPATIBILITY
+    veto: true
+  - id: F7
+    name: BLOQUER_SI_ANTILOPE
+    state: LOOP_CHECK→BLOCKED
+    description: "Blocage immédiat si un antilope est détecté ; correction requise avant tout déploiement"
+    implements: ATOM-STOP-CONDITION
+    veto: true
+  - id: F8
+    name: ECRIRE_M3_TREE_ADR
+    state: LOOP_CHECK→DEPLOY
+    description: "Écrit ADR/M3-TREE-ADR.md avec structure 5 niveaux, TOPOS comme fondement, règles de cohérence, dimension DCG/loops"
+    implements: ecosystem-meta-coherence
+  - id: F9
+    name: COMMIT_ISOLÉ
+    state: DEPLOY
+    description: "Commit isolé contenant uniquement ADR/M3-TREE-ADR.md (un fichier par commit, règle M3 Branch)"
+    implements: safe-action-pattern
+  - id: F10
+    name: ENREGISTRER_PREUVE_WAL
+    state: DEPLOY→PROOF
+    description: "Enregistre le graphe sérialisé, le résultat du cycle check, le résultat du loop check, l'état ontologique et le hash SHA-256 dans le WAL (WAL-0x243)"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+    veto: true
+  - id: F11
+    name: POUSSER_REMOTE
+    state: PROOF→DONE
+    description: "Pousse le commit sur le remote du dépôt cible (branche courante, pas de force push)"
+    implements: ATOM-DELTA-CHECK, ATOM-CARRY-FORWARD-PRINCIPLE
+invariant: "Aucun déploiement M3 TREE ne peut passer l'état CYCLE_CHECK sans preuve d'absence de cycle (DFS négatif), sans M3-BRANCH central valide, et sans compatibilité LOOPX vérifiée (pas d'antilope)."
+genes:
+  - id: G1
+    name: coordination-prealable
+    description: "Tout déploiement M3 TREE nécessite un M3-BRANCH central préalable et validé"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+  - id: G2
+    name: cycle-interdit
+    description: "Aucun cycle n'est autorisé dans le graphe de dépendances inter-dépôts (ADMG valide, DAG des dépendances)"
+    implements: ATOM-GATE-LAYERS
+  - id: G3
+    name: preuve-horodatee
+    description: "La preuve d'absence de cycle et de compatibilité LOOPX est horodatée et enregistrée dans le WAL"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - id: G4
+    name: commit-isole
+    description: "Chaque déploiement fait l'objet d'un commit isolé (un fichier par commit)"
+    implements: safe-action-pattern
+  - id: G5
+    name: loopx-compatible
+    description: "Tout déploiement M3 TREE doit être compatible avec LOOPX (pas d'antilope, respect du concept/anticoncept ontologique)"
+    implements: ATOM-LOOPX-COMPATIBILITY
+anti_patterns:
+  - missing_gene: coordination-prealable
+    pathology: "Déploiement M3 TREE sans M3-BRANCH central → pas de registre de référence, risque de cycle non détecté"
+    mdu_atom: ATOM-INDEPENDENT-SOURCES-RULE
+  - missing_gene: cycle-interdit
+    pathology: "Déploiement sans vérification de cycle → références circulaires possibles (dépôt A → dépôt B → dépôt A)"
+    mdu_atom: ATOM-GATE-LAYERS
+  - missing_gene: preuve-horodatee
+    pathology: "Déploiement sans preuve WAL → absence de traçabilité, échec silencieux non détectable"
+    mdu_atom: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - missing_gene: commit-isole
+    pathology: "Déploiement groupé de plusieurs fichiers → perte de traçabilité atomique, difficulté de rollback"
+    mdu_atom: safe-action-pattern
+  - missing_gene: loopx-compatible
+    pathology: "Déploiement sans vérification LOOPX → introduction d'antilope, rupture de la cohérence ontologique (concept/anticoncept)"
+    mdu_atom: ATOM-LOOPX-COMPATIBILITY
+concepts:
+  - id: C1
+    name: structure-arborescente-valide
+    description: "Le M3 TREE est une structure arborescente topologique (ADMG) avec dépendances dirigées acycliques (DAG) et relations mixtes, pas une suite de fichiers indépendants"
+    category: ontologique
+    implante_par: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - id: C2
+    name: m3-branch-central
+    description: "Registre unique de référence dans GOVERNANCE-HUB (m3-branch/TREE.md) faisant autorité sur toutes les dépendances inter-dépôts"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+anticoncepts:
+  - id: A1
+    name: reference-circulaire
+    description: "Dépôt A référence dépôt B qui référence dépôt A (ou cycle plus long) ; invalide la structure arborescente M3 TREE"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: algo_DFS
+  - id: A2
+    name: antilope-loopx
+    description: "Introduction d'un loop incompatible avec LOOPX, rompant la cohérence ontologique concept/anticoncept"
+    category: ontologique
+    implante_par: ATOM-LOOPX-COMPATIBILITY
+    detecte_par: verification_loopx
+inheritance_loop: |
+  IDLE → PREPARE → CYCLE_CHECK → LOOP_CHECK → DEPLOY → PROOF → DONE → IDLE
+                                         │
+                                         ▼
+                            injecté dans le IDLE suivant (prochain déploiement)
+cross_references:
+  - repo: gerivdb/unified-design
+    relation: documents
+  - repo: gerivdb/GOVERNANCE-HUB
+    relation: enforces
+    path: m3-branch/TREE.md
+  - repo: gerivdb/GOVERNANCE-HUB
+    relation: hosts
+    path: ADR/ADR-2026-11-23-008-COORDONNEE-DEPLOIEMENT-M3-TREE-BRANCH.md
+  - repo: gerivdb/L3-CITIZENS\LOOPX
+    relation: engine_loops
+    path: D:\DO\WEB\TOOLS\L3-CITIZENS\LOOPX
+  - repo: gerivdb/ENV3-repo
+    relation: hosts_rule
+    path: .kilocode/rules/deploiement-coordonne-m3-tree-branch.md
+  - repo: gerivdb/ENV3-repo
+    relation: hosts_rule
+    path: .kilocode/rules/no-cycle-m3-tree.md
+  - design: ecosystem-meta-coherence-gate
+  - design: safe-action-pattern
+  - design: design-ops-loop
+  - atom: ATOM-GATE-LAYERS
+  - atom: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - atom: ATOM-STOP-CONDITION
+  - atom: ATOM-LOOPX-COMPATIBILITY
+  - atom: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - primitive: deploiement-coordonne-m3-tree-branch-primitive
+  - skill: m3-tree-deploy-skill
+  - workflow: workflow-m3-tree-deploy
+  - adr: ADR-2026-11-23-008-COORDONNEE-DEPLOIEMENT-M3-TREE-BRANCH
+  - adr: ADR-2026-11-23-007-NO-CYCLE-M3-TREE
+  - prd_moc: PRD-MOC-M3-TREE-DEPLOIEMENT-COORDONNE-20261123
+  - moc: MOC-M3-TREE-DEPLOIEMENT-COORDONNE-20261123
