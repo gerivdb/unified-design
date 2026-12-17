@@ -1,6 +1,8 @@
 ---
 type: CONTRACT
+contract_id: ontology-keel
 version: "1.0.0"
+layer: L0-CANON
 date: "2026-09-20"
 status: proposed
 intent_hash: 0xCONTRACT_ONTOLOGY_KEEL_20260920

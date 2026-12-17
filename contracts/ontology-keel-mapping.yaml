@@ -3,6 +3,10 @@
 # Source de vérité pour le hook validate-ontology-concepts.py
 # ADR-013: accepted
 # IntentHash: 0xCONTRACT_ONTOLOGY_KEEL_20260920
+contract_id: ontology-keel-mapping
+version: "1.0.0"
+layer: L0-CANON
+intent_hash: 0xCONTRACT_ONTOLOGY_KEEL_20260920
 mapping:
   - ontology_id: decision_typed
     ontology_name: Decision Typed
