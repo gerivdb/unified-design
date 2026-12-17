@@ -1,0 +1,105 @@
+# LOOPX — Contrat L0 de causalité bijective & boucle récursive auto-corrective
+# Source de vérité pour le pipeline causal : TALEX → ROOTX → KG-CAUSAL → LOOPX → DAG-3 → CURX
+# Couche L0-CANON — applicable à tous les moteurs de causalité ENV2
+
+contract_id: loopx-causal-bijection
+version: 1.0.0
+status: active
+layer: L0-CANON
+namespace: gerivdb/loopx-causal-bijection
+intent_hash: 0xLOOPX_CAUSAL_BIJECTION_20261215
+
+# ============================================================================
+# INVARIANT DE BIJECTION — Vibe ↔ IntentHash → Contrat → Preuve
+# ============================================================================
+bijection:
+  invariant: "Vibe ↔ IntentHash → Contrat → Preuve"
+  statement: "Toute action doit être traçable de bout en bout : TALEX extrait la vibe, la compile en IntentHash + critères vérifiables ; ROOTX valide la cohérence causale dans KG-CAUSAL avant exécution ; DAG-3 émet le verdict ; la preuve bijective est scellée dans CHECK HUB."
+  violation_policy: "Tout écart entre Vibe et Résultat (sans preuve bijective) = INTEGRITY_DRIFT, jamais OK."
+
+# ============================================================================
+# COUCHE 1 — ENTRÉE : TALEX → ROOTX → KG-CAUSAL
+# ============================================================================
+entry:
+  talex:
+    role: "Traduction de la vibe en structure vérifiable"
+    output: "IntentHash + critères vérifiables"
+    requirement: "TALEX doit produire un IntentHash ancré et des critères de succès mesurables avant toute exécution."
+  rootx:
+    role: "Validateur de cohérence causale"
+    latency_max_ms: 50
+    action: "Valider que chaque critère possède une cause et un effet mesurable dans KG-CAUSAL avant d'autoriser le démarrage de la boucle."
+    fail_policy: "ROOTX échoue (exit 1) si la causalité n'est pas prouvée dans KG-CAUSAL — pas de fallback allow."
+  kg_causal:
+    role: "Graphe causal déterministe"
+    statement: "Modèle Observation → Cause → Effet. Source de vérité pour la validation ROOTX et le traçage des contre-exemples CURX."
+
+# ============================================================================
+# COUCHE 2 — ITÉRATION RÉCURSIVE : LOOPX (moteur central)
+# ============================================================================
+loopx:
+  role: "Moteur de récursivité et boucle perpétuelle — centre du système cybernétique"
+  cycle: "T0 → Action → T1 → Verdict"
+  budget:
+    iterations_max: "borné (configurable par IntentHash)"
+    stop_condition: "condition d'arrêt prouvée (convergence PASS ou épuisement budget → escalade HITL)"
+  timx:
+    role: "Dimension temporelle / séquencement"
+    action: "Capturer l'état différentiel T1 - T0 à chaque tour de boucle."
+    snapshot_t0: "État initial avant action."
+    snapshot_t1: "État après action."
+  llux:
+    role: "Moteur d'inférence natif TRIX (Base 243)"
+    perimeter: "Périmètre strict de l'IntentHash déclaré."
+    proof_requirement: "Chaque sortie LLUX doit être accompagnée d'une preuve causale attachée par défaut."
+
+# ============================================================================
+# COUCHE 3 — ÉVALUATION : DAG-3 (mode fail-closed)
+# ============================================================================
+dag3:
+  mode: fail-closed (interdiction formelle de fallback allow sur JEVX)
+  role: "Évaluateur de tour de boucle et émetteur de verdict"
+  implementation: "metagate_m3.py (7 étapes) en mode strict"
+  verdicts:
+    - PASS
+    - PASS_WITH_EXCEPTIONS
+    - DEFER
+    - BLOCKED
+  prohibition: "Interdiction du fallback allow qui brise la causalité stricte."
+
+# ============================================================================
+# COUCHE 4 — AUTO-CORRECTION : CURX + KG-CAUSAL
+# ============================================================================
+autocorrection:
+  curx:
+    role: "Curriculum Engine — apprentissage des contre-exemples"
+    trigger: "Verdict BLOCKED ou DEFER émis par DAG-3"
+    action: "Réinjecter le delta d'erreur dans CURX comme contre-exemple d'apprentissage (mise à jour des poids/règles)."
+    tracing: "Tout contre-exemple tracé dans KG-CAUSAL pour éviter la répétition de la même erreur."
+  kg_causal_update:
+    role: "Mise à jour du graphe causal avec les contre-exemples"
+    statement: "KG-CAUSAL est mis à jour à chaque échec de gate pour que le système ne répète jamais la même erreur."
+  escalation:
+    condition: "Épuisement du budget d'itérations LOOPX sans convergence vers PASS."
+    action: "Escalade HITL (Human-On-The-Loop) pour intervention manuelle."
+
+# ============================================================================
+# COUCHE 5 — SCORE : CHECK HUB
+# ============================================================================
+check_hub:
+  role: "Archivage de la preuve bijective scellée"
+  backends:
+    - PULSE
+    - ARGUS
+  trigger: "Verdict PASS émis par DAG-3."
+  action: "Sceller la preuve bijective (Vibe ↔ IntentHash ↔ Preuve) avec hash_chain + verification_hash dans le CHECK HUB."
+  result: "Clôture de la routine LOOPX."
+
+# ============================================================================
+# RÈGLES D'ENFORCEMENT
+# ============================================================================
+enforcement:
+  fail_closed: "Tout moteur de la chaîne (TALEX, ROOTX, DAG-3) fonctionne en mode fail-closed. Aucun fallback allow."
+  bijective_proof: "Toute action réussie doit produire une preuve bijective scellée dans CHECK HUB avant clôture."
+  no_silent_failure: "Interdiction d'un échec muet : tout verdict BLOCKED/DEFER doit être tracé, documenté et réinjecté dans CURX."
+  loopx_central: LOOPX est le moteur de récursivité central

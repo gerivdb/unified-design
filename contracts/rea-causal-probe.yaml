@@ -1,0 +1,86 @@
+# REA — Contrat L0 capteur causal Reverse Engineer Anything
+# Source de vérité pour le sondage de reconstruction causale dans la boucle bijective
+# TALEX → ROOTX → KG-CAUSAL → LOOPX → DAG-3 → CURX
+# Couche L0-CANON — applicable à tous les moteurs de causalité ENV2
+
+contract_id: rea-causal-probe
+version: 1.0.0
+status: active
+layer: L0-CANON
+namespace: gerivdb/rea-causal-probe
+intent_hash: 0xREA_CITIZEN_ENV2_20261215
+
+# ============================================================================
+# INVARIANT DE SOUVERAINETÉ ENV2
+# ============================================================================
+souverainete:
+  role: "Capteur/reconstructeur causal en lecture seule, sandbox isolé"
+  perimetre_entree: "Artefact / binaire / repo cible (copie sandbox, lecture seule)"
+  perimetre_sortie: "Graphe d'hypothèses JSON Observation → Cause → Effet"
+  interdiction_ecriture_directe:
+    - L0-CANON
+    - NEXUS
+  sandbox_obligatoire: true
+  auto_promotion_interdite: true
+  mode_irIS_kronos: "interdit (zéro auto-promotion)"
+  profil_chromium_temporaire_interdit: true
+
+# ============================================================================
+# PIPELINE DE VALIDATION (FAIL-CLOSED)
+# ============================================================================
+validation:
+  etape_1_loopx:
+    role: "Détection trou causal et transmission artefact à REA"
+    action: "LOOPX invoque REA comme sonde de reconstruction sur copie sandbox"
+  etape_2_rea:
+    role: "Production d'hypothèse causale"
+    output: "JSON Observation → Cause → Effet (hypothèse, pas vérité)"
+    fail_policy: "Aucune hypothèse non structurée n'est acceptée"
+  etape_3_rootx:
+    role: "Validateur de syntaxe/structure"
+    latency_max_ms: 50
+    action: "Valider que l'hypothèse possède les champs requis avant transmission à DAG-3"
+    fail_policy: "ROOTX échoue (exit 1) si la structure est invalide — pas de fallback allow"
+  etape_4_dag3:
+    role: "Évaluateur de cohérence causale, mode fail-closed"
+    implementation: "metagate_m3.py en mode strict"
+    verdicts:
+      - PASS
+      - PASS_WITH_EXCEPTIONS
+      - DEFER
+      - BLOCKED
+    prohibition: "Interdiction du fallback allow qui brise la causalité stricte"
+  etape_5_hitl:
+    role: "Validation humaine obligatoire avant injection"
+    condition: "GO HITL explicite et écrit requis avant toute injection dans KG-CAUSAL ou apprentissage CURX"
+    refus: "DEFER — hypothèse conservée en sandbox, non injectée"
+
+# ============================================================================
+# AUTO-CORRECTION : CURX + KG-CAUSAL
+# ============================================================================
+autocorrection:
+  curx:
+    role: "Curriculum Engine — apprentissage des contre-exemples"
+    trigger: "Verdict BLOCKED ou DEFER émis par DAG-3"
+    action: "Réinjecter le delta d'erreur dans CURX comme contre-exemple d'apprentissage"
+  kg_causal_update:
+    role: "Mise à jour du graphe causal avec les arêtes validées"
+    statement: "KG-CAUSAL est mis à jour uniquement après succès DAG-3 + GO HITL"
+
+# ============================================================================
+# RÈGLES D'ENFORCEMENT
+# ============================================================================
+enforcement:
+  fail_closed: "Tout moteur de la chaîne (ROOTX, DAG-3) fonctionne en mode fail-closed. Aucun fallback allow."
+  no_silent_import: "Interdiction du try/except silencieux sur les imports de REA (fail hard)."
+  no_silent_failure: "Interdiction d'un échec muet : tout verdict BLOCKED/DEFER doit être tracé, documenté et réinjecté dans CURX."
+  bijective_proof: "Chaque hypothèse et arête injectée accompagnée d'un hash SHA-256 + timestamp UTC ISO-8601."
+  hitl_gate: "Aucune injection dans KG-CAUSAL / CURX sans confirmation HITL écrite."
+
+# ============================================================================
+# PREUVES MATERIELLES
+# ============================================================================
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque cycle LOOPX → REA → DAG-3 → (KG-CAUSAL/CURX) journalisé avec hash SHA-256 et timestamp UTC"
