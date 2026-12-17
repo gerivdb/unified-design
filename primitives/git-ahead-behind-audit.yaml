@@ -1,0 +1,58 @@
+---
+name: git-ahead-behind-audit
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xPRIMITIVE_GIT_AHEAD_BEHIND_AUDIT_20261211
+description: >
+  Primitive déterministe d'audit ahead/behind par branche git vs remote.
+  Calcule le nombre de commits en avance (ahead) et en retard (behind) pour
+  chaque branche locale par rapport à origin/main, sans appel LLM.
+inherits:
+  - safe-action-gate-primitive
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+states:
+  - name: IDLE
+    question: "Une branche doit-elle être auditée pour divergence ?"
+  - name: FETCH
+    question: "git fetch origin a-t-il été exécuté ?"
+  - name: CALCULATE
+    question: "Les comptes ahead/behind sont-ils exacts ?"
+  - name: REPORT
+    question: "Le rapport ahead-behind est-il écrit et horodaté ?"
+functions:
+  - id: F1
+    name: FETCH_ORIGIN
+    state: IDLE→FETCH
+    description: "git fetch origin pour mettre à jour remote-tracking"
+  - id: F2
+    name: CALCULATE_AHEAD
+    state: FETCH→CALCULATE
+    description: "git rev-list --count origin/main..<branche>"
+  - id: F3
+    name: CALCULATE_BEHIND
+    state: CALCULATE→REPORT
+    description: "git rev-list --count <branche>..origin/main"
+  - id: F4
+    name: WRITE_REPORT
+    state: REPORT→DONE
+    description: "Écriture du rapport ahead-behind avec timestamp UTC"
+invariant: "Toute branche locale doit avoir un rapport ahead/behind à jour avant opération de push."
+genes:
+  - id: G1
+    name: deterministic-calculation
+    description: "Calcul sans appel LLM, basé sur git rev-list uniquement"
+  - id: G2
+    name: timestamped-report
+    description: "Rapport horodaté UTC pour traçabilité"
+anti_patterns:
+  - missing_gene: deterministic-calculation
+    pathology: "Audit approximatif → divergence non détectée"
+  - missing_gene: timestamped-report
+    pathology: "Rapport sans timestamp → impossibilité d'auditer temporellement"
+cross_references:
+  - design: git-upstream-remediation
+  - design: git-remote-sync-manager
+  - skill: git-ahead-behind-auditor

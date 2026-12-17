@@ -1,0 +1,56 @@
+---
+name: git-dirty-state-check
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xPRIMITIVE_GIT_DIRTY_STATE_CHECK_20261211
+description: >
+  Primitive de vérification de l'état "dirty" d'un dépôt git avant toute
+  opération sérieuse (reset, merge, push, rebase). Bloque si des changements
+  non commités (untracked, modified, staged) sont présents.
+inherits:
+  - safe-action-gate-primitive
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - ATOM-STOP-CONDITION
+states:
+  - name: IDLE
+    question: "Une opération sérieuse doit-elle être autorisée ?"
+  - name: CHECK_STATUS
+    question: "git status --short est-il vide ?"
+  - name: CHECK_DIFF
+    question: "git diff --stat est-il vide ?"
+  - name: VERDICT
+    question: "Le dépôt est-il propre (clean) ou sale (dirty) ?"
+functions:
+  - id: F1
+    name: RUN_GIT_STATUS
+    state: IDLE→CHECK_STATUS
+    description: "git status --short pour détecter changements non commités"
+  - id: F2
+    name: RUN_GIT_DIFF
+    state: CHECK_STATUS→CHECK_DIFF
+    description: "git diff --stat pour détecter modifications non staged"
+  - id: F3
+    name: RETURN_VERDICT
+    state: CHECK_DIFF→VERDICT
+    description: "Retour CLEAN (autoriser) ou DIRTY (bloquer, committer ou stash d'abord)"
+invariant: "Aucune opération sérieuse (reset, merge, push, rebase) ne peut s'exécuter sur un dépôt dirty."
+genes:
+  - id: G1
+    name: clean-before-mutation
+    description: "Dépôt doit être propre avant toute opération sérieuse"
+  - id: G2
+    name: block-on-dirty
+    description: "Blocage immédiat si uncommitted/pending changes détectés"
+anti_patterns:
+  - missing_gene: clean-before-mutation
+    pathology: "Opération sur repo dirty → perte de changements non commités"
+  - missing_gene: block-on-dirty
+    pathology: "Reset/merge sur repo dirty → conflits et perte de travail"
+cross_references:
+  - design: git-upstream-remediation
+  - design: git-remote-sync-manager
+  - design: git-push-orchestrator
+  - skill: git-branch-upstream-configurer
