@@ -1,0 +1,49 @@
+---
+name: post-batch-queue
+version: "1.0.0"
+status: active
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xDESIGN_POST_BATCH_QUEUE_20261206
+description: >
+  Post-routine de file d'attente avec retry asynchrone (auto-dev L2).
+  Met en file d'attente les procédures échouées pour rejeu ultérieur via
+  le batch_queue de auto-dev (WAL local + replay_loop). Permet de ne
+  jamais perdre une procédure qui a échoué temporairement.
+inherits: []
+depends_on:
+  - design: auto-dev
+    relation: uses-batch-queue
+capabilities:
+  - name: batch-enqueue
+    description: "Met une procédure en file d'attente pour retry asynchrone"
+states:
+  - name: IDLE
+    gate_to_next: ENQUEUING
+  - name: ENQUEUING
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: COMPUTE_HASH
+    state: IDLE→ENQUEUING
+    description: "Calcule le hash SHA-256 de la procédure et de la raison"
+  - id: F2
+    name: WRITE_WAL_ENTRY
+    state: ENQUEUING→DONE
+    description: "Écrit l'entrée dans batch_queue.wal.jsonl"
+invariant: "Toute procédure qui échoue doit être mise en file d'attente pour retry, jamais abandonnée silencieusement."
+genes:
+  - id: G1
+    name: retry-always
+    description: "Toujours mettre en file d'attente une procédure échouée"
+anti_patterns:
+  - missing_gene: retry-always
+    pathology: "Procédure échouée abandonnée → perte de travail non récupérable"
+cross_references:
+  - design: auto-dev
+    relation: uses-batch-queue
+  - design: post-proof-material
+    relation: complements
+  - design: post-transport-wal
+    relation: complements
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in
