@@ -1,0 +1,32 @@
+# fail-fast-load-diagnostics.design.yaml — Contrat L0 D1 : erreurs structurelles a l'init, pas de segfault FFI a pos=0
+# Découlant du crash LLUX forward() pos=0 : remplacement des segfaults FFI par des erreurs structurelles des l'initialisation.
+
+contract_id: fail-fast-load-diagnostics
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_FAIL_FAST_LOAD_DIAGNOSTICS_20261215
+date: "2026-12-15"
+
+invariant:
+  id: D1
+  name: Fail-Fast-Load-Diagnostics
+  statement: "Toute absence ou invalide de buffer de chargement doit etre detectee des l'initialisation (model_loader) par une erreur structurelle (ex. ERR_MISSING_PROJECTION_BUFFER), jamais par un segfault FFI en plein forward() (pos=0)."
+  erreur_structurelle_exemple: "ERR_MISSING_PROJECTION_BUFFER lorsque attn_q est une slice vide"
+  emplacement_detection: "D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\model_loader.zig (cacheAllLayers / loadLenient / loadOptional)"
+  interdit: "Interdit de laisser une projection non initialisee parvenir a transformer.zig forward() ligne 367 (gemvF32Threaded)."
+
+comportement:
+  chargement: "cacheAllLayers charge les 7 projections via loadLenient en f32 quand packed_* est null ; pose use_cached_layers = true seulement apres chargement de toutes les couches."
+  diagnostic: "Chaque projection manquante ou invalide leve une erreur nommee avec le nom du tensor (blk.{i}.{suffix}) et le code ERR_MISSING_PROJECTION_BUFFER."
+  forward: "forward() ne reçoit jamais de slice nulle ; la voie f32 de secours (ligne 367) est preservee mais jamais alimentee par un buffer vide."
+
+enforcement:
+  fail_at_init: true
+  verification: "Avant tout forward(), verifier que tous les buffers de projection sont alloues et non vides."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque detection d'erreur structurelle a l'init est consignee avec le nom du tensor, le code d'erreur, hash SHA-256, timestamp UTC"

@@ -1,0 +1,46 @@
+# degraded-path-fallback.design.yaml — Contrat L0 E1 : chaine de fallback chargement des poids
+# Découlant du fix LLUX cacheAllLayers : packed_q40 -> packed -> f32 loadLenient, degradation gracieuse
+# Un loader doit soit dequantifier proprement vers f32, soit echouer au chargement, jamais en plein forward().
+
+contract_id: degraded-path-fallback
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_DEGRADED_PATH_FALLBACK_20261215
+date: "2026-12-15"
+
+invariant:
+  id: E1
+  name: Degraded-Path / Fallback
+  statement: "Un chargeur de poids doit soit dequantifier proprement vers un buffer f32 utilisable, soit echouer au chargement (dans model_loader). Il est interdit qu'un buffer vide/null parvienne a l'etape forward() et y provoque un segfault FFI."
+  chaine_fallback: "packed_q40 -> packed -> f32 (loadLenient)"
+  comportement_sur_echec: "Echec au chargement avec erreur structurelle (ex. ERR_MISSING_PROJECTION_BUFFER), jamais de reprise silencieuse en forward."
+
+composants:
+  - fichier: "D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\model_loader.zig"
+    fonction: "cacheAllLayers()"
+    comportement: "Charge les 7 projections (attn_q/k/v/o, ffn_gate/up/down) via loadLenient en f32 quand packed_* est null ; pose use_cached_layers = true seulement apres chargement de toutes les couches."
+  - fichier: "D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\transformer.zig"
+    fonction: "forward()"
+    comportement: "Voie de secours f32 des ligne 367 (gemvF32Threaded) conservee ; ne reçoit jamais de slice vide car les projections sont chargees en amont."
+  - fichier: "D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig"
+    fonction: "dequantizeTensor / loadLenient"
+    comportement: "Gere ggml_type 0 (F32), 1 (F16), 2 (Q4_0), 36 (I2_S) ; types non supports retournent une slice f32 vide et incrementent le compteur unsupported_dequant."
+
+counters:
+  - nom: loaded_dequant
+    type: usize
+    lieu: ModelWeights (passe par pointeur a loadLenient / loadOptional)
+  - nom: unsupported_dequant
+    type: usize
+    lieu: ModelWeights
+
+enforcement:
+  fail_at_load: true
+  interdit: "Interdit de laisser une projection vide parvenir a forward() ; le chargement doit reussir en f32 ou echouer explicitement."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque degradation de chemin (packed -> f32) est consignee avec hash SHA-256, timestamp UTC, et le q_type/ggml_type concerne"

@@ -1,0 +1,37 @@
+# e2e-proof-before-wal-ok.design.yaml — Règle L0 M3 : statut OK phase *_E2E = preuve runtime
+# Découlant du WAL JEVX : VERIFY_GATE_E2E scellé OK après zig build avant le test live
+# Le statut OK d'une phase *_E2E exige une preuve d'exécution runtime, pas seulement de compilation.
+
+contract_id: e2e-proof-before-wal-ok
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_E2E_PROOF_WAL_OK_20261215
+date: "2026-12-15"
+
+invariant:
+  id: M3
+  name: E2E-Proof-Before-WAL-OK
+  statement: "Une phase *_E2E ne peut être scellée OK dans le WAL JEVX qu'après preuve d'exécution runtime (serveur démarré, requêtes échangées, réponse valide). La compilation (zig build) seule ne suffit pas à justifier un statut OK."
+  phase_concernee: "VERIFY_GATE_E2E (LLUX q243 projections fix via loadLenient)"
+  preuve_requise:
+    - serveur HTTP llux.exe démarré sur 0.0.0.0:47000
+    - GET /v1/health -> {"model":"llama-2-7b-q243","status":"healthy"}
+    - POST /v1/chat/completions -> [FORWARD] pos=0 sans crash + [NEXT] forward done
+    - reponse JSON valide {decision, motif, parametres, confiance} consumable par JEVX /v1/systemone
+
+wal_sealing:
+  format: "sha256(phase|action|proof_hash|timestamp_utc|previous_hash)"
+  stockage: "append-only JSONL (WAL-0x243-GPS-001.jsonl)"
+  previous_hash: "seal_hash de la derniere entree devient previous_hash de l'entree suivante"
+  statut_ok_condition: "preuve runtime presente + hash de preuve calcule sur le corps de reponse"
+
+enforcement:
+  fail_closed: true
+  interdiction: "Interdit de sceller OK une phase *_E2E sans preuve d'execution runtime (build seul insuffisant)."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque entree WAL *_E2E est consignee avec seal_hash, proof_hash, timestamp UTC, et reference a la preuve brute (corps de reponse JSON)"
