@@ -96,12 +96,30 @@ La suggestion initiale référençait des éléments absents du codebase. Ils so
 | `RULES-ENV2-GEOMETRIE.md` | ✅ Existe | `D:\DO\WEB\TOOLS\L0-CANON\unified-design\RULES-ENV2-GEOMETRIE.md` | Règles de géométrie causale ENV2 (Plan 2) |
 | `can_reuse` / `can_promote_symbol` | ⚠️ Partiel | `causal_cache.py` : chaînes de verdict `accept`/`reject_capture`/`reject_cycle_or_dangling`/`needs_proof` | Pas de nouvelle fonction ; utiliser les verdicts existants |
 | 24 classes de gaps G1→G24 | ✅ Déclaré | `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\taxonomie-gaps-G1-G24.md` | Lié au paradigme P5 (Plan 3) |
-
 ## 5. À implémenter
 
 Tous les éléments du SCV sont implémentés. **Liste vide.**
 
-Le dernier élément (benchmark N0/N1/N2/N3, tranche 5 du paradigme 9) est passé à l'état implémenté et documenté à la section 8.
+### 5.1 — Consommateur CUBE-A (L0-CANON)
+
+Le repo `gerivdb/CUBE-A` (`D:\DO\WEB\TOOLS\L0-CANON\CUBE-A`) consomme le SCV
+via le module d'adaptation `cube_a/scv_adapter.py` :
+
+- `serialize_concepts(engine)` : convertit barcodes, anti-loops et nombres de
+  Betti de CUBE-A en concepts `.causal`.
+- `validate_with_causal_cache(concepts, db_path)` : build + check via
+  `causal_cache.py`, retourne les verdicts SCV.
+- `prove_barcode(barcode, db_path)` : preuve matérielle SHA-256 + timestamp
+  UTC sur le barcode CUBE-A, stockée dans la table `proofs`.
+- `route_concepts(verdicts, db_path)` : règles Rhai SCV, routage N0-N4.
+- `CubeAEngine.scv_integrate(db_path)` : intégration dans le pipeline
+  `engine.run()` de CUBE-A.
+
+Voir `D:\DO\WEB\TOOLS\L0-CANON\GOVERNANCE-HUB\ADR\ADR-0232-scv-cube-a-integration.md`
+pour la décision d'architecture.
+
+Le dernier élément (benchmark N0/N1/N2/N3, tranche 5 du paradigme 9) est passé
+à l'état implémenté et documenté à la section 8.
 
 
 ## 6. Preuve fraiche
