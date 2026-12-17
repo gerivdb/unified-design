@@ -1,0 +1,43 @@
+# zero-null-slice-to-ffi.design.yaml — Invariant L0 M1 : interdiction pointeur/slice null à la frontière FFI
+# Découlant du fix LLUX q243 (cacheAllLayers charge les 7 projections via loadLenient en f32 quand packed_* est null)
+# Évite le segfault FFI à forward() pos=0 sur couche gemvF32Threaded(layer.attn_q.ptr, ...) avec slice vide.
+
+contract_id: zero-null-slice-to-ffi
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_ZERO_NULL_SLICE_FFI_20261215
+date: "2026-12-15"
+
+invariant:
+  id: M1
+  name: Zero-Null-Slice-To-FFI
+  statement: "Il est interdit de passer un pointeur ou une slice non initialisée / vide à une frontière FFI C/Zig. Tout buffer passé à une fonction native doit être alloué et vérifié non null avant l'appel."
+  violation_exemple: "layer.attn_q était une slice vide (null ptr) car loadPacked retournait null pour q_type=0 RAW → crash SSE4.2 à forward() pos=0"
+  remediation: "Charger les projections via loadLenient en f32 quand packed_* est null, ou échouer au chargement (jamais en forward())"
+
+scope:
+  repos:
+    - gerivdb/LLUX
+  fichiers:
+    - "D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\model_loader.zig"
+    - "D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\transformer.zig"
+  frontieres_ffi:
+    - "gemvF32Threaded(layer.attn_q.ptr, ...)"
+    - "gemvF32Threaded(layer.attn_k.ptr, ...)"
+    - "gemvF32Threaded(layer.attn_v.ptr, ...)"
+    - "gemvF32Threaded(layer.attn_o.ptr, ...)"
+    - "gemvF32Threaded(layer.ffn_gate.ptr, ...)"
+    - "gemvF32Threaded(layer.ffn_up.ptr, ...)"
+    - "gemvF32Threaded(layer.ffn_down.ptr, ...)"
+
+enforcement:
+  fail_fast: true
+  verification_pre_appel: "Tout slice passé à l'FFI doit être vérifié non vide (len > 0) et non null avant le transcodage natif."
+  chargement_obligatoire: "Un loader doit soit déquantifier proprement vers f32, soit échouer au chargement (model_loader), jamais en plein forward()."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque violation de l'invariant M1 est consignée avec hash SHA-256, timestamp UTC, auteur, commit SHA dans GOVERNANCE-HUB/LOGS/deviations.log"

@@ -1,0 +1,38 @@
+# structured-output-contract.design.yaml — Contrat L0 D2 : route JSON uniquement, 502 si octets bruts, reponse {decision, motif, parametres, confiance}
+# Découlant du blocage verify_gate de JEVX : un backend LLM ne peut pas emettre d'octets bruts sur une route JSON.
+
+contract_id: structured-output-contract
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_STRUCTURED_OUTPUT_20261215
+date: "2026-12-15"
+
+invariant:
+  id: D2
+  name: Structured-Output-Contract
+  statement: "Un backend LLM expose uniquement des routes JSON. S'il emit des octets bruts sur une route JSON, la passerelle doit retourner 502 MalformedModelOutputError. La reponse consommable par JEVX /v1/systemone est un objet JSON {decision, motif, parametres, confiance}."
+  route_json: "POST /v1/chat/completions (et /v1/embeddings)"
+  reponse_attendue: { decision: <chaine>, motif: <chaine>, parametres: <objet>, confiance: <nombre> }
+  code_erreur_octets_bruts: 502 MalformedModelOutputError
+
+interface_jevx_llux:
+  port: 47000
+  host: 0.0.0.0
+  model_id: llama-2-7b-q243
+  routes:
+    - GET  /v1/health      -> {"model":"llama-2-7b-q243","status":"healthy",...}
+    - POST /v1/chat/completions -> JSON {decision, motif, parametres, confiance}
+    - POST /v1/embeddings  -> JSON
+  consommateur: "JEVX /v1/systemone"
+
+enforcement:
+  json_uniquement: true
+  pas_d_octets_bruts: "Tout emit d'octets bruts sur une route JSON déclenche 502."
+  validation_reponse: "Le corps de reponse doit etre un JSON valide contenant les 4 cles decision, motif, parametres, confiance."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque reponse JSON valide est consignee avec le corps de reponse, hash SHA-256, timestamp UTC ; chaque 502 est consigne avec l'entree brute en cause"

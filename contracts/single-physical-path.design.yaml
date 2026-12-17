@@ -1,0 +1,33 @@
+# single-physical-path.design.yaml — Contrat L0 E4 : anti-doublons, migration + suppression verifiee
+# Découlant des 3 emplacements unified-design se chevaufant/contredisant (L2-PLATFORM obsolète, L1-INFRA actif, L0-CANON config TRIX)
+# Remplace les marqueurs passifs OBSOLETE.md par un contrat de migration + suppression verifiee.
+
+contract_id: single-physical-path
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_SINGLE_PHYSICAL_PATH_20261215
+date: "2026-12-15"
+
+invariant:
+  id: E4
+  name: Single-Physical-Path
+  statement: "Il ne doit exister qu'un seul chemin physique canonique pour unified-design. Les doublons (L2-PLATFORM/unified-design vide et obsolète) doivent faire l'objet d'une migration verifiee puis d'une suppression verifiee ; aucun contenu utile ne doit etre perdu."
+  chemin_canonique_contrats: "D:\DO\WEB\TOOLS\L0-CANON\unified-design\contracts/"
+  chemin_canonique_design: "D:\DO\WEB\TOOLS\L1-INFRA\LLM-REPO\unified-design"
+  doublon_a_supprimer: "D:\DO\WEB\TOOLS\L2-PLATFORM\unified-design (marque OBSOLETE.md)"
+
+migration:
+  verification_pre_suppression: "Verifier qu'aucun chemin actif ne pointe vers L2-PLATFORM/unified-design avant suppression."
+  redirection: "Toute reference a L2-PLATFORM/unified-design doit etre redirigee vers L0-CANON\unified-design\contracts/ (contrats L0) ou L1-INFRA\LLM-REPO\unified-design (design LLUX)."
+  contenu_utile: "Le PRD-MOC M3 GPS present dans L2-PLATFORM doit etre verifie comme duplique ou transfere avant suppression."
+
+enforcement:
+  pas_de_marqueur_passif: "Interdit de remplacer un doublon par un simple marqueur OBSOLETE.md sans migration + suppression verifiee."
+  suppression_verifiee: "La suppression du doublon doit etre consignee (hash, timestamp, auteur, commit SHA)."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque migration/suppression de doublon est consignee avec hash SHA-256, timestamp UTC, auteur, raison, commit SHA"
