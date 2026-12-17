@@ -1,0 +1,110 @@
+schema: sot-submanifest
+version: "1.0.0"
+status: active
+intent_hash: 0xSOT_SUBMANIFEST_SCHEMA_V1_20261208
+description: "Schéma d'un sous-manifeste SOT par strate, issu de known_repositories.yaml (SOT Alpha). Chaque sous-manifeste regroupe les entrées d'une strate ou d'une catégorie spéciale."
+target: "GOVERNANCE-HUB/sot/L*.yaml"
+
+fields:
+  - name: version
+    type: string
+    required: true
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+  - name: date
+    type: string
+    required: true
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  - name: strate
+    type: string
+    required: true
+    pattern: "^L[0-6]|external|exceptions|forks|environments$"
+    description: "Strate L0-L6 ou catégorie spéciale (external, exceptions, forks, environments)."
+  - name: entry_count
+    type: integer
+    required: true
+    minimum: 0
+    description: "Nombre d'entrées dans le sous-manifeste (doit correspondre à la liste repos)."
+  - name: repos
+    type: list
+    required: true
+      items:
+        type: object
+        required: ["repo", "entity_type", "status", "strate", "remote"]
+      fields:
+        - name: repo
+          type: string
+          required: true
+          pattern: "^gerivdb/[A-Za-z0-9._-]+$|^[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+$"
+          description: "Nom complet du dépôt (full_name, ex: gerivdb/TOPOS ou sh6drack/zen-mcp)."
+        - name: entity_type
+          type: string
+          required: true
+          enum: [REPO, TOOL, PIPELINE, CITIZEN, SKILL, EXTERNAL_REFERENCE, FORK, ARCHIVE, ENV]
+        - name: status
+          type: string
+          required: true
+          enum: [active, dormant, deprecated, archived]
+        - name: strate
+          type: string
+          required: true
+          description: "Strate de l'entrée (doit correspondre au strate du sous-manifeste, sauf external/exceptions)."
+        - name: local_path
+          type: string
+          required: true
+          description: "Chemin absolu local du dépôt."
+        - name: remote
+          type: string
+          required: true
+          description: "URL remote GitHub du dépôt."
+        - name: intent_hash
+          type: string
+          required: false
+          pattern: "^0x[a-fA-F0-9]+$"
+        - name: do_not_create
+          type: boolean
+          required: false
+        - name: inherits
+          type: list
+          required: false
+          items:
+            type: string
+            pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+        - name: depends_on
+          type: list
+          required: false
+          items:
+            type: string
+            pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+        - name: bridges
+          type: list
+          required: false
+          items:
+            type: object
+            required: ["target", "role", "protocol"]
+            fields:
+              - name: target
+                type: string
+                required: true
+                pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+              - name: role
+                type: string
+                required: true
+                enum: [consumer, provider, bidirectional]
+              - name: protocol
+                type: string
+                required: true
+
+invariants:
+  - "Toutes les entrées repos appartiennent à la strate déclarée (sauf external/exceptions qui ont une dérogation)."
+  - "repo unique globalement à travers tous les sous-manifestes."
+  - "intent_hash unique par dépôt."
+  - "local_path sous D:\\DO\\WEB\\TOOLS\\L* (sauf exceptions.yaml avec dérogation, et sauf EXTERNAL_REFERENCE qui peut n'avoir aucun local_path)."
+  - "depends_on et inherits ne contiennent pas le dépôt lui-même."
+  - "toutes les entrées depends_on sont résolubles dans TOPOS/topology.yaml."
+
+validation:
+  - "no_duplicate_repos"
+  - "entry_count_match"
+  - "all_intent_hashes_unique"
+  - "all_local_paths_valid"
+  - "depends_on_resolvable_in_topology"

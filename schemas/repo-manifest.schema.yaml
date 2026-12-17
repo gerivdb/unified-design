@@ -1,0 +1,163 @@
+schema: repo-manifest
+version: "1.0.0"
+status: active
+intent_hash: 0xREPO_MANIFEST_SCHEMA_V1_20261208
+description: "Schéma minimal de manifeste de dépôt (repo-manifest.yaml) pour découverte par TOPOS et réconciliation par ARGUS."
+target: "TOPOS/repo-manifest.yaml"
+
+fields:
+  - name: version
+    type: string
+    required: true
+    pattern: "^\\d+\\.\\d+\\.\\d+$"
+  - name: date
+    type: string
+    required: true
+    pattern: "^\\d{4}-\\d{2}-\\d{2}$"
+  - name: owner
+    type: string
+    required: true
+    pattern: "^gerivdb$"
+  - name: repo
+    type: string
+    required: true
+    pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+  - name: intent_hash
+    type: string
+    required: true
+    pattern: "^0x[a-fA-F0-9]+$"
+  - name: strate
+    type: string
+    required: true
+    pattern: "^L[0-6](_CANON|_INFRASTRUCTURE|_CAUSALITY|_PLATFORM|_EMERGENCE|_TOOLS|_ARCHIVE|_WORK|b_INFRA|b_CORRELATOR)?$"
+  - name: governance
+    type: string
+    required: true
+    pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+  - name: scope
+    type: string
+    required: true
+  - name: local_path
+    type: string
+    required: true
+    pattern: "^D:\\\\DO\\\\WEB\\\\TOOLS\\\\L[0-6][A-Z0-9-]*\\\\.+$"
+  - name: remote
+    type: string
+    required: true
+    pattern: "^https://github\\.com/gerivdb/[A-Za-z0-9._-]+\\.git$"
+  - name: clone
+    type: string
+    required: false
+    pattern: "^git@github\\.com:gerivdb/[A-Za-z0-9._-]+\\.git$"
+  - name: b243_vector
+    type: object
+    required: false
+    fields:
+      - name: dim_count
+        type: integer
+        required: true
+        minimum: 1
+        maximum: 243
+      - name: dimensions
+        type: array
+        required: true
+        items:
+          type: object
+          fields:
+            - name: id
+              type: string
+              required: true
+              pattern: "^dim_\\d{3}_.*$"
+            - name: value
+              type: integer
+              required: true
+              enum: [0, 1, 2]
+  - name: inherits
+    type: list
+    required: false
+    items:
+      type: string
+      pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+  - name: depends_on
+    type: list
+    required: false
+    items:
+      type: string
+      pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+  - name: bridges
+    type: list
+    required: false
+    items:
+      type: object
+      required: ["target", "role", "protocol"]
+      fields:
+        - name: target
+          type: string
+          required: true
+          pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+        - name: role
+          type: string
+          required: true
+          enum: [consumer, provider, bidirectional]
+        - name: protocol
+          type: string
+          required: true
+  - name: critical_files
+    type: array
+    required: false
+    items:
+      type: object
+      required: ["path", "role"]
+      fields:
+        - name: path
+          type: string
+          required: true
+        - name: role
+          type: string
+          required: true
+  - name: metrics
+    type: object
+    required: false
+  - name: connectors
+    type: array
+    required: false
+    items:
+      type: object
+      required: ["repo", "edge", "type"]
+      fields:
+        - name: repo
+          type: string
+          required: true
+          pattern: "^gerivdb/[A-Za-z0-9._-]+$"
+        - name: edge
+          type: string
+          required: true
+          enum: [depends_on, peer_of, reads_from, hub_of]
+        - name: type
+          type: string
+          required: true
+  - name: references
+    type: array
+    required: false
+    items:
+      type: string
+  - name: validation
+    type: array
+    required: false
+    items:
+      type: string
+
+invariants:
+  - "repo doit correspondre à une entrée dans known_repositories.yaml"
+  - "local_path doit résider sous une strate L* (D:\\DO\\WEB\\TOOLS\\L*)"
+  - "intent_hash unique par dépôt"
+  - "b243_vector.dim_count <= 243, chaque valeur dans {0,1,2}"
+  - "depends_on et inherits ne doivent pas contenir le dépôt lui-même"
+  - "toutes les entrées depends_on doivent être résolues dans TOPOS/topology.yaml"
+
+validation:
+  - "no_duplicate_repos"
+  - "all_local_paths_under_strate_L"
+  - "all_intent_hashes_unique"
+  - "depends_on_resolvable_in_topology"
+  - "inherits_depth_<=_3"
