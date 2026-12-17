@@ -1,0 +1,35 @@
+---
+name: collegialite-rotation
+description: "Garde de rotation du gardien tournant dans la collégialité procédurale."
+parameters:
+  rotation_period_minutes: 10
+  guardian_roles:
+    - Poincare
+    - Maxwell
+    - Bellard
+    - Steinberger
+  enforcement: strict
+  reset_on_conflict: true
+inherits: [closed-loop-goal, coherence-attractor]
+---
+
+# Collégialité — Rotation du Gardien
+
+Le gardien tourne selon une période définie (`rotation_period_minutes`).
+À chaque rotation, le nouveau gardien vérifie :
+1. La cohérence des sections (`#assert`)
+2. L'entropie du document collaboratif
+3. Le déclenchement de l'arbitrage flash si conflit
+
+## Invariants
+
+- Un seul gardien actif à un instant T
+- Période de rotation respectée (défaut 10 min)
+- En cas de conflit, délai d'arbitrage flash de 30s puis décision de Bellard
+
+## Repos associés
+
+| Repo | Rôle |
+|------|------|
+| ONTOLOGY | Ontologie de la collégialité |
+| unified-design | Atomes de protocole collaboratif |

@@ -1,0 +1,34 @@
+---
+name: arbitrage-flash
+description: "Garde d'arbitrage flash : délibération de 30 secondes maximum, Bellard tranche si conflit non résolu."
+parameters:
+  arbitration_timeout_seconds: 30
+  arbiter: Bellard
+  conflict_detection: entropy_threshold
+  merge_condition: assertions_ok_and_entropy_low
+inherits: [closed-loop-goal, coherence-attractor]
+---
+
+# Collégialité — Arbitrage Flash
+
+Règle d'arbitrage pour la résolution des conflits en édition parallèle asynchrone.
+
+## Déclenchement
+
+Si l'entropie (conflits entre sections) dépasse un seuil :
+1. Délibération flash ouverte (durée max : `arbitration_timeout_seconds`)
+2. Si aucun consensus à l'expiration : `arbiter` (Bellard) tranche
+3. Décision écrite dans `#merge`
+
+## Condition de fusion
+
+La fusion automatique dans `#merge` a lieu uniquement si :
+- Toutes les assertions (`#assert`) sont validées
+- L'entropie est sous le seuil défini
+
+## Repos associés
+
+| Repo | Rôle |
+|------|------|
+| ONTOLOGY | Mécanisme d'arbitrage (4 niveaux) |
+| unified-design | Protocole collaboratif horizontal |

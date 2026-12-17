@@ -1,0 +1,37 @@
+---
+name: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+version: "1.0.0"
+status: active
+layer: L0
+description: >
+  Atome de base pour la définition ontologique des concepts et anticoncepts.
+  Définit la structure minimale pour déclarer un concept (ce qui existe,
+  est valide, est autorisé) et son anticoncept (ce qui n'existe pas,
+  est invalide, est interdit). Permet la détection mécanique des écarts
+  entre l'état déclaré et l'état effectif dans tout design ou règle de
+  l'écosystème gerivdb.
+parameters:
+  concept_fields:
+    - id
+    - name
+    - description
+    - category
+    - implante_par
+    - repo_proprietaire
+    - strate
+  anticoncept_fields:
+    - id
+    - name
+    - description
+    - category
+    - implante_par
+    - detecte_par
+    - repo_concerne
+  validation_rules:
+    - tout concept doit avoir un anticoncept correspondant
+    - tout anticoncept doit avoir un mécanisme de détection
+    - un concept ne peut pas coexister avec son anticoncept dans le même état
+invariants:
+  - aucun design ne peut déclarer un concept sans son anticoncept
+  - aucun déploiement ne peut introduire un anticoncept sans blocage HITL
+  - le registre des concepts est la source of truth pour l'ontologie L0
