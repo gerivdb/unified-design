@@ -1,0 +1,85 @@
+---
+name: git-remote-sync-manager
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_GIT_REMOTE_SYNC_MANAGER_20261211
+description: >
+  Design de synchronisation remote git : fetch, merge (politique PR merge pour
+  inspection des conflits), vérification de divergence ahead/behind, et
+  configuration des upstreams manquants. Rebase forcé interdit sans inspection.
+inherits:
+  - git-upstream-remediation
+  - safe-action-gate
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+capabilities:
+  - name: fetch-origin
+    description: "Fetch origin pour mettre à jour les remote-tracking branches"
+  - name: verify-divergence
+    description: "Calcul ahead/behind par branche vs origin/main"
+  - name: merge-main
+    description: "Merge origin/main sur main (PR merge, inspection conflits)"
+  - name: configure-upstream
+    description: "set-upstream-to pour branches sans upstream"
+states:
+  - name: IDLE
+    gate_to_next: DIRTY_CHECK
+  - name: DIRTY_CHECK
+    gate_to_next: FETCH_OK
+  - name: FETCH
+    gate_to_next: FETCH_OK
+  - name: FETCH_OK
+    gate_to_next: DIVERGENCE_OK
+  - name: DIVERGENCE
+    gate_to_next: DIVERGENCE_OK
+  - name: DIVERGENCE_OK
+    gate_to_next: SYNC_OK
+  - name: SYNC
+    gate_to_next: SYNC_OK
+functions:
+  - id: F1
+    name: CHECK_DIRTY_STATE
+    state: IDLE→DIRTY_CHECK
+    description: "Vérification git status --short avant fetch/merge"
+    veto: true
+  - id: F2
+    name: FETCH_ORIGIN
+    state: DIRTY_CHECK→FETCH
+    description: "git fetch origin"
+  - id: F3
+    name: VERIFY_DIVERGENCE
+    state: FETCH_OK→DIVERGENCE
+    description: "git rev-list --count ahead/behind vs origin/main"
+  - id: F4
+    name: MERGE_MAIN
+    state: DIVERGENCE_OK→SYNC
+    description: "git merge origin/main sur main (PR merge, pas rebase forcé)"
+  - id: F5
+    name: CONFIGURE_UPSTREAM
+    state: SYNC_OK→DONE
+    description: "git branch --set-upstream-to=origin/<branche> <branche>"
+invariant: "main doit avoir un upstream origin/main et être synchronisé (ahead=0, behind=0) après sync."
+genes:
+  - id: G1
+    name: dirty-state-mandatory
+    description: "Vérification dirty state avant toute opération remote"
+  - id: G2
+    name: merge-not-rebase
+    description: "Politique PR merge pour inspecter et résoudre les conflits"
+  - id: G3
+    name: upstream-mandatory
+    description: "Toute branche avec équivalent remote doit avoir un upstream configuré"
+anti_patterns:
+  - missing_gene: dirty-state-mandatory
+    pathology: "Fetch/merge sur repo dirty → perte de changements"
+  - missing_gene: merge-not-rebase
+    pathology: "Rebase forcé sans inspection des conflits → perte de contexte"
+cross_references:
+  - design: git-upstream-remediation
+  - design: merge-fork-balance
+  - primitive: git-ahead-behind-audit
+  - primitive: git-upstream-config
+  - primitive: git-dirty-state-check
+  - skill: git-remote-sync-manager
