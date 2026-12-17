@@ -1,0 +1,44 @@
+---
+name: post-dax-register
+version: "1.0.0"
+status: active
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xDESIGN_POST_DAX_REGISTER_20261206
+description: >
+  Post-routine d'enregistrement DAX. Après création/modification de
+  skill/citizen/repo/rule, inscrit dans skills_database.db (tables entities
+  + proofs) avec hash SHA-256 et timestamp UTC.
+inherits: []
+depends_on: []
+capabilities:
+  - name: dax-register
+    description: "Inscrit l'entité dans le registre SOT des registres (DAX)"
+states:
+  - name: IDLE
+    gate_to_next: REGISTERING
+  - name: REGISTERING
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: COMPUTE_FILE_HASH
+    state: IDLE→REGISTERING
+    description: "Calcule le hash SHA-256 du fichier créé/modifié"
+  - id: F2
+    name: INSERT_ENTITY
+    state: REGISTERING→DONE
+    description: "Insère dans tables entities + entity_provenance + entity_location + proofs"
+invariant: "Chaque entité créée/modifiée doit être inscrite dans DAX."
+genes:
+  - id: G1
+    name: dax-first
+    description: "Toujours enregistrer dans DAX après création/modification"
+anti_patterns:
+  - missing_gene: dax-first
+    pathology: "Entité non inscrite dans DAX → perte de traçabilité SOT"
+cross_references:
+  - repo: gerivdb/LOOPX
+    relation: implements
+  - design: kilo-shard-boot
+    relation: used-by
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in
