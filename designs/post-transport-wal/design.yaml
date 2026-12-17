@@ -1,0 +1,49 @@
+---
+name: post-transport-wal
+version: "1.0.0"
+status: active
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xDESIGN_POST_TRANSPORT_WAL_20261206
+description: >
+  Post-routine de persistance via WAL transport (auto-dev L2).
+  En cas d'échec de publication réseau, écrit dans le WAL transport de
+  auto-dev pour retry asynchrone ultérieur. Garantit qu'aucune preuve
+  n'est perdue même en cas de coupure réseau.
+inherits: []
+depends_on:
+  - design: auto-dev
+    relation: uses
+capabilities:
+  - name: transport-wal-persist
+    description: "Persiste une entrée dans le WAL transport de auto-dev avec file locking"
+states:
+  - name: IDLE
+    gate_to_next: WRITING
+  - name: WRITING
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: COMPUTE_HASH
+    state: IDLE→WRITING
+    description: "Calcule le hash SHA-256 de l'action et du payload"
+  - id: F2
+    name: WRITE_WAL_ENTRY
+    state: WRITING→DONE
+    description: "Écrit l'entrée dans transport_wal.jsonl avec verrou file"
+invariant: "Toute action qui échoue sur le réseau doit être persistée dans le WAL transport avant abandon."
+genes:
+  - id: G1
+    name: wal-first
+    description: "Toujours persister dans le WAL avant d'abandonner une action réseau"
+anti_patterns:
+  - missing_gene: wal-first
+    pathology: "Action réseau échouée sans persistance → perte de preuve irréversible"
+cross_references:
+  - design: auto-dev
+    relation: uses-transport-wal
+  - design: post-proof-material
+    relation: complements
+  - skill: pre-execution-import-validator
+    relation: called-after
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in
