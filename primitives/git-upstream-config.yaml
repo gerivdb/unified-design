@@ -1,0 +1,50 @@
+---
+name: git-upstream-config
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xPRIMITIVE_GIT_UPSTREAM_CONFIG_20261211
+description: >
+  Primitive de configuration protégée des upstreams git. Attache une branche
+  locale à son remote-tracking correspondant (git branch --set-upstream-to)
+  uniquement si l'équivalent remote existe.
+inherits:
+  - safe-action-gate-primitive
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+states:
+  - name: IDLE
+    question: "Une branche locale a-t-elle un upstream configuré ?"
+  - name: VERIFY_REMOTE_EXISTS
+    question: "L'équivalent remote origin/<branche> existe-t-il ?"
+  - name: SET_UPSTREAM
+    question: "Le lien upstream a-t-il été établi avec succès ?"
+functions:
+  - id: F1
+    name: CHECK_CURRENT_UPSTREAM
+    state: IDLE→VERIFY_REMOTE_EXISTS
+    description: "git for-each-ref --format='%(upstream:short)' refs/heads/<branche>"
+  - id: F2
+    name: VERIFY_REMOTE_BRANCH
+    state: VERIFY_REMOTE_EXISTS→SET_UPSTREAM
+    description: "Vérification existence de origin/<branche> dans refs/remotes/origin/"
+  - id: F3
+    name: SET_UPSTREAM_TO
+    state: SET_UPSTREAM→DONE
+    description: "git branch --set-upstream-to=origin/<branche> <branche>"
+invariant: "Toute branche locale ayant un équivalent remote doit disposer d'un upstream configuré."
+genes:
+  - id: G1
+    name: upstream-mandatory
+    description: "set-upstream-to obligatoire pour chaque paire local/remote existante"
+  - id: G2
+    name: remote-existence-verified
+    description: "Vérification de l'existence du remote avant configuration"
+anti_patterns:
+  - missing_gene: upstream-mandatory
+    pathology: "Branche sans upstream → ahead/behind invisible, push/pull ambigus"
+cross_references:
+  - design: git-upstream-remediation
+  - design: git-remote-sync-manager
+  - skill: git-branch-upstream-configurer
