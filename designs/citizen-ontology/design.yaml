@@ -1,0 +1,206 @@
+---
+name: citizen-ontology
+version: "1.0.0"
+status: active
+layer: L3
+type: citizen
+intent_hash: 0xONTOLOGY_CITIZEN_20261123
+inherits:
+  - ecosystem-meta-coherence
+  - safe-action-pattern
+  - design-ops-loop
+depends_on:
+  - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - ATOM-STOP-CONDITION
+  - ATOM-GATE-LAYERS
+  - ATOM-INDEPENDENT-SOURCES-RULE
+  - ATOM-DELTA-CHECK
+  - ATOM-CARRY-FORWARD-PRINCIPLE
+implementation_contract:
+  repo: gerivdb/CITIZENS
+  repo_root: D:\DO\WEB\TOOLS\L3-CITIZENS\CITIZENS
+  artifacts:
+    - path: designs/citizen-ontology/design.yaml
+      must_contain:
+        - "name: citizen-ontology"
+        - "intent_hash: 0xONTOLOGY_CITIZEN_20261123"
+        - "concept_citizen-concept"
+        - "concept_citizen-registry"
+        - "concept_citizen-vex"
+        - "anticoncept_citizen-orphelin"
+        - "anticoncept_citizen-zombie"
+        - "anticoncept_citizen-ad-hoc"
+  tests:
+    - scripts/design_impl_verifier.py
+description: >
+  Ontologie fondamentale des Citizens dans l'écosystème gerivdb. Définit le concept Citizen
+  comme processus résident déclaratif, inscrit dans vex.yaml avec un contrat canonique
+  (name, type, command, working_dir, restart_policy, health_check, lock_file, log_file).
+  Les Citizens sont les unités canoniques de processus résident ; tout processus lancé
+  manuellement contournant un Citizen existant constitue un anticoncept.
+states:
+  - name: IDLE
+    nature: en attente de déclenchement d'opération sur un Citizen
+    gate_to_next: ONTOLOGY_CHECK
+    question: "Un Citizen existe-t-il déjà pour ce besoin de processus résident ?"
+  - name: ONTOLOGY_CHECK
+    nature: vérification ontologique du Citizen (concept, anticoncept, cycle de vie, enregistrement VEX)
+    gate_to_next: CITIZEN_USE | CITIZEN_REGISTER | BLOCKED
+    question: "Le Citizen cible est-il déclaré dans vex.yaml ? Statut 'active' ?"
+  - name: CITIZEN_USE
+    nature: usage du Citizen existant via son contrat canonique VEX
+    gate_to_next: PROOF | FAIL
+    question: "L'invocation passe-t-elle par le contrat canonique du Citizen (vex.yaml, commande, working_dir) ?"
+  - name: CITIZEN_REGISTER
+    nature: enregistrement d'un nouveau Citizen dans vex.yaml
+    gate_to_next: PROOF | FAIL
+    question: "Le nouveau Citizen respecte-t-il le format canonique (name, type, command, working_dir, restart_policy, health_check, lock_file, log_file) ?"
+  - name: PROOF
+    nature: enregistrement de la preuve d'usage ou d'enregistrement dans le WAL
+    gate_to_next: DONE | FAIL
+    question: "La preuve d'exécution (hash SHA-256, code de retour, trace) est-elle enregistrée ?"
+  - name: DONE
+    nature: opération Citizen terminée et validée
+    gate_to_next: IDLE
+    question: "L'opération est-elle terminée et le Citizen indexé ?"
+  - name: BLOCKED
+    nature: opération bloquée (Citizen manquant, Citizen zombie, anticoncept détecté)
+    gate_to_next: IDLE
+    question: "L'anticoncept a-t-il été résolu par HITL ?"
+  - name: FAIL
+    nature: opération échouée (ontologie invalide, preuve manquante)
+    gate_to_next: IDLE
+    question: "L'échec est-il documenté ?"
+functions:
+  - id: F1
+    name: VERIFIER_CITIZEN_EXISTANT
+    state: IDLE→ONTOLOGY_CHECK
+    description: "Vérifie qu'un Citizen existe déjà dans vex.yaml pour ce besoin de processus résident"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+    veto: true
+  - id: F2
+    name: VERIFIER_STATUT_CITIZEN
+    state: ONTOLOGY_CHECK
+    description: "Vérifie que le Citizen cible a le statut 'active' dans vex.yaml"
+    implements: ATOM-GATE-LAYERS
+    veto: true
+  - id: F3
+    name: INTERDIRE_PROCESSUS_AD_HOC
+    state: ONTOLOGY_CHECK→CITIZEN_USE
+    description: "Si un Citizen existe, interdit tout processus résident ad hoc qui ferait office de Citizen non déclaré"
+    implements: ATOM-STOP-CONDITION
+    veto: true
+  - id: F4
+    name: INVOQUER_CITIZEN
+    state: CITIZEN_USE
+    description: "Invoque le Citizen existant via son contrat canonique VEX (commande, working_dir, restart_policy)"
+    implements: ecosystem-meta-coherence
+  - id: F5
+    name: ENREGISTRER_CITIZEN
+    state: ONTOLOGY_CHECK→CITIZEN_REGISTER
+    description: "Enregistre un nouveau Citizen dans vex.yaml (name, type, command, working_dir, restart_policy, health_check, lock_file, log_file)"
+    implements: safe-action-pattern
+  - id: F6
+    name: ENREGISTRER_PREUVE_WAL
+    state: CITIZEN_USE|CITIZEN_REGISTER→PROOF
+    description: "Enregistre la preuve d'usage ou d'enregistrement dans le WAL (WAL-0x243) avec hash SHA-256"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+    veto: true
+  - id: F7
+    name: VALIDER_HEALTH_CHECK_CITIZEN
+    state: PROOF→DONE
+    description: "Valide que le Citizen passe son health check et que son état est cohérent"
+    implements: ATOM-DELTA-CHECK, ATOM-CARRY-FORWARD-PRINCIPLE
+invariant: "Aucun processus résident ne peut faire office de Citizen sans déclaration dans vex.yaml. Tout besoin de processus résident déterministe doit passer par un Citizen déclaré."
+genes:
+  - id: G1
+    name: citizen-prealable
+    description: "Avant tout lancement de processus résident, vérifier qu'aucun Citizen existant ne couvre le besoin"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+  - id: G2
+    name: citizen-actif
+    description: "Un Citizen doit avoir le statut 'active' pour être invoqué"
+    implements: ATOM-GATE-LAYERS
+  - id: G3
+    name: pas-de-citizen-zombie
+    description: "Interdiction absolue de lancer un processus résident faisant office de Citizen sans déclaration VEX"
+    implements: ATOM-STOP-CONDITION
+  - id: G4
+    name: preuve-horodatee
+    description: "Toute opération Citizen doit produire une preuve horodatée dans le WAL"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+anti_patterns:
+  - missing_gene: citizen-prealable
+    pathology: "Processus résident lancé sans vérification d'un Citizen existant → zombie process, perte de traçabilité"
+    mdu_atom: ATOM-INDEPENDENT-SOURCES-RULE
+  - missing_gene: pas-de-citizen-zombie
+    pathology: "Processus résident fait office de Citizen sans déclaration → zombie process, verrou orphelin"
+    mdu_atom: ATOM-STOP-CONDITION
+  - missing_gene: preuve-horodatee
+    pathology: "Opération Citizen sans preuve WAL → échec silencieux, non auditable"
+    mdu_atom: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+concepts:
+  - id: C1
+    name: citizen-concept
+    description: "Un Citizen est un processus résident déclaratif, inscrit dans vex.yaml avec un contrat canonique (name, type, command, working_dir, restart_policy, health_check, lock_file, log_file)"
+    category: ontologique
+    implante_par: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - id: C2
+    name: citizen-registry
+    description: "Registre unique des Citizens (vex.yaml), source of truth pour l'invocation des processus résidents"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+  - id: C3
+    name: citizen-vex
+    description: "Contrat VEX canonique d'un Citizen : commande, répertoire de travail, politique de redémarrage, health check, fichier de verrou, fichier de log"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+anticoncepts:
+  - id: A1
+    name: citizen-orphelin
+    description: "Citizen non déclaré dans vex.yaml, ou processus résident sans contrat VEX canonique"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_citizen_existant
+  - id: A2
+    name: citizen-zombie
+    description: "Processus résident faisant office de Citizen sans déclaration dans vex.yaml"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_citizen_existant
+  - id: A3
+    name: citizen-ad-hoc
+    description: "Processus résident lancé manuellement alors qu'un Citizen existe déjà pour le même besoin → contournement du registre VEX"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_citizen_existant
+inheritance_loop: |
+  IDLE → ONTOLOGY_CHECK → CITIZEN_USE|CITIZEN_REGISTER → PROOF → DONE → IDLE
+                                          │
+                                          ▼
+                        injecté dans le IDLE suivant (prochaine opération Citizen)
+cross_references:
+  - repo: gerivdb/CITIZENS
+    relation: host_citizen_ontology
+    path: vex.yaml / citizens.citizen
+  - repo: gerivdb/ONTOLOGY
+    relation: ontologie_base
+    path: ONTOLOGY.yaml / concepts.citizen
+  - repo: gerivdb/ENV3-repo
+    relation: hosts_rule
+    path: .kilocode/rules/
+  - design: engine-ontology
+  - design: supreme-design
+  - design: skill-ontology
+  - design: ecosystem-meta-coherence-gate
+  - design: safe-action-pattern
+  - design: design-ops-loop
+  - atom: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - atom: ATOM-STOP-CONDITION
+  - atom: ATOM-GATE-LAYERS
+  - primitive: citizen-ontology-primitive
+  - skill: mdu-integrity-checker
+  - skill: ontology-term-gate-skill
+  - adr: ADR-2026-11-23-008-COORDONNEE-DEPLOIEMENT-M3-TREE-BRANCH
+  - prd_moc: PRD-MOC-CITIZEN-ONTOLOGY-20261123
+  - moc: MOC-CITIZEN-ONTOLOGY-20261123
