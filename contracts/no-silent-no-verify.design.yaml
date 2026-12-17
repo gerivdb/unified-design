@@ -1,0 +1,44 @@
+# no-silent-no-verify.design.yaml — Règle L0 M4 : --no-verify -> deviation signee dans deviations.log
+# Découlant des commits LLUX/JEVX utilises avec git commit --no-verify (pre-commit Windows casse)
+# Un --no-verify court-circuite le pre-commit ; la detection se fait au niveau pre-push / post-mortem, jamais par un pre-commit court-circuite.
+
+contract_id: no-silent-no-verify
+type: design
+version: "1.0.0"
+status: active
+layer: L0-CANON
+intent_hash: 0xCONTRACT_NO_SILENT_NO_VERIFY_20261215
+date: "2026-12-15"
+
+invariant:
+  id: M4
+  name: No-Silent-No-Verify
+  statement: "Tout usage de git commit --no-verify doit generer une deviation signee consignee dans GOVERNANCE-HUB/LOGS/deviations.log. La detection ne peut pas etre effectuee par un pre-commit (court-circuite par --no-verify) ; elle doit etre faite au niveau pre-push (comparaison commits pushes vs traces de passage du gate) ou post-mortem (comparaison historique git avec les entrees du gate)."
+  detection_niveaux:
+    - pre-push: comparer les commits pushes avec les traces de passage du gate (env2_sovereignty_gate.ps1 / validate-contract-alignment.ps1)
+    - post-mortem: comparer l'historique git avec les entrees du gate / deviations.log
+  pre_commit_inapte: "Un pre-commit ne peut jamais detecter un --no-verify (il est bypasse)."
+
+deviation_log:
+  chemin: "D:\DO\WEB\TOOLS\L0-CANON\GOVERNANCE-HUB\LOGS\deviations.log"
+  format: "<timestamp_utc> | <action> | <repo_path> | <adr_requis> | <justification_signee> | <statut>"
+  champs_obligatoires:
+    - horodatage UTC (ISO-8601)
+    - SHA-256 (preuve / commit)
+    - auteur
+    - raison (usage de --no-verify)
+    - commit SHA
+
+repos_concernes:
+  - gerivdb/LLUX
+  - gerivdb/JEVX
+  - gerivdb/REPO-STANDARDS
+
+enforcement:
+  pre_commit_reparation: "Reparer .githooks/pre-commit.ps1 pour execution compatible PowerShell Windows (pas de pwsh -Command inline, utiliser cmd /c ou shebang POSIX)."
+  detection: "Implémenter la detection --no-verify au niveau pre-push ou post-mortem, avec ecriture de deviation signee a chaque detection."
+
+proofs:
+  hash_algo: SHA-256
+  timestamp_format: "ISO-8601 UTC"
+  journal: "Chaque detection de --no-verify est consignee dans deviations.log avec hash SHA-256, timestamp UTC, auteur, raison, commit SHA"
