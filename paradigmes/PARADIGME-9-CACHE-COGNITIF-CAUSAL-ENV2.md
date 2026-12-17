@@ -6,6 +6,8 @@ date: "2026-12-17"
 repo: gerivdb/unified-design
 stratum: L0-CANON
 status: proposed
+niveau: N3
+gate_c: C3
 ---
 
 # PARADIGME 9 — Cache Cognitif Causal Géométrique ENV2
