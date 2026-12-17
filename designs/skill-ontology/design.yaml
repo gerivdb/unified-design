@@ -1,0 +1,206 @@
+---
+name: skill-ontology
+version: "1.0.0"
+status: active
+layer: L4
+type: citizen
+intent_hash: 0xONTOLOGY_SKILL_20261123
+inherits:
+  - ecosystem-meta-coherence
+  - safe-action-pattern
+  - design-ops-loop
+depends_on:
+  - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - ATOM-STOP-CONDITION
+  - ATOM-GATE-LAYERS
+  - ATOM-INDEPENDENT-SOURCES-RULE
+  - ATOM-DELTA-CHECK
+  - ATOM-CARRY-FORWARD-PRINCIPLE
+implementation_contract:
+  repo: gerivdb/SKILLS
+  repo_root: D:\DO\WEB\TOOLS\SKILLS
+  artifacts:
+    - path: designs/skill-ontology/design.yaml
+      must_contain:
+        - "name: skill-ontology"
+        - "intent_hash: 0xONTOLOGY_SKILL_20261123"
+        - "concept_skill-concept"
+        - "concept_skill-registry"
+        - "concept_skill-canonical"
+        - "anticoncept_skill-orphelin"
+        - "anticoncept_skill-en-double"
+        - "anticoncept_skill-inline-sans-skill"
+  tests:
+    - scripts/design_impl_verifier.py
+description: >
+  Ontologie fondamentale des Skills dans l'écosystème gerivdb. Définit le concept Skill
+  comme unité d'automatisation réutilisable, déclarée dans skills-index.yaml avec un
+  frontmatter canonique (intent_hash, triggers, anti_triggers, version, preuve). Les
+  Skills sont les unités canoniques d'automatisation ; tout script inline contournant
+  un Skill existant constitue un anticoncept.
+states:
+  - name: IDLE
+    nature: en attente de déclenchement d'opération sur un Skill
+    gate_to_next: ONTOLOGY_CHECK
+    question: "Un Skill existe-t-il déjà pour ce besoin d'automatisation ?"
+  - name: ONTOLOGY_CHECK
+    nature: vérification ontologique du Skill (concept, anticoncept, cycle de vie, enregistrement)
+    gate_to_next: SKILL_USE | SKILL_REGISTER | BLOCKED
+    question: "Le Skill cible est-il déclaré dans skills-index.yaml ? Statut 'active' ?"
+  - name: SKILL_USE
+    nature: usage du Skill existant via son contrat canonique
+    gate_to_next: PROOF | FAIL
+    question: "L'invocation passe-t-elle par le contrat canonique du Skill (point d'entrée, API, CLI) ?"
+  - name: SKILL_REGISTER
+    nature: enregistrement d'un nouveau Skill dans skills-index.yaml
+    gate_to_next: PROOF | FAIL
+    question: "Le nouveau Skill respecte-t-il le format canonique (frontmatter, intent_hash, triggers, anti_triggers, preuves) ?"
+  - name: PROOF
+    nature: enregistrement de la preuve d'usage ou d'enregistrement dans le WAL
+    gate_to_next: DONE | FAIL
+    question: "La preuve d'exécution (hash SHA-256, code de retour, trace) est-elle enregistrée ?"
+  - name: DONE
+    nature: opération Skill terminée et validée
+    gate_to_next: IDLE
+    question: "L'opération est-elle terminée et le Skill indexé ?"
+  - name: BLOCKED
+    nature: opération bloquée (Skill manquant, Skill zombie, anticoncept détecté)
+    gate_to_next: IDLE
+    question: "L'anticoncept a-t-il été résolu par HITL ?"
+  - name: FAIL
+    nature: opération échouée (ontologie invalide, preuve manquante)
+    gate_to_next: IDLE
+    question: "L'échec est-il documenté ?"
+functions:
+  - id: F1
+    name: VERIFIER_SKILL_EXISTANT
+    state: IDLE→ONTOLOGY_CHECK
+    description: "Vérifie qu'un Skill existe déjà dans skills-index.yaml pour ce besoin d'automatisation"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+    veto: true
+  - id: F2
+    name: VERIFIER_STATUT_SKILL
+    state: ONTOLOGY_CHECK
+    description: "Vérifie que le Skill cible a le statut 'active' dans skills-index.yaml"
+    implements: ATOM-GATE-LAYERS
+    veto: true
+  - id: F3
+    name: INTERDIRE_SCRIPT_INLINE
+    state: ONTOLOGY_CHECK→SKILL_USE
+    description: "Si un Skill existe, interdit tout script inline qui ferait office d'automatisation non déclarée"
+    implements: ATOM-STOP-CONDITION
+    veto: true
+  - id: F4
+    name: INVOQUER_SKILL
+    state: SKILL_USE
+    description: "Invoque le Skill existant via son contrat canonique (point d'entrée, API, CLI, contrat VEX)"
+    implements: ecosystem-meta-coherence
+  - id: F5
+    name: ENREGISTRER_SKILL
+    state: ONTOLOGY_CHECK→SKILL_REGISTER
+    description: "Enregistre un nouveau Skill dans skills-index.yaml (nom, intent_hash, triggers, anti_triggers, version, preuve)"
+    implements: safe-action-pattern
+  - id: F6
+    name: ENREGISTRER_PREUVE_WAL
+    state: SKILL_USE|SKILL_REGISTER→PROOF
+    description: "Enregistre la preuve d'usage ou d'enregistrement dans le WAL (WAL-0x243) avec hash SHA-256"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+    veto: true
+  - id: F7
+    name: VALIDER_HEALTH_CHECK_SKILL
+    state: PROOF→DONE
+    description: "Valide que le Skill passe son health check et que son état est cohérent"
+    implements: ATOM-DELTA-CHECK, ATOM-CARRY-FORWARD-PRINCIPLE
+invariant: "Aucun script inline ne peut faire office d'automatisation sans déclaration dans skills-index.yaml. Tout besoin d'automatisation déterministe doit passer par un Skill déclaré."
+genes:
+  - id: G1
+    name: skill-prealable
+    description: "Avant tout script d'automatisation, vérifier qu'aucun Skill existant ne couvre le besoin"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+  - id: G2
+    name: skill-actif
+    description: "Un Skill doit avoir le statut 'active' pour être invoqué"
+    implements: ATOM-GATE-LAYERS
+  - id: G3
+    name: pas-de-skill-zombie
+    description: "Interdiction absolue de lancer un script inline faisant office de Skill sans déclaration"
+    implements: ATOM-STOP-CONDITION
+  - id: G4
+    name: preuve-horodatee
+    description: "Toute opération Skill doit produire une preuve horodatée dans le WAL"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+anti_patterns:
+  - missing_gene: skill-prealable
+    pathology: "Script d'automatisation lancé sans vérification d'un Skill existant → duplication, dette technique"
+    mdu_atom: ATOM-INDEPENDENT-SOURCES-RULE
+  - missing_gene: pas-de-skill-zombie
+    pathology: "Script inline fait office de Skill sans déclaration → perte de traçabilité, dette technique"
+    mdu_atom: ATOM-STOP-CONDITION
+  - missing_gene: preuve-horodatee
+    pathology: "Opération Skill sans preuve WAL → échec silencieux, non auditable"
+    mdu_atom: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+concepts:
+  - id: C1
+    name: skill-concept
+    description: "Un Skill est une unité d'automatisation réutilisable, déclarée dans skills-index.yaml avec un frontmatter canonique (intent_hash, triggers, anti_triggers, version, preuve, stratum)"
+    category: ontologique
+    implante_par: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - id: C2
+    name: skill-registry
+    description: "Registre unique des Skills (skills-index.yaml + skills.index.yaml), source of truth pour l'invocation des Skills"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+  - id: C3
+    name: skill-canonical
+    description: "Contrat canonique d'un Skill : point d'entrée, API, CLI, contrat VEX, preuve d'exécution, hash SHA-256"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+anticoncepts:
+  - id: A1
+    name: skill-orphelin
+    description: "Skill non enregistré dans skills-index.yaml, ou processus d'automatisation sans contrat canonique"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_skill_existant
+  - id: A2
+    name: skill-en-double
+    description: "Deux Skills déclarés pour le même besoin d'automatisation, créant de la redondance et de l'ambiguïté"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_doublon_skill
+  - id: A3
+    name: skill-inline-sans-skill
+    description: "Script inline généré alors qu'un Skill existe déjà pour le même besoin → contournement du registre canonique"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_skill_existant
+inheritance_loop: |
+  IDLE → ONTOLOGY_CHECK → SKILL_USE|SKILL_REGISTER → PROOF → DONE → IDLE
+                                          │
+                                          ▼
+                            injecté dans le IDLE suivant (prochaine opération Skill)
+cross_references:
+  - repo: gerivdb/SKILLS
+    relation: host_skill_ontology
+    path: skills-index.yaml / concepts.skill
+  - repo: gerivdb/ONTOLOGY
+    relation: ontologie_base
+    path: ONTOLOGY.yaml / concepts.skill
+  - repo: gerivdb/ENV3-repo
+    relation: hosts_rule
+    path: .kilocode/rules/
+  - design: engine-ontology
+  - design: supreme-design
+  - design: citizen-ontology
+  - design: ecosystem-meta-coherence-gate
+  - design: safe-action-pattern
+  - design: design-ops-loop
+  - atom: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - atom: ATOM-STOP-CONDITION
+  - atom: ATOM-GATE-LAYERS
+  - primitive: skill-ontology-primitive
+  - skill: mdu-integrity-checker
+  - skill: ontology-term-gate-skill
+  - adr: ADR-2026-11-23-008-COORDONNEE-DEPLOIEMENT-M3-TREE-BRANCH
+  - prd_moc: PRD-MOC-SKILL-ONTOLOGY-20261123
+  - moc: MOC-SKILL-ONTOLOGY-20261123

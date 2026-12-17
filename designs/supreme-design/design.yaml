@@ -1,0 +1,207 @@
+---
+name: supreme-design
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_SUPREME_20261123
+inherits:
+  - ecosystem-meta-coherence
+  - meta-cluster-design
+  - meta-design-self-healing
+  - safe-action-pattern
+depends_on:
+  - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - ATOM-STOP-CONDITION
+  - ATOM-GATE-LAYERS
+  - ATOM-INDEPENDENT-SOURCES-RULE
+  - ATOM-DELTA-CHECK
+  - ATOM-CARRY-FORWARD-PRINCIPLE
+implementation_contract:
+  repo: gerivdb/unified-design
+  repo_root: D:\DO\WEB\TOOLS\L0-CANON\unified-design
+  artifacts:
+    - path: designs/supreme-design/design.yaml
+      must_contain:
+        - "name: supreme-design"
+        - "intent_hash: 0xDESIGN_SUPREME_20261123"
+        - "concept_supreme-design-concept"
+        - "concept_design-registry"
+        - "concept_jevx-traversable"
+        - "anticoncept_design-orphelin"
+        - "anticoncept_design-en-double"
+        - "anticoncept_design-non-parcourable"
+  tests:
+    - scripts/design_impl_verifier.py
+description: >
+  Design Suprême — le design des designs. Coordonne tous les designs de l'écosystème
+  gerivdb dans une structure hiérarchique et navigable. Définit le contrat selon lequel
+  chaque design doit être enregistré, indexé, et parcourable par JEVX pour une traversée
+  rapide de l'ensemble du méta-design. Le Design Suprême est le point d'entrée unique
+  pour comprendre l'architecture globale et localiser tout design par son intent_hash,
+  sa strate, son domaine, ou son domaine d'application.
+states:
+  - name: IDLE
+    nature: en attente de déclenchement d'opération sur le Design Suprême
+    gate_to_next: INDEX_CHECK
+    question: "Un design existe-t-il déjà pour ce besoin ? Ou un nouveau design doit-il être enregistré ?"
+  - name: INDEX_CHECK
+    nature: vérification de l'index des designs (registre, intent_hash, strate, domaine)
+    gate_to_next: DESIGN_USE | DESIGN_REGISTER | BLOCKED
+    question: "Le design cible est-il indexé dans le registre des designs ? Statut 'active' ?"
+  - name: DESIGN_USE
+    nature: usage du design existant via son contrat canonique
+    gate_to_next: PROOF | FAIL
+    question: "L'invocation passe-t-elle par le contrat canonique du design (fichier design.yaml, intent_hash) ?"
+  - name: DESIGN_REGISTER
+    nature: enregistrement d'un nouveau design dans le registre des designs
+    gate_to_next: PROOF | FAIL
+    question: "Le nouveau design respecte-t-il le format canonique (frontmatter, intent_hash, inherits, depends_on, states, functions, cross_references) ?"
+  - name: PROOF
+    nature: enregistrement de la preuve d'usage ou d'enregistrement dans le WAL
+    gate_to_next: DONE | FAIL
+    question: "La preuve d'exécution (hash SHA-256, code de retour, trace) est-elle enregistrée ?"
+  - name: DONE
+    nature: opération Design Suprême terminée et validée
+    gate_to_next: IDLE
+    question: "L'opération est-elle terminée et le design indexé ?"
+  - name: BLOCKED
+    nature: opération bloquée (design manquant, format invalide, anticoncept détecté)
+    gate_to_next: IDLE
+    question: "L'anticoncept a-t-il été résolu par HITL ?"
+  - name: FAIL
+    nature: opération échouée (ontologie invalide, preuve manquante)
+    gate_to_next: IDLE
+    question: "L'échec est-il documenté ?"
+functions:
+  - id: F1
+    name: VERIFIER_DESIGN_EXISTANT
+    state: IDLE→INDEX_CHECK
+    description: "Vérifie qu'un design existe déjà dans le registre des designs pour ce besoin"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+    veto: true
+  - id: F2
+    name: VERIFIER_STATUT_DESIGN
+    state: INDEX_CHECK
+    description: "Vérifie que le design cible a le statut 'active' dans le registre des designs"
+    implements: ATOM-GATE-LAYERS
+    veto: true
+  - id: F3
+    name: INTERDIRE_DESIGN_NON_INDEXE
+    state: INDEX_CHECK→DESIGN_USE
+    description: "Si un design existe, interdit toute création de design dupliqué et force l'usage du design existant"
+    implements: ATOM-STOP-CONDITION
+    veto: true
+  - id: F4
+    name: INVOQUER_DESIGN
+    state: DESIGN_USE
+    description: "Invoque le design existant via son contrat canonique (design.yaml, intent_hash, cross_references)"
+    implements: ecosystem-meta-coherence
+  - id: F5
+    name: ENREGISTRER_DESIGN
+    state: INDEX_CHECK→DESIGN_REGISTER
+    description: "Enregistre un nouveau design dans le registre des designs suivant le format canonique"
+    implements: safe-action-pattern
+  - id: F6
+    name: ENREGISTRER_PREUVE_WAL
+    state: DESIGN_USE|DESIGN_REGISTER→PROOF
+    description: "Enregistre la preuve d'usage ou d'enregistrement dans le WAL (WAL-0x243) avec hash SHA-256"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+    veto: true
+  - id: F7
+    name: INDEXER_POUR_JEVX
+    state: PROOF→DONE
+    description: "Indexe le design dans l'index JEVX pour traversée rapide (intent_hash → chemin, strate, domaine)"
+    implements: ATOM-DELTA-CHECK, ATOM-CARRY-FORWARD-PRINCIPLE
+invariant: "Tout design doit être enregistré dans le registre des designs avec un intent_hash unique et indexable par JEVX. Aucun design orphelin n'est autorisé."
+genes:
+  - id: G1
+    name: design-prealable
+    description: "Avant tout nouveau design, vérifier qu'aucun design existant ne couvre le même besoin"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+  - id: G2
+    name: design-actif
+    description: "Un design doit avoir le statut 'active' pour être invoqué"
+    implements: ATOM-GATE-LAYERS
+  - id: G3
+    name: pas-de-design-orphelin
+    description: "Interdiction absolue de créer un design non indexé dans le registre des designs"
+    implements: ATOM-STOP-CONDITION
+  - id: G4
+    name: preuve-horodatee
+    description: "Toute opération Design Suprême doit produire une preuve horodatée dans le WAL"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+anti_patterns:
+  - missing_gene: design-prealable
+    pathology: "Nouveau design créé sans vérification d'un design existant → duplication, dette technique"
+    mdu_atom: ATOM-INDEPENDENT-SOURCES-RULE
+  - missing_gene: pas-de-design-orphelin
+    pathology: "Design créé sans enregistrement dans le registre → orphelin, non parcourable par JEVX"
+    mdu_atom: ATOM-STOP-CONDITION
+  - missing_gene: preuve-horodatee
+    pathology: "Opération Design Suprême sans preuve WAL → échec silencieux, non auditable"
+    mdu_atom: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+concepts:
+  - id: C1
+    name: supreme-design-concept
+    description: "Le Design Suprême est le design des designs : il coordonne tous les designs de l'écosystème, définit le format canonique, et rend chaque design parcourable par JEVX via son intent_hash"
+    category: ontologique
+    implante_par: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - id: C2
+    name: design-registry
+    description: "Registre unique des designs, source of truth pour l'invocation et le parcours des designs"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+  - id: C3
+    name: jevx-traversable
+    description: "Tout design doit être parcourable par JEVX : indexé par intent_hash, strate, domaine, avec cross_references explicites"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+anticoncepts:
+  - id: A1
+    name: design-orphelin
+    description: "Design non enregistré dans le registre des designs, ou sans intent_hash unique"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_design_existant
+  - id: A2
+    name: design-en-double
+    description: "Deux designs déclarés pour le même besoin, créant de la redondance et de l'ambiguïté"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_doublon_design
+  - id: A3
+    name: design-non-parcourable
+    description: "Design sans cross_references explicites, non indexable par JEVX"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_index_jevx
+inheritance_loop: |
+  IDLE → INDEX_CHECK → DESIGN_USE|DESIGN_REGISTER → PROOF → DONE → IDLE
+                                         │
+                                         ▼
+                            injecté dans le IDLE suivant (prochaine opération Design Suprême)
+cross_references:
+  - repo: gerivdb/unified-design
+    relation: host_supreme_design
+    path: designs/supreme-design/design.yaml
+  - repo: gerivdb/ONTOLOGY
+    relation: ontologie_base
+    path: ONTOLOGY.yaml / concepts.supreme_design
+  - repo: gerivdb/ENV3-repo
+    relation: hosts_rule
+    path: .kilocode/rules/
+  - design: engine-ontology
+  - design: ecosystem-meta-coherence-gate
+  - design: safe-action-pattern
+  - design: design-ops-loop
+  - design: meta-cluster-design
+  - design: meta-design-self-healing
+  - atom: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - atom: ATOM-STOP-CONDITION
+  - atom: ATOM-GATE-LAYERS
+  - primitive: supreme-design-primitive
+  - skill: mdu-integrity-checker
+  - skill: ontology-term-gate-skill
+  - adr: ADR-2026-11-23-008-COORDONNEE-DEPLOIEMENT-M3-TREE-BRANCH
+  - prd_moc: PRD-MOC-SUPREME-DESIGN-20261123
+  - moc: MOC-SUPREME-DESIGN-20261123
