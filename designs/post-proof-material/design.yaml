@@ -1,0 +1,43 @@
+---
+name: post-proof-material
+version: "1.0.0"
+status: active
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xDESIGN_POST_PROOF_MATERIAL_20261206
+description: >
+  Post-routine de preuve matérielle. Après chaque action, produit un hash
+  SHA-256 + timestamp UTC + fichier modifié dans le dossier de preuves.
+inherits: []
+depends_on: []
+capabilities:
+  - name: proof-material
+    description: "Produit une preuve matérielle SHA-256 + UTC pour chaque fichier modifié"
+states:
+  - name: IDLE
+    gate_to_next: PRODUCING
+  - name: PRODUCING
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: COMPUTE_HASH
+    state: IDLE→PRODUCING
+    description: "Calcule le hash SHA-256 de chaque fichier modifié"
+  - id: F2
+    name: WRITE_PROOF
+    state: PRODUCING→DONE
+    description: "Écrit le fichier de preuve JSON avec timestamp UTC"
+invariant: "Chaque action doit produire une preuve matérielle SHA-256 + UTC."
+genes:
+  - id: G1
+    name: proof-first
+    description: "Toujours produire une preuve après chaque action"
+anti_patterns:
+  - missing_gene: proof-first
+    pathology: "Action sans preuve → non traçable"
+cross_references:
+  - repo: gerivdb/LOOPX
+    relation: implements
+  - design: kilo-shard-boot
+    relation: used-by
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in

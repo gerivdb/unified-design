@@ -1,0 +1,45 @@
+---
+name: post-phi-cps-calibration
+version: "1.0.0"
+status: active
+layer: L3-CITIZENS/LOOPX
+intent_hash: 0xDESIGN_POST_PHI_CPS_CALIBRATION_20261206
+description: >
+  Post-routine de calibration φ-CPS (auto-dev L2).
+  Après chaque action, mesure la complexité/conscience du système via
+  phi_cps_calibration.py et enregistre le score dans le WAL de auto-dev.
+  Permet de détecter les dérives de complexité au fil des shards.
+inherits: []
+depends_on: []
+capabilities:
+  - name: phi-cps-measure
+    description: "Mesure le score φ-CPS du système après une action"
+states:
+  - name: IDLE
+    gate_to_next: MEASURING
+  - name: MEASURING
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: COMPUTE_PHI_CPS
+    state: IDLE→MEASURING
+    description: "Exécute phi_cps_calibration.py et enregistre le score"
+  - id: F2
+    name: WRITE_PHI_WAL
+    state: MEASURING→DONE
+    description: "Écrit le score dans le WAL φ-CPS de auto-dev"
+invariant: "Chaque action doit produire une mesure φ-CPS pour détecter les dérives de complexité."
+genes:
+  - id: G1
+    name: measure-always
+    description: "Toujours mesurer le φ-CPS après chaque action"
+anti_patterns:
+  - missing_gene: measure-always
+    pathology: "Action sans mesure φ-CPS → dérive de complexité non détectée"
+cross_references:
+  - design: auto-dev
+    relation: uses-phi-cps-calibration
+  - design: post-proof-material
+    relation: complements
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in
