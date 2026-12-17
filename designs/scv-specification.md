@@ -65,6 +65,26 @@ check → verdict → règles Rhai (decide) → routage (route_level) → promot
 
 Intégration avec `causal_cache.py` : lecture des tables `runs` et `proofs` pour déterminer `has_proof` (existence d'une preuve `exit_code=0` pour le ref).
 
+### 4.2 — Séquence d'appel : couche géométrique (embeddings / centroïdes / clusters incrémentaux)
+
+La couche géométrique (tranche 3 du paradigme 9) s'appuie sur `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\scv-embeddings.py` et s'insère après `build` dans le pipeline SCV :
+
+```
+build (concepts dans causal_cache.py)
+  → compute_embeddings(concepts, model)        # embeddings réduits (dim 64, L2, SHA-256)
+  → compute_centroids(clusters, embeddings)    # centroïde = moyenne L2 normalisée
+  → incremental_cluster(concept, clusters)     # assignation ou création de cluster
+  → stability_metrics(clusters, previous_state)# variance intra-cluster, dérive de centroïde
+  → routage N1 (niveau d'abstraction 1)
+```
+
+- **Format des embeddings réduits** : vecteur de dimension 64, dérivé déterministe du SHA-256 de `ref || def || ctx`, normalisation L2. Modèle `scv-hash-v1` v1.0.0.
+- **Algorithme de centroïde** : moyenne des embeddings des membres du cluster, puis normalisation L2.
+- **Algorithme de clustering incrémental** : un nouveau concept est assigné au centroïde le plus proche si la similarité cosinus ≥ seuil de fusion (0.85) ; sinon un nouveau cluster est créé (pas de recalcul complet).
+- **Métriques de stabilité** : variance intra-cluster, dérive de centroïde (vs état précédent), score de stabilité, versioning du modèle (`model.name`/`model.version`).
+- **Seuil de fusion/splitting** : `FUSION_THRESHOLD = 0.85` (assignation), `SPLIT_VARIANCE_THRESHOLD = 0.15` (détection de cluster instable).
+- **Intégration causal_cache.py** : lecture des concepts via la table `concepts` (SQL) ; journalisation de chaque run dans la table dédiée `scv_embedding_runs` (`run_id`, `task`, `model_name`, `dimension`, `n_concepts`, `n_clusters`, `intra_variance`, `centroid_drift`, `stability_score`, `created_utc`).
+
 ## 4. Références cassées — correction
 
 La suggestion initiale référençait des éléments absents du codebase. Ils sont listés ci-dessous avec leur statut réel et ne doivent pas être invoqués comme existants.
@@ -83,7 +103,7 @@ Les éléments suivants sont absents du codebase et doivent être implémentés 
 
 1. `meta_repair_engine` — ✅ Spécifié/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
 2. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9) — ✅ Déclaré/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\rhai-scv-rules.rhai`
-3. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
+3. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9) — ✅ Déclaré/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\scv-embeddings.py`
 4. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
 
 ## 6. Preuve fraiche
@@ -102,4 +122,5 @@ Conforme au paradigme P9 (`niveau_N: 3`, `strate_L: 0`, `gate_C: 3`) de `D:\DO\W
 - **Schéma SQL** : `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\causal_cache_schema.sql`
 - **Moteur de réparation métacognitif** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
 - **Règles Rhai promotion / réemploi / routage** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\rhai-scv-rules.rhai`
+- **Couche géométrique (embeddings / centroïdes / clusters)** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\scv-embeddings.py`
 - **IntentHash** : `0xSCV_SPECIFICATION_20261217`
