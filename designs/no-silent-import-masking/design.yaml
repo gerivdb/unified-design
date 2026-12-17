@@ -1,0 +1,61 @@
+---
+name: no-silent-import-masking
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_NO_SILENT_IMPORT_MASKING_20261206
+description: >
+  Règle d'interdiction du masquage silencieux des échecs d'import.
+  Toute routine LOOPX L3, skill L4 ou citizen L3 doit faire fail hard
+  sur tout import manquant. Interdit le try/except silencieux, le
+  fallback APPROUVER sans N243, et le marquage "skipped".
+inherits: []
+depends_on:
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+capabilities:
+  - name: fail-hard-import
+    description: "Arrêt immédiat si un import critique est manquant"
+  - name: no-silent-except
+    description: "Interdiction du try/except silencieux sur les imports"
+  - name: no-fallback-approver
+    description: "Interdiction du fallback APPROUVER sans gate N243 réel"
+states:
+  - name: IDLE
+    gate_to_next: IMPORT_CHECK
+  - name: IMPORT_CHECK
+    gate_to_next: EXECUTE_OR_STOP
+  - name: EXECUTE_OR_STOP
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: VALIDATE_IMPORTS
+    state: IDLE→IMPORT_CHECK
+    description: "Vérifie que tous les imports critiques sont résolubles"
+  - id: F2
+    name: FAIL_HARD_OR_EXECUTE
+    state: IMPORT_CHECK→EXECUTE_OR_STOP
+    description: "Arrête si manquant, exécute sinon"
+invariant: "Aucun échec d'import critique ne peut être masqué par try/except silencieux."
+genes:
+  - id: G1
+    name: fail-hard
+    description: "Tout import manquant arrête l'exécution"
+  - id: G2
+    name: no-masking
+    description: "Pas de try/except silencieux sur les imports critiques"
+anti_patterns:
+  - missing_gene: fail-hard
+    pathology: "Exécution continue avec composants manquants → déclarations fausses"
+  - missing_gene: no-masking
+    pathology: "try/except silencieux cache l'absence de composants critiques"
+cross_references:
+  - repo: gerivdb/GOVERNANCE-HUB
+    relation: rule
+  - design: kilo-shard-boot
+    relation: enforces
+  - skill: pre-execution-import-validator
+    relation: implements
+  - citizen: import-validator-citizen
+    relation: enforces
+  - prd-moc: PRD-MOC-NO-SILENT-IMPORT-MASKING-20261206
+    relation: specifies
