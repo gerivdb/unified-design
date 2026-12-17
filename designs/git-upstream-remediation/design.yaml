@@ -1,0 +1,136 @@
+---
+name: git-upstream-remediation
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_GIT_UPSTREAM_REMEDIATION_20261211
+description: >
+  Design canonique de remédiation des branches git : audit ahead/behind,
+  configuration des upstreams manquants, push des branches orphelines vers
+  le remote, renommage pour conformité taxonomie ALFRED, et principe de
+  précaution (aucune suppression définitive sans sauvegarde distante).
+inherits:
+  - ecosystem-meta-coherence
+  - session-boot-design
+  - safe-action-gate
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - ATOM-STOP-CONDITION
+  - ATOM-DIRTY-STATE-CHECK
+capabilities:
+  - name: audit-ahead-behind
+    description: "Audit déterministe ahead/behind par branche vs remote"
+  - name: configure-upstream
+    description: "Configuration protected upstream (set-upstream-to)"
+  - name: push-orphan-branches
+    description: "Push des branches locales sans équivalent remote (principe de précaution)"
+  - name: rename-taxonomy
+    description: "Renommage branches pour conformité pattern ALFRED ^[a-z]+/[a-z0-9-]+-[a-z0-9-]+-\d+$"
+  - name: sync-main
+    description: "Synchronisation main avec origin/main après sauvegarde"
+  - name: record-git-proof
+    description: "Enregistrement preuve DAX table git_proofs"
+states:
+  - name: IDLE
+    gate_to_next: DIRTY_CHECK
+  - name: DIRTY_CHECK
+    gate_to_next: AUDIT_OK
+  - name: AUDIT
+    gate_to_next: AUDIT_OK
+  - name: AUDIT_OK
+    gate_to_next: TAXONOMY_OK
+  - name: TAXONOMY
+    gate_to_next: TAXONOMY_OK
+  - name: TAXONOMY_OK
+    gate_to_next: UPSTREAM_OK
+  - name: UPSTREAM
+    gate_to_next: UPSTREAM_OK
+  - name: UPSTREAM_OK
+    gate_to_next: PUSH_OK
+  - name: PUSH
+    gate_to_next: PUSH_OK
+  - name: PUSH_OK
+    gate_to_next: PROOF_OK
+  - name: PROOF
+    gate_to_next: PROOF_OK
+  - name: PROOF_OK
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: CHECK_DIRTY_STATE
+    state: IDLE→DIRTY_CHECK
+    description: "Vérification uncommitted/pending changes avant opération sérieuse"
+    veto: true
+  - id: F2
+    name: AUDIT_AHEAD_BEHIND
+    state: DIRTY_CHECK→AUDIT
+    description: "Calcul ahead/behind par branche vs origin/main"
+  - id: F3
+    name: VALIDATE_TAXONOMY
+    state: AUDIT_OK→TAXONOMY
+    description: "Vérification conformité pattern ALFRED"
+  - id: F4
+    name: RENAME_BRANCHES
+    state: TAXONOMY_OK→UPSTREAM
+    description: "Renommage branches non conformes avant tout push"
+  - id: F5
+    name: CONFIGURE_UPSTREAM
+    state: UPSTREAM_OK→PUSH
+    description: "Configuration upstream manquant (set-upstream-to)"
+  - id: F6
+    name: PUSH_ORPHAN_BRANCHES
+    state: PUSH_OK→PROOF
+    description: "Push des 16 branches sans remote (principe de précaution)"
+  - id: F7
+    name: MERGE_FEATURE_BRANCHES
+    state: PUSH_OK→PROOF
+    description: "PR merge des branches avec remote (pas de rebase forcé)"
+  - id: F8
+    name: RECORD_GIT_PROOF
+    state: PROOF_OK→DONE
+    description: "Enregistrement preuve DAX git_proofs avec hash SHA-256 + UTC"
+invariant: "Aucune branche n'est supprimée sans avoir d'abord été poussée vers origin (principe de précaution)."
+genes:
+  - id: G1
+    name: dirty-state-mandatory
+    description: "Vérification dirty state avant toute opération sérieuse (reset, merge, push)"
+  - id: G2
+    name: no-loss-principle
+    description: "Aucune suppression définitive sans sauvegarde distante préalable"
+  - id: G3
+    name: merge-not-rebase
+    description: "Politique d'intégration PR merge pour inspecter et résoudre les conflits"
+  - id: G4
+    name: taxonomy-compliance
+    description: "Toute branche poussée doit être conforme à la taxonomie ALFRED"
+  - id: G5
+    name: proof-dax
+    description: "Toute action git enregistrée dans DAX git_proofs avec preuve matérielle"
+anti_patterns:
+  - missing_gene: dirty-state-mandatory
+    pathology: "Opération sur repo dirty → perte de changements non commités"
+  - missing_gene: no-loss-principle
+    pathology: "Suppression de branche sans sauvegarde → perte définitive de commits"
+  - missing_gene: merge-not-rebase
+    pathology: "Rebase forcé sans inspection des conflits → perte de contexte"
+  - missing_gene: taxonomy-compliance
+    pathology: "Push bloqué par Guard 6 du pre-push hook"
+  - missing_gene: proof-dax
+    pathology: "Action git sans preuve → échec silencieux non auditable"
+cross_references:
+  - repo: gerivdb/SKILLS
+    relation: implements
+  - repo: gerivdb/GOVERNANCE-HUB
+    relation: references
+  - design: branch-orphan-conflict-resolver
+  - design: merge-fork-balance
+  - design: session-boot-design
+  - design: safe-action-gate
+  - primitive: git-ahead-behind-audit
+  - primitive: git-branch-taxonomy-validate
+  - primitive: git-upstream-config
+  - primitive: git-dirty-state-check
+  - citizen: git-upstream-sentinel
+  - skill: git-branch-upstream-configurer
+  - skill: git-ahead-behind-auditor

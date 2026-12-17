@@ -1,0 +1,99 @@
+---
+name: git-push-orchestrator
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_GIT_PUSH_ORCHESTRATOR_20261211
+description: >
+  Design du push orchestré git : vérification remote, divergence, secrets,
+  taxonomie ALFRED, dirty state, puis push séquentiel. Aucune suppression
+  définitive sans push préalable vers origin (principe de précaution).
+inherits:
+  - git-upstream-remediation
+  - safe-action-gate
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - ATOM-STOP-CONDITION
+capabilities:
+  - name: verify-remote
+    description: "Vérification remote URL et branche avant push"
+  - name: verify-taxonomy
+    description: "Vérification conformité pattern ALFRED avant push"
+  - name: push-orphan-branches
+    description: "Push des branches locales sans équivalent remote (sauvegarde distant)"
+  - name: push-feature-branches
+    description: "Push des branches avec remote après merge PR"
+  - name: record-push-proof
+    description: "Enregistrement DAX git_proofs pour chaque push"
+states:
+  - name: IDLE
+    gate_to_next: DIRTY_CHECK
+  - name: DIRTY_CHECK
+    gate_to_next: REMOTE_OK
+  - name: REMOTE
+    gate_to_next: REMOTE_OK
+  - name: REMOTE_OK
+    gate_to_next: TAXONOMY_OK
+  - name: TAXONOMY
+    gate_to_next: TAXONOMY_OK
+  - name: TAXONOMY_OK
+    gate_to_next: PUSH_OK
+  - name: PUSH
+    gate_to_next: PUSH_OK
+  - name: PUSH_OK
+    gate_to_next: PROOF_OK
+  - name: PROOF
+    gate_to_next: PROOF_OK
+functions:
+  - id: F1
+    name: CHECK_DIRTY_STATE
+    state: IDLE→DIRTY_CHECK
+    description: "Vérification git status --short avant push"
+    veto: true
+  - id: F2
+    name: VERIFY_REMOTE
+    state: DIRTY_CHECK→REMOTE
+    description: "git remote -v et vérification URL origin"
+  - id: F3
+    name: VERIFY_TAXONOMY
+    state: REMOTE_OK→TAXONOMY
+    description: "Vérification pattern ^[a-z]+/[a-z0-9-]+-[a-z0-9-]+-\d+$"
+  - id: F4
+    name: PUSH_BRANCH
+    state: TAXONOMY_OK→PUSH_OK
+    description: "git push origin <branche> (ou git push -u origin <branche> pour création remote)"
+  - id: F5
+    name: RECORD_PUSH_PROOF
+    state: PUSH_OK→DONE
+    description: "Enregistrement DAX git_proofs (action=push, branche, hash SHA-256, UTC)"
+invariant: "Aucune branche n'est supprimée sans avoir d'abord été poussée vers origin."
+genes:
+  - id: G1
+    name: dirty-state-mandatory
+    description: "Vérification dirty state avant tout push"
+  - id: G2
+    name: no-loss-principle
+    description: "Push vers origin obligatoire avant toute suppression éventuelle"
+  - id: G3
+    name: taxonomy-compliance
+    description: "Guard 6 du pre-push : branche non conforme bloquée"
+  - id: G4
+    name: proof-dax
+    description: "Toute action push enregistrée dans DAX git_proofs"
+anti_patterns:
+  - missing_gene: dirty-state-mandatory
+    pathology: "Push sur repo dirty → perte de changements non commités"
+  - missing_gene: no-loss-principle
+    pathology: "Suppression sans push distant → perte définitive de commits"
+  - missing_gene: taxonomy-compliance
+    pathology: "Push rejeté par Guard 6 du pre-push hook"
+cross_references:
+  - design: git-upstream-remediation
+  - design: branch-orphan-conflict-resolver
+  - primitive: git-dirty-state-check
+  - primitive: git-branch-taxonomy-validate
+  - primitive: git-upstream-config
+  - citizen: git-push-sentinel
+  - citizen: git-repo-guardian
+  - skill: git-push-orchestrator
