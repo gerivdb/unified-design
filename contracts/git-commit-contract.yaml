@@ -1,0 +1,66 @@
+---
+type: CONTRACT
+name: git-commit-contract
+contract_id: git-commit-contract
+version: "1.0.0"
+layer: L0-CANON
+intent_hash: 0xCONTRACT_GIT_COMMIT_20261208
+date: "2026-12-08"
+status: active
+owner: L4-TOOLS
+repo: gerivdb/SKILLS
+local_path: D:\DO\WEB\TOOLS\L0-CANON\unified-design\contracts\git-commit-contract.yaml
+
+description: |
+  Contrat de commit atomique thématique.
+  Définit les règles de création de commits atomiques par thème avec message conventional commit.
+
+inputs:
+  - name: repo_path
+    type: string
+    description: Chemin absolu du dépôt
+    required: true
+  - name: theme_files
+    type: object
+    description: Dictionnaire theme -> liste de chemins de fichiers
+    required: true
+  - name: prefix_map
+    type: object
+    description: Mapping theme -> préfixe conventional commit (optionnel)
+    default:
+      adr: docs(adr)
+      prd: docs(prd)
+      skills: feat(skill)
+      rules: feat(rule)
+      citizens: feat(citizen)
+      docs: docs
+      scripts: chore(scripts)
+      config: chore(config)
+      data: chore(data)
+      tests: test
+      other: chore
+
+outputs:
+  - name: commits_created
+    type: array
+    description: Liste des commits créés (sha, theme, message, files)
+  - name: total_commits
+    type: int
+    description: Nombre total de commits créés
+  - name: proof
+    type: object
+    description: hash SHA-256 + timestamp UTC
+
+rules:
+  - un_commit_par_theme: true
+  - conventional_commit: true
+  - preuve_materielle_obligatoire: true
+  - verification_avant_push: true
+
+relationships:
+  upstream:
+    - SKILL.git-sync-scan
+    - ONTOLOGY.lifecycle-commit
+  downstream:
+    - SKILL.git-push-orchestrator
+    - CITIZEN.git-sync-daemon
