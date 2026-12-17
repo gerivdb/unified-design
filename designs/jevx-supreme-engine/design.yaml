@@ -1,0 +1,194 @@
+---
+name: jevx-supreme-engine
+version: "1.0.0"
+status: active
+layer: L4
+intent_hash: 0xDESIGN_JEVX_SUPREME_ENGINE_20261123
+inherits:
+  - supreme-design
+  - engine-ontology
+  - jevx-engineering
+  - ecosystem-meta-coherence
+  - safe-action-pattern
+depends_on:
+  - ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - ATOM-STOP-CONDITION
+  - ATOM-GATE-LAYERS
+  - ATOM-INDEPENDENT-SOURCES-RULE
+  - ATOM-DELTA-CHECK
+  - ATOM-CARRY-FORWARD-PRINCIPLE
+implementation_contract:
+  repo: gerivdb/unified-design
+  repo_root: D:\DO\WEB\TOOLS\L0-CANON\unified-design
+  artifacts:
+    - path: designs/jevx-supreme-engine/design.yaml
+      must_contain:
+        - "name: jevx-supreme-engine"
+        - "intent_hash: 0xDESIGN_JEVX_SUPREME_ENGINE_20261123"
+        - "concept_jevx-supreme-engine-concept"
+        - "concept_jevx-index"
+        - "anticoncept_design-non-indexe-jevx"
+        - "anticoncept_parcours-jevx-lent"
+  tests:
+    - scripts/design_impl_verifier.py
+description: >
+  JEVX comme Engine Suprême de Parcours. JEVX n'est pas seulement une surcouche de
+  décision typée : c'est l'engine souverain qui permet de traverser rapidement l'ensemble
+  des designs de l'écosystème gerivdb. Via son contrat canonique (API de décision typée
+  noul/choice/score), JEVX indexe, interroge et parcourt tous les designs enregistrés
+  dans le Design Suprême, résolvant les intent_hash, traversant les cross_references,
+  et retournant le chemin vers tout design en O(1) via l'index intent_hash → chemin.
+  JEVX est le moteur de navigation du méta-design.
+states:
+  - name: IDLE
+    nature: en attente de requête de parcours JEVX
+    gate_to_next: INDEX_QUERY
+    question: "Une requête de parcours de design est-elle formulée (intent_hash, strate, domaine) ?"
+  - name: INDEX_QUERY
+    nature: interrogation de l'index des designs (intent_hash → chemin, strate, domaine)
+    gate_to_next: DESIGN_RESOLVE | BLOCKED
+    question: "Le design recherché est-il indexé dans l'index JEVX ?"
+  - name: DESIGN_RESOLVE
+    nature: résolution du chemin vers le design cible via cross_references
+    gate_to_next: DESIGN_DELIVER | BLOCKED
+    question: "Le chemin vers le design cible est-il résolu via ses cross_references ?"
+  - name: DESIGN_DELIVER
+    nature: livraison du design résolu (contenu, intent_hash, invariants, preuve)
+    gate_to_next: PROOF | FAIL
+    question: "Le design est-il livré avec son contrat canonique et sa preuve d'intégrité ?"
+  - name: PROOF
+    nature: enregistrement de la preuve de parcours dans le WAL
+    gate_to_next: DONE | FAIL
+    question: "La preuve de parcours (hash SHA-256, design_resolu, temps_reponse) est-elle enregistrée ?"
+  - name: DONE
+    nature: parcours JEVX terminé et validé
+    gate_to_next: IDLE
+    question: "Le parcours est-il terminé et le design livré ?"
+  - name: BLOCKED
+    nature: parcours bloqué (design non indexé, chemin non résolu, anticoncept)
+    gate_to_next: IDLE
+    question: "Le design manquant a-t-il été enregistré ou le chemin rétabli ?"
+  - name: FAIL
+    nature: parcours échoué (index invalide, preuve manquante)
+    gate_to_next: IDLE
+    question: "L'échec est-il documenté ?"
+functions:
+  - id: F1
+    name: COMPILER_REQUETE_PARCOURS
+    state: IDLE→INDEX_QUERY
+    description: "Compile la requête de parcours (intent_hash, strate, domaine) en requête d'index"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+    veto: true
+  - id: F2
+    name: INTERROGER_INDEX_JEVX
+    state: INDEX_QUERY
+    description: "Interroge l'index JEVX (intent_hash → chemin, strate, domaine) pour localiser le design"
+    implements: ATOM-GATE-LAYERS
+    veto: true
+  - id: F3
+    name: RESOUDRE_CHEMIN
+    state: INDEX_QUERY→DESIGN_RESOLVE
+    description: "Résout le chemin vers le design cible via ses cross_references et son registre"
+    implements: ecosystem-meta-coherence
+  - id: F4
+    name: LIVRER_DESIGN
+    state: DESIGN_RESOLVE→DESIGN_DELIVER
+    description: "Livre le design résolu avec son contrat canonique, son intent_hash et ses invariants"
+    implements: safe-action-pattern
+  - id: F5
+    name: ENREGISTRER_PREUVE_PARCOURS
+    state: DESIGN_DELIVER→PROOF
+    description: "Enregistre la preuve de parcours dans le WAL (WAL-0x243) avec hash SHA-256 et temps de réponse"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+    veto: true
+  - id: F6
+    name: VALIDER_INTEGRITE_DESIGN
+    state: PROOF→DONE
+    description: "Valide l'intégrité du design livré (hash correspond, statut active, cross_references cohérents)"
+    implements: ATOM-DELTA-CHECK, ATOM-CARRY-FORWARD-PRINCIPLE
+invariant: "Tout design enregistré dans le Design Suprême doit être parcourable par JEVX en O(1) via son intent_hash. Aucun design ne peut être indexé sans cross_references explicites."
+genes:
+  - id: G1
+    name: jevx-index-prealable
+    description: "Avant tout parcours, vérifier que le design est indexé dans l'index JEVX"
+    implements: ATOM-INDEPENDENT-SOURCES-RULE
+  - id: G2
+    name: jevx-o-1
+    description: "Le parcours JEVX doit résolu un design en O(1) via intent_hash"
+    implements: ATOM-GATE-LAYERS
+  - id: G3
+    name: jevx-integrite
+    description: "Chaque design livré par JEVX doit passer la validation d'intégrité (hash, statut, cross_references)"
+    implements: ATOM-STOP-CONDITION
+  - id: G4
+    name: preuve-horodatee
+    description: "Tout parcours JEVX doit produire une preuve horodatée dans le WAL"
+    implements: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+anti_patterns:
+  - missing_gene: jevx-index-prealable
+    pathology: "Parcours sans vérification de l'index JEVX → design introuvable, échec silencieux"
+    mdu_atom: ATOM-INDEPENDENT-SOURCES-RULE
+  - missing_gene: jevx-o-1
+    pathology: "Parcours JEVX non-O(1) → traversée lente, non viable pour JEVX"
+    mdu_atom: ATOM-GATE-LAYERS
+  - missing_gene: preuve-horodatee
+    pathology: "Parcours JEVX sans preuve WAL → échec silencieux, non auditable"
+    mdu_atom: ATOM-EXTERNAL-VERIFICATION-MANDATORY
+concepts:
+  - id: C1
+    name: jevx-supreme-engine-concept
+    description: "JEVX est l'engine suprême de parcours : il indexe tous les designs par intent_hash, traverse les cross_references, et livre tout design en O(1) avec preuve d'intégrité"
+    category: ontologique
+    implante_par: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+    repo_proprietaire: gerivdb/JEVX
+    strate: L4-TOOLS
+  - id: C2
+    name: jevx-index
+    description: "Index JEVX : mapping intent_hash → {chemin, strate, domaine, statut, cross_references}"
+    category: operationnel
+    implante_par: ATOM-GATE-LAYERS
+anticoncepts:
+  - id: A1
+    name: design-non-indexe-jevx
+    description: "Design non indexé dans l'index JEVX → non parcourable, orphelin du méta-design"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_index_jevx
+    repo_concerne: gerivdb/JEVX
+  - id: A2
+    name: parcours-jevx-lent
+    description: "Parcours JEVX non-O(1) → traversée lente, violation de l'invariant suprême"
+    category: ontologique
+    implante_par: ATOM-STOP-CONDITION
+    detecte_par: verification_performance_jevx
+inheritance_loop: |
+  IDLE → INDEX_QUERY → DESIGN_RESOLVE → DESIGN_DELIVER → PROOF → DONE → IDLE
+                                         │
+                                         ▼
+                            injecté dans le IDLE suivant (prochaine requête JEVX)
+cross_references:
+  - repo: gerivdb/JEVX
+    relation: host_jevx_supreme_engine
+    path: designs/jevx-supreme-engine/design.yaml
+  - repo: gerivdb/unified-design
+    relation: host_supreme_design
+    path: designs/supreme-design/design.yaml
+  - repo: gerivdb/ONTOLOGY
+    relation: ontologie_base
+    path: ONTOLOGY.yaml / concepts.jevx_engine
+  - repo: gerivdb/ENV3-repo
+    relation: hosts_rule
+    path: .kilocode/rules/
+  - design: supreme-design
+  - design: engine-ontology
+  - design: jevx-engineering
+  - design: ecosystem-meta-coherence-gate
+  - atom: ATOM-ONTOLOGY-CONCEPT-ANTICONCEPT
+  - atom: ATOM-STOP-CONDITION
+  - atom: ATOM-GATE-LAYERS
+  - primitive: jevx-supreme-engine-primitive
+  - skill: mdu-integrity-checker
+  - skill: ontology-term-gate-skill
+  - adr: ADR-2026-11-23-008-COORDONNEE-DEPLOIEMENT-M3-TREE-BRANCH
+  - prd_moc: PRD-MOC-JEVX-SUPREME-ENGINE-20261123
+  - moc: MOC-JEVX-SUPREME-ENGINE-20261123

@@ -1,0 +1,97 @@
+---
+name: kilo-shard-boot
+version: "1.1.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_KILO_SHARD_BOOT_20261206
+description: >
+  Préambule obligatoire de chaque shard conversationnel KiloCode.
+  Garantit que toute session passe par 6 vérifications bloquantes (V-0 à V-5)
+  avant toute action : sélection des outils, inventaire des outils, recherche
+  historique, consultation DAX, consultation du pôle mémorial, moteur de
+  mémoire procédurale auto-dev.
+inherits:
+  - session-boot-design
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+capabilities:
+  - name: boot-00
+    description: "Vérifications pré-session bloquantes V-0 à V-5"
+  - name: tool-selection
+    description: "Sélectionne les outils avant toute exécution (V-0)"
+  - name: closeout
+    description: "Clôture de session avec preuve matérielle (BOOT-7)"
+states:
+  - name: IDLE
+    gate_to_next: BOOT_00
+  - name: BOOT_00
+    gate_to_next: BOOT_OK
+  - name: WORK
+    gate_to_next: WORK_DONE
+  - name: CLOSEOUT
+    gate_to_next: CLOSEOUT_OK
+functions:
+  - id: F1
+    name: SELECT_TOOLS_BEFORE_ACTION
+    state: IDLE→BOOT_00
+    description: "V-0 : sélectionne les outils avant toute exécution (tool-selection-pre-routine)"
+  - id: F2
+    name: VERIFY_TOOLS_INVENTORY
+    state: BOOT_00→BOOT_00
+    description: "V-1 : lire kilo-tool-inventory.md"
+  - id: F3
+    name: VERIFY_RECALL
+    state: BOOT_00→BOOT_00
+    description: "V-2 : kilo_local_recall search sur le sujet"
+  - id: F4
+    name: VERIFY_DAX
+    state: BOOT_00→BOOT_00
+    description: "V-3 : consulter DAX avant toute déclaration"
+  - id: F5
+    name: VERIFY_MEMORY_POLE
+    state: BOOT_00→BOOT_00
+    description: "V-4 : consulter Hermes + Mnemo + Mimir"
+  - id: F6
+    name: VERIFY_AUTO_DEV
+    state: BOOT_00→BOOT_00
+    description: "V-5 : consulter le moteur de mémoire procédurale auto-dev"
+  - id: F7
+    name: CLOSEOUT_VERIFY
+    state: WORK→CLOSEOUT
+    description: "BOOT-7 : vérifier preuves DAX + pôle mémorial avant clôture"
+invariant: "Aucun shard ne démarre sans avoir passé BOOT-00 (V-0 à V-5)."
+genes:
+  - id: G1
+    name: boot-first
+    description: "Toujours boot avant de travailler"
+  - id: G2
+    name: closeout-last
+    description: "Toujours closeout après le travail avec preuves"
+  - id: G3
+    name: select-before-execute
+    description: "Toujours sélectionner les outils avant d'agir"
+anti_patterns:
+  - missing_gene: boot-first
+    pathology: "Session sans boot → redécouverte de l'environnement"
+  - missing_gene: closeout-last
+    pathology: "Session sans closeout → décisions non tracées"
+  - missing_gene: select-before-execute
+    pathology: "Action sans sélection d'outils → mauvais outil, mauvais résultat"
+cross_references:
+  - repo: gerivdb/GOVERNANCE-HUB
+    relation: rule
+  - design: session-boot-design
+    relation: extends
+  - design: tool-selection-pre-routine
+    relation: implements-v-0
+  - design: kilo-tool-inventory
+    relation: implements-v-1
+  - skill: pre-execution-import-validator
+    relation: uses
+  - citizen: import-validator-citizen
+    relation: uses
+  - workflow: workflow-session-boot-closeout
+    relation: implements
+  - pipeline: pipeline-session-boot-closeout
+    relation: implements

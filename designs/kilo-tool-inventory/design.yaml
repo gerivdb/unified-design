@@ -1,0 +1,50 @@
+---
+name: kilo-tool-inventory
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xDESIGN_KILO_TOOL_INVENTORY_20261206
+description: >
+  Inventaire permanent des outils KiloCode (CDP, skills, ports, onglets,
+  pôle mémorial). Consulté en V-1 du KILO_SHARD_BOOT pour interdire toute
+  fausse déclaration d'outil manquant.
+inherits: []
+depends_on: []
+capabilities:
+  - name: tool-inventory
+    description: "Recense tous les outils, skills CDP, ports et onglets"
+  - name: memory-pole-inventory
+    description: "Recense Hermes, Mnemo, Mimir avec leurs statuts DAX"
+states:
+  - name: IDLE
+    gate_to_next: READY
+  - name: READY
+    gate_to_next: CONSULTED
+functions:
+  - id: F1
+    name: LIST_TOOLS
+    state: IDLE→READY
+    description: "Liste tous les outils disponibles"
+  - id: F2
+    name: LIST_MEMORY_POLE
+    state: READY→CONSULTED
+    description: "Liste Hermes, Mnemo, Mimir"
+invariant: "Aucun outil ne peut être déclaré absent sans avoir consulté cet inventaire."
+genes:
+  - id: G1
+    name: inventory-first
+    description: "Toujours consulter l'inventaire avant de déclarer un outil manquant"
+anti_patterns:
+  - missing_gene: inventory-first
+    pathology: "Fausse déclaration d'incapacité → doublons de skills"
+cross_references:
+  - repo: gerivdb/GOVERNANCE-HUB
+    relation: rule
+  - design: kilo-shard-boot
+    relation: used-by
+  - design: hermes-pole
+    relation: references
+  - design: mnemo-pole
+    relation: references
+  - design: mimir-pole
+    relation: references
