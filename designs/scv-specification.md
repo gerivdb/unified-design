@@ -39,14 +39,19 @@ Document de spécification compagnon de l'ADR-0232. Il établit le mapping opér
 - L2 `–` → `↔` : `check` produit un verdict ; `needs_proof` / `reject_*` bloquent la réutilisation.
 - L3 `↔` → `+` : `reuse` exporte un sous-graphe borné qui alimente une nouvelle capture.
 
+### Séquence d'appel avec réparation métacognitive
+
+`build` → `check` → (si rejet) `meta_repair_engine` → `rebuild` → `check`
+
+Le moteur `meta_repair_engine` intercepte les verdicts `reject_capture`, `reject_cycle_or_dangling` et `needs_proof`, applique la réparation correspondante sur les fichiers `.causal` source, relance le build, puis ré-exécute le check jusqu'à acceptation ou rejet définitif (seuil de tentatives configurable, défaut 3).
+
 ## 4. Références cassées — correction
 
 La suggestion initiale référençait des éléments absents du codebase. Ils sont listés ci-dessous avec leur statut réel et ne doivent pas être invoqués comme existants.
 
 | Référence suggérée | Statut | Chemin réel | Décision |
 |---|---|---|---|
-| `meta_repair_engine` | ❌ Absent | — | À implémenter |
-<<<<<<< HEAD
+| `meta_repair_engine` | ✅ Implémenté | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py` | Fonctions `repair()` et `rebuild_after_repair()` |
 | `llux.exe` | ✅ Existe | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\zig-out\bin\llux.exe` | Lié à l'Étage 2 (binaire compilé, présent sur disque) |
 | `RULES-ENV2-GEOMETRIE.md` | ✅ Existe | `D:\DO\WEB\TOOLS\L0-CANON\unified-design\RULES-ENV2-GEOMETRIE.md` | Règles de géométrie causale ENV2 (Plan 2) |
 | `can_reuse` / `can_promote_symbol` | ⚠️ Partiel | `causal_cache.py` : chaînes de verdict `accept`/`reject_capture`/`reject_cycle_or_dangling`/`needs_proof` | Pas de nouvelle fonction ; utiliser les verdicts existants |
@@ -56,7 +61,7 @@ La suggestion initiale référençait des éléments absents du codebase. Ils so
 
 Les éléments suivants sont absents du codebase et doivent être implémentés avant que le SCV soit considéré complet :
 
-1. `meta_repair_engine` — moteur de réparation métacognitif (à définir).
+1. `meta_repair_engine` — ✅ Spécifié/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
 2. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9).
 4. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
 5. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
@@ -75,4 +80,5 @@ Conforme au paradigme P9 (`niveau_N: 3`, `strate_L: 0`, `gate_C: 3`) de `D:\DO\W
 - **Paradigme 9** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\paradigmes\PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md`
 - **Niveaux d'abstraction** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\paradigmes-abstraction-levels.yaml`
 - **Schéma SQL** : `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\causal_cache_schema.sql`
+- **Moteur de réparation métacognitif** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
 - **IntentHash** : `0xSCV_SPECIFICATION_20261217`
