@@ -45,6 +45,26 @@ Document de spécification compagnon de l'ADR-0232. Il établit le mapping opér
 
 Le moteur `meta_repair_engine` intercepte les verdicts `reject_capture`, `reject_cycle_or_dangling` et `needs_proof`, applique la réparation correspondante sur les fichiers `.causal` source, relance le build, puis ré-exécute le check jusqu'à acceptation ou rejet définitif (seuil de tentatives configurable, défaut 3).
 
+### 4.1 — Séquence d'appel avec règles Rhai (promotion / réemploi / routage)
+
+L'appel sequence SCV avec les règles Rhai est la suivante :
+
+```
+check → verdict → règles Rhai (decide) → routage (route_level) → promotion/réemploi/arbitrage
+```
+
+1. `causal_cache.py check <db>` produit un verdict par concept : `accept` / `reject_capture` / `reject_cycle_or_dangling` / `needs_proof`.
+2. Le verdict est transmis à `decide(verdict, ref, has_proof)` dans `rhai-scv-rules.rhai`, qui retourne une action + niveau de routage (N0-N4) + hash SHA-256 + timestamp UTC.
+3. `route_level(level, ref)` oriente vers le niveau correspondant :
+   - `accept` → N0 (déterministe) : promotion autorisée, réemploi par pointeur REF.
+   - `reject_capture` → N0 : blocage de la capture, pas de réemploi, signalement.
+   - `reject_cycle_or_dangling` → N0 : blocage, réparation via `meta_repair_engine`, signalement.
+   - `needs_proof` (sans preuve) → N3 : routage vers N3/N4 pour arbitrage.
+   - `needs_proof` (avec preuve) → N2 : réemploi conditionnel accepté.
+4. Chaque décision est journalisée avec hash SHA-256 et timestamp UTC via `log_decision()`.
+
+Intégration avec `causal_cache.py` : lecture des tables `runs` et `proofs` pour déterminer `has_proof` (existence d'une preuve `exit_code=0` pour le ref).
+
 ## 4. Références cassées — correction
 
 La suggestion initiale référençait des éléments absents du codebase. Ils sont listés ci-dessous avec leur statut réel et ne doivent pas être invoqués comme existants.
@@ -62,9 +82,9 @@ La suggestion initiale référençait des éléments absents du codebase. Ils so
 Les éléments suivants sont absents du codebase et doivent être implémentés avant que le SCV soit considéré complet :
 
 1. `meta_repair_engine` — ✅ Spécifié/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
-2. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9).
-4. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
-5. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
+2. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9) — ✅ Déclaré/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\rhai-scv-rules.rhai`
+3. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
+4. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
 
 ## 6. Preuve fraiche
 
@@ -81,4 +101,5 @@ Conforme au paradigme P9 (`niveau_N: 3`, `strate_L: 0`, `gate_C: 3`) de `D:\DO\W
 - **Niveaux d'abstraction** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\paradigmes-abstraction-levels.yaml`
 - **Schéma SQL** : `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\causal_cache_schema.sql`
 - **Moteur de réparation métacognitif** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
+- **Règles Rhai promotion / réemploi / routage** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\rhai-scv-rules.rhai`
 - **IntentHash** : `0xSCV_SPECIFICATION_20261217`
