@@ -99,12 +99,10 @@ La suggestion initiale référençait des éléments absents du codebase. Ils so
 
 ## 5. À implémenter
 
-Les éléments suivants sont absents du codebase et doivent être implémentés avant que le SCV soit considéré complet :
+Tous les éléments du SCV sont implémentés. **Liste vide.**
 
-1. `meta_repair_engine` — ✅ Spécifié/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
-2. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9) — ✅ Déclaré/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\rhai-scv-rules.rhai`
-3. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9) — ✅ Déclaré/Implémenté → `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\scv-embeddings.py`
-4. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
+Le dernier élément (benchmark N0/N1/N2/N3, tranche 5 du paradigme 9) est passé à l'état implémenté et documenté à la section 8.
+
 
 ## 6. Preuve fraiche
 
@@ -123,4 +121,59 @@ Conforme au paradigme P9 (`niveau_N: 3`, `strate_L: 0`, `gate_C: 3`) de `D:\DO\W
 - **Moteur de réparation métacognitif** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\meta_repair_engine.py`
 - **Règles Rhai promotion / réemploi / routage** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\rhai-scv-rules.rhai`
 - **Couche géométrique (embeddings / centroïdes / clusters)** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\scv-embeddings.py`
+- **Benchmark N0/N1/N2/N3 (tranche 5 du paradigme 9)** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\scv-benchmark.py`
+- **Rapport de premier benchmark** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\REPORTS\BENCHMARK_SCV_N0N3_20261217194306Z.md`
 - **IntentHash** : `0xSCV_SPECIFICATION_20261217`
+
+## 8. Benchmark N0/N1/N2/N3 (tranche 5 du paradigme 9)
+
+### 8.1 Script
+
+`D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\scv-benchmark.py` (IntentHash `0xSCV_BENCHMARK_N0N3_20261217`).
+
+### 8.2 Appel sequence
+
+```
+build (causal_cache.py build <corpus> <db>)  -- prérequis L3
+  → check (causal_cache.py check <db>)        -- détection cycles / refs dangling / verdicts
+    → réutilisation par niveau :
+        N0 (déterministe)        : reuse profondeur 1, pointeur REF, promotion autorisée
+        N1 (géométrique)         : scv-embeddings (embeddings + centroïdes + clusters + stabilité)
+        N2 (réemploi conditionnel): reuse profondeur 2, needs_proof avec preuve accepté
+        N3 (arbitrage)           : reuse profondeur 3, needs_proof sans preuve, arbitrage
+  → journalisation de chaque run (latence, tokens, verdict) dans la table `runs`
+```
+
+Le benchmark exécute 3 tâches répétées sur chacun des 4 niveaux, sur `iterations` répétitions :
+
+1. `ref_resolution` — recherche directe d'un REF dans la table `concepts`.
+2. `cycle_detection` — `causal_cache.py check` (détection de cycle, refs dangling).
+3. `subgraph_reuse` — `causal_cache.py reuse <db>  --depth N` (ou couche géométrique pour N1).
+
+### 8.3 Métriques attendues
+
+| Métrique | Signification |
+|---|---|
+| Latence (mean / p50 / p99 / min / max, ms) | Temps d'exécution par (niveau, tâche) |
+| Tokens estimés (moyenne) | `len(texte) // 4` par appel |
+| Taux de succès (verdict `accept`) | Proportion de verdicts accept |
+| Stabilité des clusters | score, variance intra-cluster, dérive de centroïde (N1) |
+| Nombre d'itérations | répétitions par (niveau, tâche) |
+
+### 8.4 Contrat Probe Budget
+
+- Sondes parallélisées (ThreadPoolExecutor) lorsque le nombre de cibles > 3.
+- Timeout ≥ 3 × p99 documenté par (niveau, tâche).
+- Fail hard sur tout import manquant (règle No Silent Import Masking).
+- Fenêtres console cachées sous Windows (règle Win32 Hidden Window / CREATE_NO_WINDOW).
+
+### 8.5 Rapport de premier benchmark
+
+- Fichier : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\REPORTS\BENCHMARK_SCV_N0N3_20261217194306Z.md`
+- JSON : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\REPORTS\BENCHMARK_SCV_N0N3_20261217194306Z.json`
+- Hash SHA-256 du rapport : `8fda5b8cbdc23927b521a82e392596d7ebbe0a4413e589aee7e09a74a20fe2b1`
+- Horodatage UTC : `2026-12-17T19:43:06Z`
+- Matériel : ENV2 (2× Intel Xeon E5620 @ 2.4 GHz, 24 Go DDR3 ECC, pas d'AVX2)
+- Corpus : 7 refs, 6 concepts acceptés, 1 rejeté (en-tête invalide), 8 relations, 0 cycle, 0 ref dangling.
+
+Résultat saillant : N1 (géométrique) réduit drastiquement la latence de réemploi (≈6 ms contre ≈1050 ms pour N0/N2/N3) avec un taux de succès de 100 % et une stabilité de cluster parfaite (score 1.0).
