@@ -1,0 +1,76 @@
+---
+name: git-upstream-sentinel
+description: >
+  Citoyen VEX de surveillance des upstreams git. Détecte les branches sans
+  upstream configuré, la divergence ahead/behind vs origin/main, et le dirty
+  state du dépôt. Alerte avant toute opération sérieuse.
+version: "1.0.0"
+status: active
+layer: L0
+intent_hash: 0xCITIZEN_GIT_UPSTREAM_SENTINEL_20261211
+inherits:
+  - meta-coherence
+  - ecosystem-meta-coherence
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+  - ATOM-STOP-CONDITION
+capabilities:
+  - name: audit-upstreams
+    description: "Détecte les branches sans upstream configuré"
+  - name: audit-divergence
+    description: "Calcule ahead/behind par branche vs origin/main"
+  - name: check-dirty-state
+    description: "Détecte uncommitted/pending changes avant opération sérieuse"
+  - name: alert
+    description: "Alerte sur branches non conformes ou dépôt dirty"
+states:
+  - name: IDLE
+    gate_to_next: AUDIT_OK
+  - name: AUDIT
+    gate_to_next: AUDIT_OK
+  - name: AUDIT_OK
+    gate_to_next: ALERT_OK
+  - name: ALERT
+    gate_to_next: ALERT_OK
+functions:
+  - id: F1
+    name: AUDIT_UPSTREAMS
+    state: IDLE→AUDIT
+    description: "git for-each-ref --format='%(upstream:short)' refs/heads/"
+  - id: F2
+    name: AUDIT_DIVERGENCE
+    state: AUDIT→ALERT
+    description: "git rev-list --count ahead/behind vs origin/main"
+  - id: F3
+    name: CHECK_DIRTY
+    state: ALERT→DONE
+    description: "git status --short pour détecter dépôt dirty"
+invariant: "Aucune opération sérieuse sur un dépôt avec branches sans upstream ou dépôt dirty sans alerte préalable."
+genes:
+  - id: G1
+    name: upstream-surveillance
+    description: "Surveillance continue des upstreams git manquants"
+  - id: G2
+    name: divergence-detection
+    description: "Détection ahead/behind vs origin/main"
+  - id: G3
+    name: dirty-state-block
+    description: "Blocage si dépôt dirty avant opération sérieuse"
+anti_patterns:
+  - missing_gene: upstream-surveillance
+    pathology: "Branches sans upstream non détectées → push/pull ambigus"
+  - missing_gene: divergence-detection
+    pathology: "Divergence origin/main non détectée → branches en retard non traitées"
+  - missing_gene: dirty-state-block
+    pathology: "Opération sur dépôt dirty → perte de changements non commités"
+cross_references:
+  - repo: gerivdb/SKILLS
+    relation: monitors
+  - design: git-upstream-remediation
+  - design: git-remote-sync-manager
+  - primitive: git-ahead-behind-audit
+  - primitive: git-upstream-config
+  - primitive: git-dirty-state-check
+  - skill: git-branch-upstream-configurer
+  - skill: git-ahead-behind-auditor
