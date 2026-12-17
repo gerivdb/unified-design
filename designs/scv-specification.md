@@ -18,7 +18,7 @@ Document de spécification compagnon de l'ADR-0232. Il établit le mapping opér
 | Étage | Nom | Opérateur | Fichier réel (chemin absolu) | Preuve matérielle |
 |---|---|---|---|---|
 | E1 | LLU brut / corpus `.causal` | `+` capture | Corpus `.causal` (fichiers `REF-... vX.Y.Z`) à construire | En-tête `REF-XXXX Titre vX.Y.Z`, champs `lclock`/`version` obligatoires |
-| E2 | Extraction vectorielle | `+` matière | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig` | Lecture conteneur `.q243` v1/v2, déquantisation, `readSourceTensor` |
+| E2 | Binaire LLUX / extraction vectorielle | `+` matière | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\zig-out\bin\llux.exe` (binaire) + `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig` (source) | Binaire LLUX existant ; source `q243_loader.zig` lit conteneur `.q243` v1/v2, déquantisation, `readSourceTensor` |
 | E3 | Tabularisation / clustering | `+` indexation | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py` (`build`) | SQLite `concepts`/`relations`/`proofs`/`runs` + FTS5 `concepts_fts` |
 | E4 | Graphe relationnel | `–` réduction | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py` (`check`) | Détection cycles DFS, refs dangling, verdicts par concept |
 | E5 | Couche symbolique | `↔` émergence | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py` (`reuse`) | Sous-graphe compact par REF, profondeur bornée, verdict `accept` |
@@ -46,7 +46,7 @@ La suggestion initiale référençait des éléments absents du codebase. Ils so
 | Référence suggérée | Statut | Chemin réel | Décision |
 |---|---|---|---|
 | `meta_repair_engine` | ❌ Absent | — | À implémenter |
-| `llux.exe` | ❌ Absent | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig` (source uniquement, pas de binaire) | À implémenter (build binaire) |
+| `llux.exe` | ✅ Existe | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\zig-out\bin\llux.exe` | Lié à l'Étage 2 (binaire compilé, présent sur disque) |
 | `RULES-ENV2-GEOMETRIE.md` | ❌ Absent | — | À implémenter |
 | `can_reuse` / `can_promote_symbol` | ⚠️ Partiel | `causal_cache.py` : chaînes de verdict `accept`/`reject_capture`/`reject_cycle_or_dangling`/`needs_proof` | Pas de nouvelle fonction ; utiliser les verdicts existants |
 | 24 classes de gaps G1→G24 | ❌ Non vérifié | non trouvé | À implémenter (taxonomie gaps P5) |
@@ -56,12 +56,11 @@ La suggestion initiale référençait des éléments absents du codebase. Ils so
 Les éléments suivants sont absents du codebase et doivent être implémentés avant que le SCV soit considéré complet :
 
 1. `meta_repair_engine` — moteur de réparation métacognitif (à définir).
-2. `llux.exe` — binaire compilé de `q243_loader.zig` (LLUX).
-3. `D:\DO\WEB\TOOLS\L0-CANON\unified-design\RULES-ENV2-GEOMETRIE.md` — règles de géométrie ENV2 (à rédiger).
-4. Taxonomie des 24 classes de gaps G1→G24 (paradigme P5, invariant `aucun_paradigme_n7`).
-5. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9).
-6. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
-7. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
+2. `D:\DO\WEB\TOOLS\L0-CANON\unified-design\RULES-ENV2-GEOMETRIE.md` — règles de géométrie ENV2 (à rédiger).
+3. Taxonomie des 24 classes de gaps G1→G24 (paradigme P5, invariant `aucun_paradigme_n7`).
+4. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9).
+5. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
+6. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
 
 ## 6. Preuve fraiche
 
