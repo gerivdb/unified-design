@@ -1,0 +1,51 @@
+---
+type: design
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: "0xDESIGN_BLUEPRINT_META_ENGINEERING_20261216"
+design_id: "U-D-BLUEPRINT-META-ENG"
+layer: L0-CANON
+source: unified-design/designs/design-blueprint-meta-engineering.yaml
+---
+
+# Design de Blueprint — méta-engineering-blueprint
+
+## Objet
+
+Définir le blueprint (modèle de génération) pour créer, lire, mettre à jour et supprimer des opérations de méta-engineering dans l'écosystème ENV2. Ce design sert de gabarit pour instancier des opérations méta qui opèrent sur d'autres opérations d'ingénierie comme objets.
+
+## Structure du blueprint
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| blueprint_id | string | Identifiant unique du blueprint (ex: bp-meta-eng-{uuid}) |
+| target_type | string | Type de cible (rule, adr, citizen, skill, engine, m3-node, m3-branch) |
+| operation | string | Opération méta (create, read, update, delete, list) |
+| template | string | Template utilisé pour générer la cible |
+| parameters | map | Paramètres d'instanciation du template |
+| intent_hash | string | IntentHash de la cible générée |
+| hash_sha256 | string | Hash SHA-256 du blueprint généré |
+| timestamp_utc | string | Horodatage de création |
+| dax_proof_id | string | Identifiant de la preuve DAX |
+
+## Invariants
+
+| ID | Invariant |
+|----|-----------|
+| BP-META-01 | Chaque blueprint doit être enregistré dans DAX avec preuve matérielle |
+| BP-META-02 | Chaque instantiation de blueprint doit produire une preuve DAX distincte |
+| BP-META-03 | Le hash SHA-256 du fichier généré doit être vérifié avant déclaration de succès |
+| BP-META-04 | L'Aufhebung doit être appliquée : le concept de base est élevé au rang de méta-concept |
+
+## Relation avec M3
+
+Chaque blueprint crée des nœuds M3 et des branches M3 dans l'arbre de régulation. Les synapses M3 lient les nœuds créés par le blueprint aux nœuds existants.
+
+## Référence ADR
+
+- **ADR** : ADR-META-ENGINEERING.md (à créer)
+- **IntentHash** : 0xDESIGN_BLUEPRINT_META_ENGINEERING_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed
+- **Màj requise si** : statut ADR passe à deprecated ou superseded

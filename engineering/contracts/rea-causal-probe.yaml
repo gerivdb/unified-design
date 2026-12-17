@@ -1,0 +1,80 @@
+---
+type: contract
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xCONTRACT_REA_CAUSAL_PROBE_20261216
+design_id: U-C22
+layer: L0
+source: ADR-REA-CITIZEN.md
+---
+
+# Contrat d'interface L0 — rea-causal-probe.yaml
+
+## Objet
+
+Définir l'interface de contrat entre REA (Reverse Engineer Anything) et les composants ENV2 (ROOTX, DAG-3, KG-CAUSAL, CURX) pour la rétro-ingénieration causale d'artefacts sandbox.
+
+## Contexte
+
+REA est déclaré comme citoyen capteur/reconstructeur causal de la boucle bijective ENV2. Il ne produit que des hypothèses causales (Observation → Cause → Effet), jamais une vérité. Il n'a aucun droit d'écriture directe dans L0-CANON ni NEXUS, et ne bénéficie d'aucune auto-promotion.
+
+## Endpoints du contrat
+
+### 1. REA → ROOTX (validation syntaxe/structure)
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| input | object | Artefact cible sandbox (lecture seule) |
+| hypothesis | object | Hypothèse causale JSON (Observation → Cause → Effet) |
+| output | string | Statut de validation (valide/invalide) |
+
+### 2. ROOTX → DAG-3 (validation cohérence causale)
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| input | object | Hypothèse validée par ROOTX |
+| mode | string | `fail-closed` (rejet immédiat si invalide) |
+| output | string | `BLOCKED` / `DEFER` / `OK` |
+
+### 3. DAG-3 → KG-CAUSAL + CURX (injection arête)
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| input | object | Arête causale validée |
+| gate | string | HITL requis avant injection |
+| output | string | Arête injectée + apprise par CURX |
+
+## Invariants de souveraineté ENV2
+
+| ID | Invariant | Mécanisme |
+|----|-----------|-----------|
+| I-1 | REA n'écrit jamais directement dans L0-CANON ni NEXUS | Contrat rea-causal-probe.yaml + metagate_m3.py fail-closed |
+| I-2 | REA s'exécute uniquement sur des copies/worktrees en lecture seule | Sandbox VEX, jamais dépôt canonique en direct |
+| I-3 | REA n'a pas d'auto-promotion (IRIS → KRONOS interdit) | Validation ROOTX + DAG-3 fail-closed + HITL avant injection |
+| I-4 | Aucun profil Chromium temporaire si CDP utilisé | Règle chromium-runtime-invariants — Profil 2 uniquement |
+
+## Pipeline de validation (fail-closed)
+
+1. **LOOPX** détecte un trou causal → transmet l'artefact cible à REA (sandbox, lecture seule).
+2. **REA** produit une hypothèse causale JSON `Observation → Cause → Effet`.
+3. **ROOTX** (<50 ms) valide la syntaxe/structure de l'hypothèse.
+4. **DAG-3** (`metagate_m3.py`, mode fail-closed) valide la cohérence causale.
+   - Invalide → `BLOCKED` / `DEFER`, rejet immédiat, aucune injection.
+5. Si succès + validation **HITL** → arête injectée dans `KG-CAUSAL` + apprise par `CURX`.
+6. Sinon → rejetée, journalisée.
+
+## Garde-fous
+
+- Zéro auto-promotion : REA ne écrit jamais dans `L0-CANON` ou `NEXUS`.
+- Aucun `try/except` silencieux sur les imports de REA (règle `no-silent-import-masking` : fail hard).
+- Toute injection dans `KG-CAUSAL` / `CURX` requiert un « GO » HITL explicite et écrit.
+- Preuve matérielle : hash SHA-256 + timestamp UTC ISO-8601 pour chaque hypothèse et arête.
+
+## Référence ADR
+
+- **ADR** : ADR-REA-CITIZEN.md
+- **IntentHash** : 0xCONTRACT_REA_CAUSAL_PROBE_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed
+- **Màj requise si** : statut ADR passe à deprecated ou superseded

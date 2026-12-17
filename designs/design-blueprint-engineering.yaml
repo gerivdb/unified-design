@@ -1,0 +1,47 @@
+---
+type: design
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: "0xDESIGN_BLUEPRINT_ENGINEERING_20261216"
+design_id: "U-D-BLUEPRINT-ENG"
+layer: L0-CANON
+source: unified-design/designs/design-blueprint-engineering.yaml
+---
+
+# Design de Blueprint — CRUD d'Engineering
+
+## Objet
+
+Définir le blueprint pour le CRUD (Create, Read, Update, Delete) des fichiers d'ingénierie dans unified-design/engineering/. Ce blueprint permet de créer, lire, modifier et supprimer des contrats, schémas, flux et spécifications M3 de manière systématique et vérifiable.
+
+## Structure du blueprint CRUD Engineering
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| blueprint_id | string | Identifiant unique du blueprint (ex: bp-crud-eng-{uuid}) |
+| operation | string | Opération CRUD (create, read, update, delete) |
+| engineering_type | string | Type d'ingénierie (contract, schema, flow, m3-spec, m3-node, m3-branch) |
+| engineering_path | string | Chemin du fichier d'ingénierie |
+| content | string | Contenu du fichier d'ingénierie (pour create et update) |
+| intent_hash | string | IntentHash du fichier d'ingénierie |
+| hash_sha256 | string | Hash SHA-256 du fichier généré |
+| timestamp_utc | string | Horodatage de l'opération |
+| dax_proof_id | string | Identifiant de la preuve DAX |
+
+## Invariants
+
+| ID | Invariant |
+|----|-----------|
+| BP-ENG-01 | Chaque opération CRUD engineering doit produire une preuve DAX |
+| BP-ENG-02 | Le hash SHA-256 du fichier doit être vérifié après chaque opération |
+| BP-ENG-03 | Une opération delete doit marquer le fichier comme supprimé dans DAX |
+| BP-ENG-04 | Le frontmatter doit contenir intent_hash, version, status, date, design_id, layer |
+
+## Référence ADR
+
+- **ADR** : ADR-META-ENGINEERING.md (à créer)
+- **IntentHash** : 0xDESIGN_BLUEPRINT_ENGINEERING_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed
+- **Màj requise si** : statut ADR passe à deprecated ou superseded

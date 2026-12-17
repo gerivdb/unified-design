@@ -1,0 +1,34 @@
+---
+type: skill
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xSKILL_GATE_G1_CHECKPOINT_20261216
+design_id: U-GG1
+layer: L0
+source: GATES_HIERARCHIQUES.md (Gate G1)
+---
+
+# Skill skill-gate-g1-checkpoint — Gate G1 (Checkpoint)
+
+## Objet
+
+Implémenter le Gate G1 du patron GATES_HIERARCHIQUES.md : Tag git avant toute mutation (pre-<operation>-<date>).
+
+## Règle
+
+Aucune opération de masse ne s'exécute sans tag git de pré-opération
+
+## Anti-patterns bloqués
+
+- Contournement du gate (G1) plutôt qu'arbitrage tracé
+- Déclaration de succès sans critère de passage mesuré
+- Mutation sans checkpoint/baseline préalable
+
+## Référence ADR
+
+- **ADR** : GATES_HIERARCHIQUES.md
+- **IntentHash** : 0xSKILL_GATE_G1_CHECKPOINT_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed
+- **Màj requise si** : statut ADR passe à deprecated ou superseded.

@@ -252,6 +252,31 @@ git merge --no-ff feat/<jurisdiction>-<slug>-<id>
 git push origin main
 ```
 
+### Contournement forbidden paths (branche propre depuis main)
+
+Quand une branche de travail est bloquée par le pre-push BRGS à cause de
+forbidden paths préexistants (PRD-MOC/, INTENTS/, docs/, .githooks/,
+.github/, etc.) sans rapport avec la modification à livrer, appliquer la
+procédure systématisée :
+
+1. **Stasher** les modifications préexistantes non liées :
+   `git stash push -m "preexisting-<date>"`.
+2. **Créer une branche propre depuis `main`** :
+   `git checkout main && git checkout -b feat/<jurisdiction>-<slug>-<id>`.
+3. **Récupérer uniquement les fichiers cibles** :
+   `git checkout <branche-origine> -- <chemins-cibles>`.
+4. **Commiter atomiquement** (≤ 3 fichiers liés, message conventional).
+5. **Pousser** : les 4 guards BRGS (remote, ancestry, forbidden paths,
+   prefix feat/) passent sans violation.
+6. **Laisser le stash en attente** (non commité ; HITL séparé).
+
+Interdit d'utiliser `git push --no-verify` ou de modifier les forbidden paths
+(zone rouge HITL).
+
+Voir design `designs/brgs-forbidden-path-bypass.yaml` (IntentHash
+`0xBRGS_FORBIDDEN_PATH_BYPASS_20261214`) et workflow
+`workflows/workflow-brgs-forbidden-path-bypass.md`.
+
 ---
 
 ## Atoms catalogues

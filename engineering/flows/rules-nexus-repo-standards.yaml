@@ -1,0 +1,58 @@
+---
+type: flow
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xFLOW_RULES_NEXUS_REPO_STANDARDS_20261216
+design_id: U-F1
+layer: L0
+---
+
+# Flux de données — RULES → NEXUS → REPO-STANDARDS
+
+## Objet
+
+Définir le flux de propagation des règles, ADR et nodes M3 depuis RULES vers NEXUS et REPO-STANDARDS avec vérification hash SHA-256 à chaque étape.
+
+## Étapes du flux
+
+### Étape 1 — Création dans RULES (source de vérité)
+
+| Élément | Chemin | Preuve |
+|---------|--------|--------|
+| Règle | `D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\rules\<nom>.md` | hash SHA-256 + timestamp UTC |
+| ADR | `D:\DO\WEB\TOOLS\L0-CANON\RULES\ADR\<nom>.md` | hash SHA-256 + timestamp UTC |
+| Node M3 | `D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\nodes\<id>.yaml` | hash SHA-256 + timestamp UTC |
+| Branche M3 | `D:\DO\WEB\TOOLS\L0-CANON\RULES\.kilocode\regulation\m3-tree\branches\<id>.yaml` | hash SHA-256 + timestamp UTC |
+
+### Étape 2 — Propagation vers NEXUS
+
+| Cible | Chemin | Vérification |
+|-------|--------|--------------|
+| Règles/ADR/nodes/branches | `D:\DO\WEB\TOOLS\L1-INFRA\NEXUS\.kilo\rules\` | hash SHA-256 identique à la source |
+
+### Étape 3 — Propagation vers REPO-STANDARDS
+
+| Cible | Chemin | Vérification |
+|-------|--------|--------------|
+| Règles/ADR/nodes/branches | `D:\DO\WEB\TOOLS\REPO-STANDARDS\.kilo\rules\` | hash SHA-256 identique à la source |
+
+## Preuves DAX
+
+Chaque propagation consigne :
+- Une entrée dans `proofs` (action=`rule_propagation`)
+- Une entrée dans `git_proofs` (repo=`gerivdb/NEXUS` et repo=`gerivdb/REPO-STANDARDS`)
+- Une entrée dans `wal_entries` (provider=`dax-rule-integration`)
+
+## Invariants
+
+- **I-1** : hash SHA-256 source = hash SHA-256 cible (à chaque étape)
+- **I-2** : aucun fichier n'est propagé sans preuve DAX correspondante
+- **I-3** : le push sur `origin/main` se fait sans `--force`
+
+## Référence ADR
+
+- **ADR** : ADR-CHARTE-3-POLES-ENV2.md
+- **IntentHash** : 0xFLOW_RULES_NEXUS_REPO_STANDARDS_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed

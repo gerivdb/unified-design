@@ -1,0 +1,45 @@
+---
+type: schema
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xSCHEMA_META_ENGINEERING_20261216
+design_id: U-S-META-ENG
+layer: L0
+---
+
+# Schéma Meta-Engineering — validation des opérations méta
+
+## Objet
+
+Définir le schéma de validation pour les opérations de méta-ingénierie (meta-engineering) dans le Pôle 3 (Régulation) ENV2.
+
+## Schéma d'opération méta
+
+| Champ | Type | Obligatoire | Contrainte | Description |
+|-------|------|-------------|------------|-------------|
+| operation_id | string | Oui | `^meta-op-[a-f0-9-]{36}$` | Identifiant unique de l'opération méta |
+| meta_operation | string | Oui | `audit`\|`verify`\|`evaluate` | Type d'opération méta |
+| target_entity | string | Oui | non vide | Entité cible de l'opération (ex: rule-no-false-declaration, citizen-gerivdb-RULES) |
+| target_type | string | Oui | `rule`\|`adr`\|`citizen`\|`design`\|`skill`\|`m3-node`\|`m3-branch` | Type de l'entité cible |
+| meta_layer | string | Oui | `N`\|`N+1`\|`N+2` | Niveau d'abstraction de l'opération méta |
+| aufhebung_applied | boolean | Oui | true/false | Indique si l'Aufhebung a été appliquée (concept élevé au rang de meta-concept) |
+| elevation_level | integer | Oui | ≥1 | Niveau d'élévation d'abstraction (1 = premier niveau méta) |
+| result | string | Oui | `conform`\|`non-conform`\|`to-revise`\|`rejected` | Résultat de l'opération méta |
+| proof_hash | string | Oui | 64 hex chars | Hash SHA-256 de la preuve matérielle |
+| timestamp_utc | string | Oui | ISO-8601 UTC | Horodatage de l'opération |
+| dax_proof_id | string | Oui | non vide | Identifiant de la preuve dans DAX |
+| git_proof_id | string | Non | non vide | Identifiant de la preuve de propagation Git |
+| depends_on | list[string] | Oui | liste | IDs des opérations méta dépendantes |
+| children | list[string] | Oui | liste | IDs des opérations méta enfants |
+
+## Validation
+
+Toute création/modification d'opération méta doit produire une preuve DAX (table `proofs`) et une preuve de propagation (`git_proofs` pour `gerivdb/NEXUS` et `gerivdb/REPO-STANDARDS`).
+
+## Référence ADR
+
+- **ADR** : ADR-META-ENGINEERING.md (à créer)
+- **IntentHash** : 0xSCHEMA_META_ENGINEERING_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed

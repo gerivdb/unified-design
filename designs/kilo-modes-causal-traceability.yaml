@@ -1,0 +1,269 @@
+---
+name: kilo-modes-causal-traceability
+description: >
+  Traçabilité causale des modes KiloCode enregistrés dans DAX via le graphe
+  KG-CAUSAL (.CAUSAL). Chaque identité de mode (agent_id) fait l'objet d'un
+  fichier .causal généré, validé par RHAI (bijectivité + acyclicité +
+  LCLOCK + VERSION) et lié à sa preuve DAX par hash_chain.
+version: "1.0.0"
+status: proposed
+layer: L0
+intent_hash: 0xKILO_MODES_CAUSAL_TRACEABILITY_20261214
+source_repo: gerivdb/unified-design
+source_path: designs/kilo-modes-causal-traceability.yaml
+depends_on:
+  - kg-causal
+  - git-atomic-commit
+  - timx
+  - rootx
+  - curx
+  - dag-3
+hardware_profile:
+  cpu: "E5620 Westmere, SSE4.2"
+  gpu: "FORBIDDEN"
+  ram_max_gb: 24
+  execution_mode: "CPU-only"
+environment: ENV2
+bdcp: local_only
+
+problem:
+  - code: MODE_REGISTRATION_NO_CAUSAL_PROOF
+    severity: WARNING
+    definition: >
+      Les enregistrements de modes KiloCode dans DAX (skills_database.db,
+      table entities, type MODE) ne disposent pas de preuve structurelle
+      causale indépendante. La preuve DAX repose uniquement sur
+      hash_chain + SHA-256 + timestamp UTC sans validation de la
+      cohérence du graphe d'enregistrement.
+  - code: MODE_DAX_GRAPH_DECOUPLED
+    severity: INFO
+    definition: >
+      Le registre des modes (CTULU .kilo/identities, Gericode
+      .kilo/identities, DAX entities) n'est pas relié à un graphe causal
+      vérifiable, ce qui empêche la traçabilité inter-repo de la chaîne
+      d'enregistrement (identité → preuve → hash_chain → environnement).
+
+principles:
+  - id: P1
+    name: causal-proof-per-mode
+    statement: >
+      Chaque identité de mode enregistrée dans DAX doit disposer d'un
+      fichier .causal associé dans KG-CAUSAL, validé par RHAI.
+  - id: P2
+    name: hash_chain_linkage
+    statement: >
+      Le champ hash_chain du fichier .causal doit correspondre au
+      verification_hash de la preuve DAX correspondante.
+  - id: P3
+    name: rhai_validation_mandatory
+    statement: >
+      Aucun fichier .causal n'est considéré comme valide sans passage
+      réussi du validateur RHAI (bijectivité + acyclicité + LCLOCK +
+      VERSION). Échec = blocage immédiat.
+  - id: P4
+    name: bdcp_local_only
+    statement: >
+      Toute interaction avec KG-CAUSAL reste locale (contrat VEX
+      localhost:8040, scripts locaux, bin\rhai-run.exe local). Aucun
+      accès réseau distant n'est autorisé (clapet BDCP fermé).
+  - id: P5
+    name: atomic_commit
+    statement: >
+      Un fichier .causal par commit Git, maximum 3 fichiers liés,
+      message conventional commits.
+
+procedure:
+  - step: 1
+    name: load_identities
+    action: >
+      Lire chaque fichier .kilo/identites/<agent_id>.identity.json
+      (CTULU) pour récupérer agent_id, role, write_policy, sha256.
+  - step: 2
+    name: load_dax_proofs
+    action: >
+      Lire chaque preuve DAX data/proof-identity-<agent_id>.json pour
+      récupérer hash_chain, verification_hash, hash_sha256, intent_hash.
+  - step: 3
+    name: generate_causal
+    action: >
+      Générer KG-CAUSAL\migrated\mode-<agent_id>.causal au format .CAUSAL
+      (cause → effet → preuve, ref REF-218, limite bdcp_local_only).
+  - step: 4
+    name: validate_rhai
+    action: >
+      Exécuter scripts\rhai_validator.py sur chaque .causal. Critère :
+      BIJECTIVITE: true, GLOBAL_ACYCLIC: true, SUCCES: .causal valide.
+  - step: 5
+    name: link_hash_chain
+    action: >
+      Vérifier que le hash_chain du .causal correspond au
+      verification_hash de la preuve DAX.
+  - step: 6
+    name: commit_atomic
+    action: >
+      Committer chaque .causal séparément (règle Git Atomic Commit),
+      pas de --no-verify.
+
+invariants:
+  - Pas d'accès réseau distant (BDCP clapet fermé).
+  - Preuve filesystem directe (Test-Path / read sur les chemins .causal).
+  - Shell-Only : rhai_validator via subprocess avec CREATE_NO_WINDOW.
+  - Zéro saisie manuelle de noms propres (valeurs lues depuis .identity.json
+    et preuves DAX).
+  - No Silent Import Masking : échec RHAI = blocage immédiat, exit code != 0.
+  - Un seul mode par fichier .causal.
+  - Le mode Orchestrator est déprécié et n'est pas généré.
+
+references:
+  - design: kg-causal
+    path: designs/kg-causal.yaml
+  - design: kg-causal-engine
+    path: designs/kg-causal-engine.yaml
+  - rule: git-atomic-commit
+    path: gerivdb/GOVERNANCE-HUB/ADR/ADR-099-git-atomic-commit
+  - rule: no-silent-import-masking
+    path: .kilocode/rules/no-silent-import-masking.md
+  - script: register_kilo_modes.py
+    path: CTULU/.kilo/scripts/register_kilo_modes.py
+  - script: rhai_validator.py
+    path: KG-CAUSAL/scripts/rhai_validator.py
+  - proof_example: proof-identity-kilo.json
+    path: L1-INFRA/DAX/data/proof-identity-kilo.json
+
+modes_couverts:
+  - agent_id: kilo
+    role: default
+    write_policy: read_write
+  - agent_id: architect
+    role: planning
+    write_policy: read_only
+  - agent_id: data
+    role: data_analysis
+    write_policy: lease_required
+  - agent_id: ask
+    role: qna
+    write_policy: read_only
+  - agent_id: code-reviewer
+    role: review
+    write_policy: read_only
+  - agent_id: code-simplifier
+    role: refactor
+    write_policy: read_write
+  - agent_id: code-skeptic
+    role: challenge
+    write_policy: read_only
+  - agent_id: debug
+    role: diagnostic
+    write_policy: read_write
+  - agent_id: frontend-specialist
+    role: frontend
+    write_policy: read_write
+  - agent_id: test-engineer
+    role: test
+    write_policy: read_write
+  - agent_id: plan
+    role: plan
+    write_policy: read_only
+  - agent_id: cline
+    role: default
+    write_policy: read_write
+  - agent_id: cline-dev
+    role: default
+    write_policy: read_write
+  - agent_id: cline-cdp-nav
+    role: default
+    write_policy: read_write
+
+anomalies_detectees:
+  - id: A1
+    code: ROOTX_TIMX_STRATE_MISMATCH
+    severity: WARN
+    definition: >
+      ROOTX et TIMX declares stratum L2-PLATFORM dans REPO.yaml mais physiques
+      sous L4-TOOLS (D:\DO\WEB\TOOLS\L4-TOOLS\ROOTX et D:\DO\WEB\TOOLS\L4-TOOLS\TIMX).
+      Incoherence de strate nominale vs emplacement reèl.
+  - id: A2
+    code: VEX_CONTRACT_NON_DECLARE
+    severity: WARNING
+    definition: >
+      Le contrat VEX KG_CAUSAL_CONTRACT (localhost:8040, REST/JSON, /health)
+      declare dans le design mais aucun fichier vex.yaml ne le declare
+      concrètement. Utilisation RHAI local uniquement (BDCP), aucun appel reseau.
+  - id: A3
+    code: PONTS_PHASE_0_STUBS
+    severity: INFO
+    definition: >
+      Tous les ponts KG-CAUSAL -> {TIMX, ROOTX, TALEX, LLUX} sont des stubs
+      Phase 0 (examples/*_bridge_example.py, NotImplemented). Pas de transport
+      do-calculus operationnel inter-repo actuel.
+  - id: A4
+    code: DAG3_STUBS_RESOLVED
+    severity: INFO
+    definition: >
+      DAG-3 causal_validator et meta_coherence_fixer etaient des stubs
+      (TODO non implemente, endpoint localhost:8795). Desormais connects au
+      moteur RHAI de KG-CAUSAL (bin\rhai-run.exe, validation locale BDCP).
+      Le port 8795 est conserve comme endpoint declaratif mais la validation
+      reelle s'appuie sur rhai_validator sans appel reseau.
+  - id: A5
+    code: DAG3_STRATE_L2_IMPORT_L4
+    severity: WARN
+    definition: >
+      DAG-3 est en strate L2-PLATFORM mais importe KG-CAUSAL (L4-TOOLS) via
+      rhai_validator. Conforme aux allowed_imports de BRIDGES.yaml
+      (L0-CANON, L1-INFRA, L4-TOOLS autorises). Pas de violation de strate.
+  - id: A6
+    code: MULTI_ENDPOINT_CAUSAL
+    severity: WARNING
+    definition: >
+      Multiplication d'endpoints causaux non unifies: DAG-3 (localhost:8795,
+      stubs), KG-CAUSAL VEX (localhost:8040, contrat declare non utilise en
+      BDCP), KG-L (localhost:8787, validate_causal). Pas d'unification
+      actuelle; la validation reelle utilise rhai_validator local uniquement.
+  - id: A7
+    code: DAG3_GATE4_ABSENT
+    severity: WARNING
+    definition: >
+      Gate #4 "Validation de chaîne causale" de INTENT-MDU-GATES est absent
+      de DAG-3 (pas de pre-commit, pas de CI). Le composant causal_validator
+      expose une methode validate() utilisable dans un futur hook pre-commit.
+
+integration_transverse:
+  - repo: TIMX
+    role: Horloge logique LCLOCK + séquences temporelles (Lamport)
+    produit_causal: Oui (génère .causal via timx_clock_integrator.py)
+    consomme_causal: Oui (valide via rhai_validator de KG-CAUSAL)
+    statut: Actif
+    port: — (local, scripts uniquement)
+  - repo: ROOTX
+    role: Validateur de chemins causaux (serveur MVP http://localhost:8030)
+    produit_causal: Non
+    consomme_causal: Oui (pre-valide via rhai_validator avant appel HTTP)
+    statut: Squelette opérationnel
+    port: 8030 (localhost uniquement, non appelé en BDCP)
+  - repo: CURX
+    role: Curriculum learning + validation .causal avant injection KG-L
+    produit_causal: Non
+    consomme_causal: Oui (valide via rhai_validator de KG-CAUSAL)
+    statut: Déployé (79/100)
+    port: — (local, bibliothèque Python)
+  - repo: LLUX
+    role: Inférence GBNF sur causal_path (modèle GGUF)
+    produit_causal: Non
+    consomme_causal: Non (consomme JSON causal_path + GBNF causal.gbnf)
+    statut: Modèle GGUF
+    port: 9333 (VEX daemon actif)
+  - repo: TALEX
+    role: Moteur narratif causal
+    produit_causal: Non
+    consomme_causal: Non (stubs uniquement)
+    statut: Non implémenté
+    port: 8795 (stubs)
+  - repo: DAG-3
+    role: Moteur de graphe triadique + métacohérence causale (L2-PLATFORM)
+    produit_causal: Non
+    consomme_causal: Oui (valide via rhai_validator de KG-CAUSAL, lie hash_chain aux preuves DAX)
+    statut: Déployé (causal_validator + meta_coherence_fixer connectés à RHAI)
+    port: 8795 (stubs conservés, validation locale RHAI uniquement, BDCP)
+
+# Note: le mode Orchestrator est déprécié et n'est pas couvert.

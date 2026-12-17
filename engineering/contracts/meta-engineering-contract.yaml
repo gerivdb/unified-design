@@ -1,0 +1,79 @@
+---
+type: contract
+version: "1.0.0"
+status: proposed
+date: "2026-12-16"
+intent_hash: 0xCONTRACT_META_ENGINEERING_20261216
+design_id: U-C-META-ENG
+layer: L0
+source: ONTOLOGY/concepts/meta-concept.md, ONTOLOGY/concepts/aufhebung.md, ONTOLOGY/concepts/elevation-abstraction.md
+---
+
+# Contrat d'interface L0 — Meta-Engineering (ingénierie méta)
+
+## Objet
+
+Définir l'interface de contrat entre le **meta-engineering** (ingénierie méta) et les composants de l'écosystème ENV2 (RULES, NEXUS, REPO-STANDARDS, ONTOLOGY, DAX). Le meta-engineering applique le préfixe **méta-** à l'ingénierie : il conçoit, vérifie, audite et évalue les processus d'ingénierie eux-mêmes comme objets.
+
+## Contexte
+
+L'ingénierie classique conçoit des systèmes (règles, citizens, skills, ADR, designs). Le **meta-engineering** conçoit les processus qui conçoivent ces systèmes : il applique l'**Aufhebung** à l'ingénierie, élevant l'acte d'ingénierie au rang d'objet de vérification, d'audit et d'évaluation.
+
+## Endpoints du contrat
+
+### 1. Meta-Engineering → RULES (validation des règles de protection)
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| input | object | Règle de protection (ex: rule-no-false-declaration) |
+| meta_operation | string | `audit`\|`verify`\|`evaluate` |
+| output | object | Résultat de l'opération méta (conforme/non-conforme, preuve DAX) |
+
+### 2. Meta-Engineering → ONTOLOGY (validation des concepts ontologiques)
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| input | object | Concept ontologique (ex: meta, metapoetique, auto-poetique, dax) |
+| meta_operation | string | `audit`\|`verify`\|`evaluate` |
+| output | object | Résultat de l'opération méta (conforme/non-conforme, preuve DAX) |
+
+### 3. Meta-Engineering → DAX (enregistrement des preuves)
+
+| Champ | Type | Description |
+|-------|------|-------------|
+| input | object | Preuve de méta-opération (hash SHA-256, timestamp UTC, entité cible) |
+| output | string | Statut d'enregistrement (enregistré/rejeté) |
+
+## Invariants de souveraineté ENV2
+
+| ID | Invariant | Mécanisme |
+|----|-----------|-----------|
+| META-ENG-01 | Le meta-engineering n'écrit jamais directement dans RULES ni ONTOLOGY sans preuve DAX | Contrat rea-causal-probe.yaml + metagate_m3.py fail-closed |
+| META-ENG-02 | Toute opération méta (audit/verify/evaluate) doit produire une preuve DAX | Règle META-POE-02 |
+| META-ENG-03 | Le meta-engineering est soumis à lui-même : ses propres processus sont audités | Règle META-POE-01 |
+| META-ENG-04 | Aucun profil Chromium temporaire si CDP utilisé | Règle chromium-runtime-invariants |
+
+## Pipeline de validation (fail-closed)
+
+1. **LOOPX** détecte un besoin de méta-ingénierie → transmet la cible à méta-engineering (sandbox, lecture seule)
+2. **META-ENGINEERING** produit une opération méta (audit/verify/evaluate)
+3. **ROOTX** (<50 ms) valide la syntaxe/structure de l'opération
+4. **DAG-3** (`metagate_m3.py`, mode fail-closed) valide la cohérence causale
+   - Invalide → `BLOCKED` / `DEFER`, rejet immédiat, aucune injection
+5. Si succès + validation **HITL** → injection dans `KG-CAUSAL` + preuve dans `DAX`
+6. Sinon → rejetée, journalisée
+
+## Garde-fous
+
+- Zéro auto-promotion : le meta-engineering n'écrit jamais directement dans `L0-CANON` ou `NEXUS` sans preuve DAX
+- Aucun `try/except` silencieux sur les imports du meta-engineering (règle `no-silent-import-masking` : fail hard)
+- Toute injection dans `KG-CAUSAL` / `CURX` requiert un « GO » HITL explicite et écrit
+- Preuve matérielle : hash SHA-256 + timestamp UTC ISO-8601 pour chaque opération méta
+
+## Référence ADR
+
+- **ADR** : ADR-META-ENGINEERING.md (à créer)
+- **IntentHash** : 0xCONTRACT_META_ENGINEERING_20261216
+- **Dépôt** : gerivdb/unified-design (L0-CANON)
+- **Statut** : proposed
+- **Màj requise si** : statut ADR passe à deprecated ou superseded
