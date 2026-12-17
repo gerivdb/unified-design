@@ -1,0 +1,78 @@
+---
+type: SPEC
+status: proposed
+date: "2026-12-17"
+intent_hash: 0xSCV_SPECIFICATION_20261217
+repo: gerivdb/unified-design
+stratum: L0-CANON
+---
+
+# SCV — Spécification compagnon du Principe de Sublation Causal Vertical
+
+## 1. Objet
+
+Document de spécification compagnon de l'ADR-0232. Il établit le mapping opérateurs ternaires (+/–/↔) vers les fichiers réels existants du codebase, corrige les références cassées de la suggestion initiale, et liste explicitement ce qui est « à implémenter ».
+
+## 2. Mapping étages → fichiers réels → preuve matérielle
+
+| Étage | Nom | Opérateur | Fichier réel (chemin absolu) | Preuve matérielle |
+|---|---|---|---|---|
+| E1 | LLU brut / corpus `.causal` | `+` capture | Corpus `.causal` (fichiers `REF-... vX.Y.Z`) à construire | En-tête `REF-XXXX Titre vX.Y.Z`, champs `lclock`/`version` obligatoires |
+| E2 | Extraction vectorielle | `+` matière | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig` | Lecture conteneur `.q243` v1/v2, déquantisation, `readSourceTensor` |
+| E3 | Tabularisation / clustering | `+` indexation | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py` (`build`) | SQLite `concepts`/`relations`/`proofs`/`runs` + FTS5 `concepts_fts` |
+| E4 | Graphe relationnel | `–` réduction | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py` (`check`) | Détection cycles DFS, refs dangling, verdicts par concept |
+| E5 | Couche symbolique | `↔` émergence | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py` (`reuse`) | Sous-graphe compact par REF, profondeur bornée, verdict `accept` |
+| E6 | Invariants mathématiques | `–` / `↔` régulation | `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py` (verdicts) | `accept` / `reject_capture` / `reject_cycle_or_dangling` / `needs_proof` |
+
+## 3. Cartographie opérateurs ternaires → code réel
+
+| Opérateur | Sens SCV | Fonction / classe / fichier réel | Verdict associé |
+|---|---|---|---|
+| `+` | Capture / matière / indexation | `build()` — `causal_cache.py:138` | concepts écrits, `proofs` exit_code=0 |
+| `–` | Réduction / validation / rejet | `check()` — `causal_cache.py:248` | `reject_capture`, `reject_cycle_or_dangling` |
+| `↔` | Transition / émergence / réemploi | `reuse()` — `causal_cache.py:315` | `accept` / `needs_proof` |
+| `+` | Extraction vectorielle | `Q243File.open()` / `readSourceTensor()` — `q243_loader.zig:101`/`350` | tensor chargé, CRC validé |
+
+### Lois ternaires implémentées
+
+- L1 `+` → `–` : `build` doit être suivi de `check` avant tout `reuse` (pas de build sans check).
+- L2 `–` → `↔` : `check` produit un verdict ; `needs_proof` / `reject_*` bloquent la réutilisation.
+- L3 `↔` → `+` : `reuse` exporte un sous-graphe borné qui alimente une nouvelle capture.
+
+## 4. Références cassées — correction
+
+La suggestion initiale référençait des éléments absents du codebase. Ils sont listés ci-dessous avec leur statut réel et ne doivent pas être invoqués comme existants.
+
+| Référence suggérée | Statut | Chemin réel | Décision |
+|---|---|---|---|
+| `meta_repair_engine` | ❌ Absent | — | À implémenter |
+| `llux.exe` | ❌ Absent | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig` (source uniquement, pas de binaire) | À implémenter (build binaire) |
+| `RULES-ENV2-GEOMETRIE.md` | ❌ Absent | — | À implémenter |
+| `can_reuse` / `can_promote_symbol` | ⚠️ Partiel | `causal_cache.py` : chaînes de verdict `accept`/`reject_capture`/`reject_cycle_or_dangling`/`needs_proof` | Pas de nouvelle fonction ; utiliser les verdicts existants |
+| 24 classes de gaps G1→G24 | ❌ Non vérifié | non trouvé | À implémenter (taxonomie gaps P5) |
+
+## 5. À implémenter
+
+Les éléments suivants sont absents du codebase et doivent être implémentés avant que le SCV soit considéré complet :
+
+1. `meta_repair_engine` — moteur de réparation métacognitif (à définir).
+2. `llux.exe` — binaire compilé de `q243_loader.zig` (LLUX).
+3. `D:\DO\WEB\TOOLS\L0-CANON\unified-design\RULES-ENV2-GEOMETRIE.md` — règles de géométrie ENV2 (à rédiger).
+4. Taxonomie des 24 classes de gaps G1→G24 (paradigme P5, invariant `aucun_paradigme_n7`).
+5. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9).
+6. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
+7. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
+
+## 6. Preuve fraiche
+
+Conforme au paradigme P9 (`niveau_N: 3`, `strate_L: 0`, `gate_C: 3`) de `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\paradigmes-abstraction-levels.yaml`. Invariant `aucun_paradigme_n7` respecté.
+
+## 7. Références
+
+- **ADR** : `D:\DO\WEB\TOOLS\L0-CANON\GOVERNANCE-HUB\ADR\ADR-0232-scv-principle-vertical-essentialisant.md`
+- **Prototype** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py`
+- **Extraction vectorielle** : `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig`
+- **Paradigme 9** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\paradigmes\PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md`
+- **Niveaux d'abstraction** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\paradigmes-abstraction-levels.yaml`
+- **Schéma SQL** : `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\causal_cache_schema.sql`
+- **IntentHash** : `0xSCV_SPECIFICATION_20261217`
