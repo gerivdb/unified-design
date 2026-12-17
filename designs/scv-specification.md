@@ -50,15 +50,14 @@ La suggestion initiale référençait des éléments absents du codebase. Ils so
 | `llux.exe` | ✅ Existe | `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\zig-out\bin\llux.exe` | Lié à l'Étage 2 (binaire compilé, présent sur disque) |
 | `RULES-ENV2-GEOMETRIE.md` | ✅ Existe | `D:\DO\WEB\TOOLS\L0-CANON\unified-design\RULES-ENV2-GEOMETRIE.md` | Règles de géométrie causale ENV2 (Plan 2) |
 | `can_reuse` / `can_promote_symbol` | ⚠️ Partiel | `causal_cache.py` : chaînes de verdict `accept`/`reject_capture`/`reject_cycle_or_dangling`/`needs_proof` | Pas de nouvelle fonction ; utiliser les verdicts existants |
-| 24 classes de gaps G1→G24 | ❌ Non vérifié | non trouvé | À implémenter (taxonomie gaps P5) |
+| 24 classes de gaps G1→G24 | ✅ Déclaré | `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\taxonomie-gaps-G1-G24.md` | Lié au paradigme P5 (Plan 3) |
 
 ## 5. À implémenter
 
 Les éléments suivants sont absents du codebase et doivent être implémentés avant que le SCV soit considéré complet :
 
 1. `meta_repair_engine` — moteur de réparation métacognitif (à définir).
-2. Taxonomie des 24 classes de gaps G1→G24 (paradigme P5, invariant `aucun_paradigme_n7`).
-3. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9).
+2. Règles Rhai de promotion / réemploi / routage (tranche 4 du paradigme 9).
 4. Embeddings réduits / centroïdes / clusters incrémentaux (tranche 3 du paradigme 9).
 5. Benchmark N0/N1/N2/N3 sur tâches répétées (tranche 5 du paradigme 9).
 
@@ -72,6 +71,7 @@ Conforme au paradigme P9 (`niveau_N: 3`, `strate_L: 0`, `gate_C: 3`) de `D:\DO\W
 - **Prototype** : `D:\DO\WEB\TOOLS\L4-TOOLS\CTULU\tools\causal_cache.py`
 - **Extraction vectorielle** : `D:\DO\WEB\TOOLS\L3-CITIZENS\LLUX\src\q243_loader.zig`
 - **Règles géométrie ENV2** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\RULES-ENV2-GEOMETRIE.md`
+- **Taxonomie des gaps G1→G24** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\taxonomie-gaps-G1-G24.md`
 - **Paradigme 9** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\paradigmes\PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md`
 - **Niveaux d'abstraction** : `D:\DO\WEB\TOOLS\L0-CANON\unified-design\designs\paradigmes-abstraction-levels.yaml`
 - **Schéma SQL** : `D:\DO\WEB\TOOLS\L1-INFRA\DAX\data\causal_cache_schema.sql`
