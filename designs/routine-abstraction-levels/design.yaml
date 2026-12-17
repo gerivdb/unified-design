@@ -1,0 +1,76 @@
+---
+name: routine-abstraction-levels
+version: "1.0.0"
+status: active
+layer: L0-CANON/unified-design
+intent_hash: 0xDESIGN_ROUTINE_ABSTRACTION_LEVELS_20261207
+description: >
+  Modèle des 7 niveaux d'abstraction (X0-X6) pour les routines LOOPX L3.
+  Chaque routine est classée selon son niveau d'abstraction pour éviter le
+  mauvais emploi d'outils, la mauvaise gestion des ressources et l'exécution
+  aveugle. Une routine de niveau Xn ne doit appeler directement que des
+  routines de niveau X< n (sauf X6 qui orchestre tout).
+inherits:
+  - kilo-shard-boot
+  - no-silent-import-masking
+depends_on:
+  - ATOM-GATE-LAYERS
+  - ATOM-EXTERNAL-VERIFICATION-MANDATORY
+capabilities:
+  - name: level-classification
+    description: "Classifie chaque routine dans un niveau X0-X6"
+  - name: level-validation
+    description: "Vérifie qu'une routine n'appelle que des routines de niveau inférieur"
+  - name: level-proof
+    description: "Produit une preuve matérielle du niveau d'abstraction (hash SHA-256 + UTC)"
+states:
+  - name: IDLE
+    gate_to_next: CLASSIFY
+  - name: CLASSIFY
+    gate_to_next: VALIDATE
+  - name: VALIDATE
+    gate_to_next: EXECUTE_OR_STOP
+  - name: EXECUTE_OR_STOP
+    gate_to_next: DONE
+functions:
+  - id: F1
+    name: CLASSIFY_ROUTINE
+    state: IDLE→CLASSIFY
+    description: "Assigne un niveau X0-X6 à la routine"
+  - id: F2
+    name: VALIDATE_LEVEL_CHAIN
+    state: CLASSIFY→VALIDATE
+    description: "Vérifie que la routine n'appelle que des routines de niveau inférieur"
+  - id: F3
+    name: DOCUMENT_LEVEL_PROOF
+    state: VALIDATE→EXECUTE_OR_STOP
+    description: "Écrit le niveau d'abstraction avec hash SHA-256 + timestamp UTC"
+invariant: "Une routine de niveau Xn ne doit appeler directement que des routines de niveau X< n."
+genes:
+  - id: G1
+    name: level-classified
+    description: "Toute routine doit avoir un niveau X0-X6 déclaré"
+  - id: G2
+    name: level-respected
+    description: "Une routine Xn ne peut appeler que des routines X< n"
+  - id: G3
+    name: level-proven
+    description: "Chaque niveau doit être prouvé par hash SHA-256 + timestamp UTC"
+anti_patterns:
+  - missing_gene: level-classified
+    pathology: "Routine sans niveau d'abstraction → exécution aveugle"
+  - missing_gene: level-respected
+    pathology: "Routine X3 appelant une routine X5 → violation de stratification"
+  - missing_gene: level-proven
+    pathology: "Niveau non prouvé → non traçable, non reproductible"
+cross_references:
+  - design: kilo-shard-boot
+    relation: extends-v-0-bis
+  - design: tool-selection-pre-routine
+    relation: uses-level-classification
+  - design: post-proof-material
+    relation: produces-level-proof
+  - skill: routine-abstraction-validator
+    relation: implements
+  - pipeline: pipeline-session-boot-closeout
+    relation: called-in-pre-routine
