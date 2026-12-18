@@ -1,0 +1,65 @@
+{
+  "timestamp_utc": "2026-12-18T20:27:27.132923+00:00",
+  "tests": {
+    "classificateur_sous_objets": {
+      "objet": "A = {a, b}",
+      "sous_ensemble": "{a}",
+      "fonction_caracteristique_demontree": true,
+      "omega": "{True, False}",
+      "verdict": "present"
+    },
+    "exponentielles": {
+      "objet": "B^A (fonctions de A={a,b} vers B={x,y,z})",
+      "nombre_attendu": 9,
+      "nombre_construits": 9,
+      "verdict": "present"
+    },
+    "objet_terminal": {
+      "verdict": "present"
+    },
+    "grille_modele_temoin": {
+      "grille": {
+        "objet_terminal": "present",
+        "produits_fibres": "present",
+        "classificateur_sous_objets": "present",
+        "exponentielles": "present",
+        "logique_interne_intuitionniste": "present"
+      },
+      "tous_present": true,
+      "verdict": "passe",
+      "note": "Le modèle témoin doit passer la grille ; sinon la grille est invalide."
+    },
+    "test_negatif_h2": {
+      "structure_sans_classificateur": "non-topos",
+      "classificateur_present": false,
+      "exponentielles_presentes": false,
+      "classee_non_topos": true,
+      "verdict": "passe",
+      "note": "Une structure sans classificateur doit être classée non-topos par la grille."
+    },
+    "candidat_classificateur": {
+      "trouve": false,
+      "emplacement": "aucun",
+      "statut": "introuvable",
+      "note": "QUANTX introuvable (tâche 3). ENV2 : BDCP/gates/échelle de canonicité sont des règles de gouvernance, pas un classificateur de sous-objets Ω."
+    },
+    "candidat_exponentielle": {
+      "trouve": false,
+      "emplacement": "aucun",
+      "statut": "introuvable",
+      "note": "QUANTX introuvable (tâche 3). ENV2 : pas d'exponentielle/objet fonctionnel codé (pas de B^A, pas d'évaluation universelle)."
+    }
+  },
+  "verdict_h2": {
+    "H2_L1_formelle": "refutee",
+    "H2_L2_analogique": "partielle",
+    "H2_L3_programmatique": "indeterminee",
+    "verdict_global": "refutee_en_lecture_formelle",
+    "motif": "Classificateur de sous-objets et exponentielles absents ; QUANTX introuvable. L'analogie de gouvernance (BDCP/gates) ne constitue pas une structure topos.",
+    "preuves_hashes": {
+      "classificateur_absence": "cae7f35f1e3475860b22a7b3772bffbb8d312852fa60fdc2d47accc63cfe78cb",
+      "exponentielles_absence": "6ff60d103060b5556b77d23e90c3221d7c9fa00177f2315123cd6111a86b550c",
+      "quantx_introuvable": "2148de83853cb6c3787f2d3c5572205a50891e575d008c575c555e109f01b876"
+    }
+  }
+}
