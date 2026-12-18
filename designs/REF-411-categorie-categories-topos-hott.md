@@ -1,7 +1,7 @@
 ---
 type: REF
 version: "1.0.0"
-intent_hash: 0x3aec1290cf49b679eb99e1081bc72f6a1cfec55fc87526edefac387ebdc34607
+intent_hash: 0x728da87bbdde7e6a6e52b6b27841401cb1ccdae288db171e27cdbc89b3371329
 date: "2026-12-18"
 timestamp_utc: "2026-12-18T06:04:14Z"
 repo: gerivdb/unified-design
@@ -11,7 +11,6 @@ niveau: N4
 gate: C4
 signature: Gerald Lubin
 ---
-
 # REF-411 — Catégorie des Catégories et Auto-Référentialité Structurelle
 
 Statut du document : `proposed` (visible dans ce corps et dans le frontmatter). Non canonique, non figé.

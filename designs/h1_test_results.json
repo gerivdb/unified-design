@@ -1,0 +1,205 @@
+{
+  "seed": 42,
+  "timestamp_utc": "2026-12-18T20:27:28.145611+00:00",
+  "wazaa_root": "D:\\DO\\WEB\\TOOLS\\L4-TOOLS\\WAZAA",
+  "tests": {
+    "identity": {
+      "n": 7,
+      "ok_count": 7,
+      "loss_rate": 0.0,
+      "details": [
+        {
+          "i": 0,
+          "topic": "L4-TOOLS/TEST/identity/0",
+          "ok": true,
+          "received": 1
+        },
+        {
+          "i": 1,
+          "topic": "L4-TOOLS/TEST/identity/1",
+          "ok": true,
+          "received": 1
+        },
+        {
+          "i": 2,
+          "topic": "L4-TOOLS/TEST/identity/2",
+          "ok": true,
+          "received": 1
+        },
+        {
+          "i": 3,
+          "topic": "L4-TOOLS/TEST/identity/3",
+          "ok": true,
+          "received": 1
+        },
+        {
+          "i": 4,
+          "topic": "L4-TOOLS/TEST/identity/4",
+          "ok": true,
+          "received": 1
+        },
+        {
+          "i": 5,
+          "topic": "L4-TOOLS/TEST/identity/5",
+          "ok": true,
+          "received": 1
+        },
+        {
+          "i": 6,
+          "topic": "L4-TOOLS/TEST/identity/6",
+          "ok": true,
+          "received": 1
+        }
+      ]
+    },
+    "composition": {
+      "m": 6,
+      "ok_count": 6,
+      "loss_rate": 0.0,
+      "details": [
+        {
+          "i": 0,
+          "t1": "L4-TOOLS/TEST/comp1/0",
+          "t2": "L4-TOOLS/TEST/comp2/0",
+          "ok": true,
+          "step1": 1,
+          "step2": 1
+        },
+        {
+          "i": 1,
+          "t1": "L4-TOOLS/TEST/comp1/1",
+          "t2": "L4-TOOLS/TEST/comp2/1",
+          "ok": true,
+          "step1": 1,
+          "step2": 1
+        },
+        {
+          "i": 2,
+          "t1": "L4-TOOLS/TEST/comp1/2",
+          "t2": "L4-TOOLS/TEST/comp2/2",
+          "ok": true,
+          "step1": 1,
+          "step2": 1
+        },
+        {
+          "i": 3,
+          "t1": "L4-TOOLS/TEST/comp1/3",
+          "t2": "L4-TOOLS/TEST/comp2/3",
+          "ok": true,
+          "step1": 1,
+          "step2": 1
+        },
+        {
+          "i": 4,
+          "t1": "L4-TOOLS/TEST/comp1/4",
+          "t2": "L4-TOOLS/TEST/comp2/4",
+          "ok": true,
+          "step1": 1,
+          "step2": 1
+        },
+        {
+          "i": 5,
+          "t1": "L4-TOOLS/TEST/comp1/5",
+          "t2": "L4-TOOLS/TEST/comp2/5",
+          "ok": true,
+          "step1": 1,
+          "step2": 1
+        }
+      ]
+    },
+    "invariants": {
+      "id": {
+        "ok": 5,
+        "total": 5,
+        "loss_rate": 0.0
+      },
+      "topic": {
+        "ok": 5,
+        "total": 5,
+        "loss_rate": 0.0
+      },
+      "payload": {
+        "ok": 5,
+        "total": 5,
+        "loss_rate": 0.0
+      },
+      "intent_hash": {
+        "ok": 5,
+        "total": 5,
+        "loss_rate": 0.0
+      },
+      "wal_trace": {
+        "ok": 5,
+        "total": 5,
+        "loss_rate": 0.0
+      },
+      "msg_type": {
+        "ok": 5,
+        "total": 5,
+        "loss_rate": 0.0
+      }
+    },
+    "negative": {
+      "cases": 3,
+      "detected_as_loss": 1,
+      "details": [
+        {
+          "case": "topic vide",
+          "detected_as_loss": false,
+          "note": "message transporte sans erreur"
+        },
+        {
+          "case": "topic None",
+          "detected_as_loss": false,
+          "note": "message transporte sans erreur"
+        },
+        {
+          "case": "payload None",
+          "detected_as_loss": true,
+          "note": "erreur: ValidationError"
+        }
+      ]
+    },
+    "limits": [
+      {
+        "case": "payload_vide",
+        "ok": true,
+        "note": "recu"
+      },
+      {
+        "case": "payload_100ko",
+        "ok": true,
+        "note": "recu"
+      },
+      {
+        "case": "unicode",
+        "ok": true,
+        "note": "recu"
+      },
+      {
+        "case": "ordre_5_messages",
+        "ok": true,
+        "note": "sequences recues: [0, 1, 2, 3, 4]"
+      },
+      {
+        "case": "doublon_meme_id",
+        "ok": true,
+        "note": "2 receptions"
+      },
+      {
+        "case": "sans_horodatage_explicite",
+        "ok": true,
+        "note": "recu (pas de champ timestamp dans le schema)"
+      }
+    ]
+  },
+  "verdict_h1": {
+    "identite_tous_ok": true,
+    "composition_tous_ok": true,
+    "invariants_tous_ok": true,
+    "negatif_tous_detectes": false,
+    "limites_tous_ok": true,
+    "verdict": "partielle",
+    "motif": "Sous-ensemble satisfait"
+  }
+}
