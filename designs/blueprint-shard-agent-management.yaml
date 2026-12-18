@@ -4,6 +4,8 @@ version: "0.1.0"
 status: proposed
 date: "2026-12-18"
 design_id: "U-D-BLUEPRINT-SHARD-AGENT-MANAGEMENT"
+intent_hash: "sha256:cef37280c6477f4e3873cd011cbdfe0a76939ab67cc123a6fbcccdd957be420f"
+intent_hash_note: "SHA-256 réel du rapport de shard source, pas un identifiant symbolique."
 layer: L0-CANON
 source: unified-design/designs/blueprint-shard-agent-management.yaml
 provenance: "Proposition Muse ENV7, shard unified-design f17fe653, arbitrage Geri 2026-12-18 22:56 CET. Non canonique, non figé, vérification ENV2 requise."
@@ -46,11 +48,13 @@ vérification ENV2 par Kilo → ADR GOVERNANCE-HUB ou RULES →
 RSS REPO-STANDARDS si structure de repo → figé. Aucune étape ne canonise la précédente.
 
 ## Articulations par pointeurs, aucune copie
-- GeriCode : implémentation ENV2 Agent Manager et Shard Manager, surcouche VSIX/KiloCode.
-- Personae : profils cognitifs public-safe ; profil privé jamais copié.
-- ONTOLOGY : termes et concepts cités, jamais redéfinis ici.
-- RULES et GOVERNANCE-HUB : rules, ADR, gates. REPO-STANDARDS : RSS.
-- DAX : preuves. CITIZENS : identités. SKILLS : capacités.
+Chaque pointeur déclare cible, résolution, validation, conformément à BP-SA-03.
+- GeriCode : cible gerivdb/GeriCode, implémentation ENV2 Agent Manager et Shard Manager, surcouche VSIX/KiloCode ; résolution git ENV0 état poussé ; validation HEAD et hash recomputés, vérification ENV2 par Kilo.
+- Personae : cible gerivdb/personae, profils cognitifs public-safe ; résolution git ENV0 ; validation schéma et statut proposed, profil privé jamais copié.
+- ONTOLOGY : cible gerivdb/ONTOLOGY, termes et concepts cités jamais redéfinis ici ; résolution git ENV0 ; validation concept présent et définition non vide.
+- RULES : cible gerivdb/RULES, rules ; résolution git ENV0 ; validation statut et hash. GOVERNANCE-HUB : cible gerivdb/GOVERNANCE-HUB, ADR et gates ; résolution git ENV0 ; validation ADR cité et statut.
+- REPO-STANDARDS : cible gerivdb/REPO-STANDARDS, RSS ; résolution git ENV0 ; validation version RSS citée.
+- DAX : cible gerivdb/DAX, preuves ; résolution registre et ledger ; validation preuve retrouvée, jamais placeholder. CITIZENS : cible gerivdb/CITIZENS, identités ; résolution registre ; validation citizen déclaré. SKILLS : cible gerivdb/SKILLS, capacités ; résolution registre ; validation skill présent et borné.
 
 ## Invariants
 - BP-SA-01 : shard durable sans manifeste ni critère de clôture = défaut, rejeté par le registre.
