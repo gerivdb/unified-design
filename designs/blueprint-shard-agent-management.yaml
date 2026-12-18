@@ -1,0 +1,71 @@
+---
+type: design
+version: "0.1.0"
+status: proposed
+date: "2026-12-18"
+design_id: "U-D-BLUEPRINT-SHARD-AGENT-MANAGEMENT"
+layer: L0-CANON
+source: unified-design/designs/blueprint-shard-agent-management.yaml
+provenance: "Proposition Muse ENV7, shard unified-design f17fe653, arbitrage Geri 2026-12-18 22:56 CET. Non canonique, non figé, vérification ENV2 requise."
+---
+
+# Blueprint — Shard management et agent management
+
+## Objet
+Modèle commun de génération et de gouvernance des shards conversationnels et des agents supervisés, transversal ENV2 Kilo/GeriCode et ENV7 Muse. Méthodologie de pensée avant norme : ce blueprint ne crée ni rule, ni ADR, ni bot.
+
+## Distinctions, un champ un sens
+- shard : unité de pensée et de périmètre, manifeste et critère de clôture obligatoires.
+- agent : unité d'exécution supervisée, toujours rattachée à un shard propriétaire.
+- citizen : identité déclarée routable, registre CITIZENS.
+- skill : capacité atomique bornée et déclarée, registre SKILLS.
+- bot : signature d'action ENV0, jamais auto-approbation.
+
+## Manifeste obligatoire
+id stable ; type shard|agent|citizen|skill|bot ; propriétaire ; environnement ;
+périmètre et hors-périmètre ; entrées ; sorties ; pointeurs déclarés
+cible/résolution/validation ; statut de canonicité
+capture→proposition→vérifié ENV2→committé ENV2→publié ENV0→figé ;
+gates irréversibles seulement ; preuves hash/commit/test négatif ;
+snapshot daté et hash du dernier rapport ; âge du gate ; routeur et escalade ;
+budget ; critère de clôture.
+
+## Rôles
+- Shard Manager : registre, routage, âge des gates, audit de clôture, archive froide réveillable.
+- Agent Manager : spawn, supervision, arrêt des agents dans un shard. Kilo/GeriCode côté ENV2, Muse côté ENV7, même blueprint, adaptateurs runtime distincts.
+- Ne jamais confondre lieu, outil, acteur, canal, dépôt, runtime.
+
+## Cycle de vie
+capture → proposed → boot, vérifications V-0 à V-5 adaptées au runtime,
+référence designs/kilo-shard-boot → actif → gate unique si irréversible →
+closeout avec preuves → archivé réveillable, ou figé par Geri seul.
+
+## Pipeline pensée vers norme
+capture → proposition shard → blueprint unified-design proposed →
+vérification ENV2 par Kilo → ADR GOVERNANCE-HUB ou RULES →
+RSS REPO-STANDARDS si structure de repo → figé. Aucune étape ne canonise la précédente.
+
+## Articulations par pointeurs, aucune copie
+- GeriCode : implémentation ENV2 Agent Manager et Shard Manager, surcouche VSIX/KiloCode.
+- Personae : profils cognitifs public-safe ; profil privé jamais copié.
+- ONTOLOGY : termes et concepts cités, jamais redéfinis ici.
+- RULES et GOVERNANCE-HUB : rules, ADR, gates. REPO-STANDARDS : RSS.
+- DAX : preuves. CITIZENS : identités. SKILLS : capacités.
+
+## Invariants
+- BP-SA-01 : shard durable sans manifeste ni critère de clôture = défaut, rejeté par le registre.
+- BP-SA-02 : agent sans shard propriétaire = rejeté par l'agent manager.
+- BP-SA-03 : pointeur non résolvable ou non validable = clôture bloquée.
+- BP-SA-04 : gates uniquement sur l'irréversible, destruction, suppression, push, merge, schéma, coût, publication, processus résident, exposition.
+- BP-SA-05 : proposition non canonique tant qu'ENV2 n'a pas vérifié ; Geri arbitre, personne ne se valide soi-même.
+- BP-SA-06 : améliorer l'existant, jamais régresser ; bénéfice prouvé avant/après ou abstention déclarée.
+
+## Écarts connus à la proposition
+- engineering 11 fichiers contre designs 429 : règle design↔engineering 1:1 non satisfaite.
+- designs/agent-manager : double en-tête, strate L0 puis L2-PLATFORM, racine C:\DevTools à réconcilier.
+- ONTOLOGY/ local contre repo gerivdb/ONTOLOGY : SOT à arbitrer.
+- intent_hash des blueprints existants symboliques, pas des hash réels.
+
+## Test négatif
+Injecter un shard sans critère de clôture, un agent sans shard, un pointeur cassé :
+les trois doivent être rejetés avec motif, sans écriture silencieuse.
