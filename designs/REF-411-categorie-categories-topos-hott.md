@@ -106,6 +106,33 @@ Conformément à la règle "un artefact = une seule localisation canonique" (RSR
 
 Tous les écarts ci-dessus restent `needs_external_proof`. Aucune structure, aucun hash et aucune définition n'est inventée pour les combler.
 
+## 8. Verdicts H1/H2 (tests effectués, Phase D-G)
+
+### H1 — WAZAA comme foncteur (briques réelles, CLAWX/QUANTX introuvables)
+Verdict : **partielle**.
+- Identité F(id) = id : 7/7 OK (tâche 20).
+- Composition F(g∘f) = F(g)∘F(f) : 6/6 OK (tâche 21).
+- Préservation des invariants (tâche 17) : tous préservés (tâche 22).
+- Limites (vide, 100 Ko, unicode, ordre, doublon, pas d'horodatage) : tous OK (tâche 24).
+- **Échec critique** : détection des messages invalides comme perte (H1-O7) — 0/3 détectés. Le bus transporte tout sans valider le contenu (tâche 23).
+- Données réelles : **needs_external_proof** (aucun échantillon d'événements WAZAA accessible en lecture seule hors zones refusées, tâche 25).
+- Preuves : `h1_test_results.json` (hash des résultats consigné dans le pack de preuves).
+
+### H2 — QUANTX/ENV2 comme topos (trois lectures, verdict séparé)
+- H2-L1 formelle : **réfutée** (classificateur de sous-objets absent, exponentielles absentes, QUANTX introuvable, tâche 3).
+- H2-L2 analogique : **partielle** (BDCP/gates/échelle de canonicité comme analogie de gouvernance, pas une structure topos).
+- H2-L3 programmatique : **indéterminée** (rien n'est construit pour satisfaire les axiomes).
+- Critères gelés : `designs/CRITERES-VERDICT-H1-H2-REF-411.md`.
+- Preuves : `h2_test_results.json` (modèle témoin, grille, test négatif).
+
+### Critères gelés (pré-enregistrés avant les tests)
+- `designs/CRITERES-VERDICT-H1-H2-REF-411.md` — échelle de verdict, seuils chiffrés, date et hash de gel.
+- Aucun critère n'a été modifié silencieusement après exécution.
+
+## 9. Décision ADR GOVERNANCE-HUB (tâche 53)
+
+Non justifié : ADR-013 couvre déjà le lien unified-design ↔ GOVERNANCE-HUB, et aucune règle exécutable BDCP nouvelle n'émerge des verdicts H1/H2 (H1 partielle, H2 réfutée en lecture formelle). Aucune copie du REF n'est déposée dans GOVERNANCE-HUB.
+
 ## 7. Références
 
 - `designs/topos.yaml` — `intent_hash: 0xDESIGN_TOPOS_20260828`, `adr: ADR-015-unified-design-v2`
