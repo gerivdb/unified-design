@@ -9,18 +9,18 @@ layer: L0-CANON
 source: unified-design/designs/design-blueprint-engineering.yaml
 ---
 
-# Design de Blueprint — CRUD d'Engineering
+# Design de Blueprint — CRU + delete-gate d'Engineering (amendement proposed)
 
 ## Objet
 
-Définir le blueprint pour le CRUD (Create, Read, Update, Delete) des fichiers d'ingénierie dans unified-design/engineering/. Ce blueprint permet de créer, lire, modifier et supprimer des contrats, schémas, flux et spécifications M3 de manière systématique et vérifiable.
+Définir le blueprint pour le CRU (Create, Read, Update) et le delete-gate des fichiers d'ingénierie dans unified-design/engineering/. Créer, lire et modifier des contrats, schémas, flux et spécifications M3 de manière systématique et vérifiable ; supprimer n'est jamais une opération ordinaire : delete = gate irréversible Geri, veto sans compensation, sauvegarde hashée avant, retrait normal par supersedes + archive réveillable.
 
-## Structure du blueprint CRUD Engineering
+## Structure du blueprint CRU + delete-gate Engineering
 
 | Champ | Type | Description |
 |-------|------|-------------|
 | blueprint_id | string | Identifiant unique du blueprint (ex: bp-crud-eng-{uuid}) |
-| operation | string | Opération CRUD (create, read, update, delete) |
+| operation | string | Opération CRU (create, read, update) ; delete seulement avec gate_geri=true, veto irréversible |
 | engineering_type | string | Type d'ingénierie (contract, schema, flow, m3-spec, m3-node, m3-branch) |
 | engineering_path | string | Chemin du fichier d'ingénierie |
 | content | string | Contenu du fichier d'ingénierie (pour create et update) |
@@ -33,14 +33,14 @@ Définir le blueprint pour le CRUD (Create, Read, Update, Delete) des fichiers d
 
 | ID | Invariant |
 |----|-----------|
-| BP-ENG-01 | Chaque opération CRUD engineering doit produire une preuve DAX |
+| BP-ENG-01 | Chaque opération CRU et tout delete-gate engineering doit produire une preuve DAX |
 | BP-ENG-02 | Le hash SHA-256 du fichier doit être vérifié après chaque opération |
-| BP-ENG-03 | Une opération delete doit marquer le fichier comme supprimé dans DAX |
+| BP-ENG-03 | Delete = gate irréversible Geri, jamais CRUD ordinaire : refusé sans gate_geri, sauvegarde hashée avant, marquage DAX après gate seulement ; retrait normal = supersedes + archive réveillable |
 | BP-ENG-04 | Le frontmatter doit contenir intent_hash, version, status, date, design_id, layer |
 
 ## Référence ADR
 
-- **ADR** : ADR-META-ENGINEERING.md (à créer)
+- **ADR** : ADR/ADR-2026-12-19-001-meta-engineering-blueprints.md (proposed, non figé, gate Geri canonisation)
 - **IntentHash** : 0xDESIGN_BLUEPRINT_ENGINEERING_20261216
 - **Dépôt** : gerivdb/unified-design (L0-CANON)
 - **Statut** : proposed

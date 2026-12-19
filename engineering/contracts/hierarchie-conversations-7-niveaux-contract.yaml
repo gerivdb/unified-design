@@ -1,0 +1,61 @@
+---
+type: engineering-contract
+version: "0.1.0"
+status: proposed
+date: "2026-12-19"
+design_id: "U-E-CONTRAT-HIERARCHIE-7-NIVEAUX"
+intent_hash: "sha256:a897adc513a2119ea5745ab4432ffde7eac088ffda4e2d716028c0ebfb6a42b3"
+layer: L2-PLATFORM
+source: unified-design/engineering/contrat-hierarchie-7-niveaux.yaml
+provenance: "Proposition Muse ENV7, non canonique, vérification ENV2 requise."
+---
+
+# Contrat — Hiérarchie conversations 7 niveaux (proposed)
+
+## Enveloppe bus, champs
+id ; horodatage_utc ; de (L0-L6) ; vers (L0-L6) ; type_signal
+(shard.etat, gate.veto, ticket.preuve, registre.snapshot, archive.reveil, decision.journal) ;
+pointeur cible/résolution/validation ; hash sha256 (64 hexadécimaux minuscules, validé) ; dossier_gate_geri optionnel (alias dossier_veto) ;
+operation optionnelle ; gate_geri optionnel. Aucun champ supplémentaire
+(additionalProperties false au schéma). Bus = signal, jamais commande, jamais secret :
+champs commande/command/secret/token/password/credential interdits, motifs
+token/password/secret interdits dans toute valeur avec ou sans « : » ou « = »,
+type_signal hors enum signal refusé, champ libre refusé, refus exit 2 avec motif.
+
+## États ticket
+capture → proposed → actif → gate (irréversible seulement) → clos_prouve → archive ;
+rejete avec motif depuis tout état ; archive → actif par réveil pointeur L5→L4.
+Chaque état déclare retour non vide ; preuve PROUVE, ATTESTE ou DECRIT, seul PROUVE clôt.
+
+## Checkeur, règles de rapport
+- Producteur ≠ checkeur ≠ coordinateur ; verdict vert/orange/rouge structuré.
+- Recalculer hashes sur source actuelle, rejouer tests positifs et négatifs, compter les clics Geri.
+- Segments lignes continues : fait, écart, plan, gate, critère ; écart nommé, jamais lissé.
+- Sur-déclaration L6 : ratio preuves recalculées sur affirmations, écart si inférieur à 1 sur les clôtures.
+
+## Monitor, métriques
+- Âge des gates ouverts, WIP par niveau, zombies L3 sans ticket L6 deux cycles.
+- Gates enterrés L5 à veto non nul : cible 0, alerte immédiate vers L1.
+- Transitions acceptées/refusées par motif, clics Geri par trajet : cible 0 hors gate veto regroupé.
+- Score 44 et décision par shard au journal hashé ; plafond 27 si anti-concept sans détecteur ou transition sans retour.
+
+## Transitions autorisées
+Descente L0→L2, L2→L3, L3→L4, L4→L6 avec manifeste et retour ;
+remontée L6→L4, L4→L3, L3→L1, L1→L0 dossier unique ;
+latérale bus voisins ou adjacents ; L4→L5 clôture prouvée veto nul ; L5→L4 réveil pointeur ;
+trajet pilote L0→L2→L3→L4→L6→L1→L5 accepté par le validateur (exception déclarée
+au blueprint : L6→L1 rapport unique Main, L1→L5 clôture prouvée veto nul).
+
+## Transitions refusées, exit 2 motif nommé
+Tout accès L0 sans dossier_gate_geri/dossier_veto explicite, contournements
+compris (L6→L5→L0, L1→L0) ; L0 seulement en origine ou avec dossier ;
+commande ou secret sur le bus, motif secret en valeur avec ou sans signe égal ;
+type_signal hors enum signal ; hash non sha256 ; champ libre ou champ requis
+manquant (bus, pointeur, trajet, étape, registre racine et ligne) ;
+étape objet sans champ retour ; ligne registre incomplète ; score_44 booléen
+(bool n'est pas int) ; gate enterré L5 veto non nul ; delete sans gate_geri ;
+niveau inconnu ; anti-concept sans détecteur ; transition sans retour.
+
+## Delete gate
+Delete = veto irréversible, gate Geri sans compensation, sauvegarde hashée avant,
+jamais CRUD ordinaire ; retrait normal = supersedes + archive L5 réveillable.
