@@ -1,0 +1,64 @@
+---
+type: engineering-contract
+version: "0.1.0"
+status: proposed
+date: "2026-12-19"
+design_id: "U-E-CYCLE-SHARDS"
+intent_hash: "sha256:be5fc1daba40ac4fd60bb337023b60f301d1361559bef21f598f1ee0a73ef3ec"
+layer: L2-PLATFORM
+source: unified-design/engineering/contracts/cycle-shards-contract.yaml
+provenance: "Proposition Muse ENV7, counterpart du blueprint-meta-engineering-cycle-shards. Non canonique, vérification ENV2 requise."
+---
+
+# Contrat engineering — cycle shards (proposed)
+
+## Entrée shard_cycle.py, JSON stdin
+- capacity : entier ≥0, capacité observée du snapshot, jamais supposée infinie.
+- resources : objet optionnel, rate_limit_429 booléen à effet admission ; file_kilo et navigateur_slots mesurés déclarés sans effet direct, capacity est déjà la borne observée qui les intègre, aucun secret.
+- shards : liste {id, state, score 0-44, veto, age_s, agent_active,
+  last_activity_age_s, closure_proven, fixed, wake_requested, last_progress_age_s}.
+- queue : liste {id, score 0-44, veto}. Ids uniques shard+file.
+- Validation stricte : booléen refusé comme entier, score hors 0-44 refusé,
+  état inconnu refusé, doublon refusé. Erreur = JSON error, exit 2.
+
+## États
+file_attente, admis, en_cours_observé, stagnant, gate_geri, clos_prouvé,
+archivé_l5, réveillé. Alias legacy en_cours accepté comme déclaré non observé,
+jamais compté actif sans agent_active et activité récente.
+
+## Transitions décidées, décision seulement aucune commande émise
+- veto ou gate_geri → gate_geri_regroupe, prioritaire sur archive/admission.
+- agent sur état terminal, sans last_activity_age_s datée ou >900, hors agent finissant clos prouvé récent → slot_fantome_detecte,
+  non compté actif.
+- clos_prouvé + closure_proven + non fixe → archiver_l5_liberer_slot ;
+  clos_prouvé sans preuve → cloture_non_prouvee_refus_archive.
+- archivé_l5 + wake_requested : score ≥36 reveiller_l5, 28-35
+  reveiller_l5_pilote, <28 dossier_geri_score_bas ; slot requis.
+- agent actif last_progress_age_s >900, ou stagnant âge >900 sans progrès déclaré → anti_loop_stagnation.
+- déclaré sans agent : ≥36 relancer_maintenant, 28-35 pilote_borne,
+  <28 dossier_geri_score_bas ; slot requis pour relance/pilote.
+- file : ≥36 admettre_file_attente, 28-35 admettre_pilote_borne,
+  <28 dossier, veto gate ; tri score décroissant puis id, déterministe.
+- capacité pleine ou rate_limit_429 → file_attente_capacite avec motif ;
+  429 met admissible à 0, aucune admission ni relance comptée.
+
+## Capacité et slots
+- active_observed = agents activité récente datée états admis/en_cours_observé/stagnant/réveillé, alias en_cours récent et agent finissant clos prouvé inclus, hors fantômes sans activité datée. free_slots = max(0, capacity - active_observed + freed), jamais négatif, surcapacité incluse.
+- admissible = 0 si 429, sinon free_slots, freed déjà inclus dans free_slots, jamais double-compté ; freed seulement si l'agent finissant clos prouvé occupait réellement le slot, un clos sans agent ne crée aucun slot.
+- Relances, réveils et admissions consomment les slots, existants avant file.
+- surcapacite = active_observed > capacity, nommée dans la sortie.
+
+## Journal
+- Option --journal chemin : JSONL append, prev_hash = SHA-256 ligne précédente,
+  hash = SHA-256 sortie canonique sort_keys, recalculable. verify_journal recalcule chaîne et hashes, append refusé si journal altéré, troncature dernière ligne indétectable sans ancre externe nommée. Sans option, aucun
+  fichier écrit, chemin jamais codé en dur dans le counterpart.
+
+## Sortie
+JSON {capacity, active_observed, free_slots, freed, admissible, admitted,
+rate_limit_429, surcapacite, actions[{id, action, motif?}], utc, prev_hash?,
+hash?}. Exit 0 décision, exit 2 validation ou JSON invalide.
+
+## Invariants testés
+BP-CYC-01 à BP-CYC-10 du blueprint, tests tests/test_shard_cycle.py du shard,
+27 tests positifs et négatifs rejoués exit 0 à la proposition. Delete absent
+du contrat : aucune action de suppression n'existe dans la sortie.
