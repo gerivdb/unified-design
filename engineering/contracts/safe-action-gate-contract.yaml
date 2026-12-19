@@ -1,0 +1,28 @@
+# Engineering counterpart vague 2 — safe-action-gate (proposed)
+status: proposed
+canonique: false
+vague: D2
+design: safe-action-gate
+pointeur_design:
+  cible: gerivdb/unified-design@7c330523888071f55722cad819a4122537fe4975:designs/safe-action-gate/design.yaml
+  resolution: contents API ref main post-merge 7c330523, lecture 2026-12-19
+  validation: sha256:0c2ce8220a7a3fed01d8626081d4a51b75cbd5c58ba1faa43416d96dbe0bcba9
+  octets: 4580
+usage_mesure:
+  citations_corpus_declare: 7
+  corpus: ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml (113 fichiers, main 7c330523)
+  fichiers_citants_top5: [ADR/ADR-2026-09-19-SAFE-ACTION-PATTERN.md, catalog/atoms.index.yaml, ADR/ADR-2026-09-21-005-SAFE-ACTION-GATE.md]
+  counterpart_avant: absent aux chemins engineering/ de l'arbre post-merge
+interface: "états IDLE/VERIFY/ALLOW/BLOCK, vérification avant action"
+invariants:
+  - id: INV-SAFE-ACTION-GATE-01
+    regle: "jamais: action ALLOW sans passage VERIFY ni sources indépendantes"
+    test: negatif
+  - id: INV-SAFE-ACTION-GATE-02
+    regle: "pointeur design hashé et statut proposed explicites, aucune canonisation"
+    test: positif
+anti_concept: "gate passoire: action irréversible sans vérification"
+detecteur: "transition IDLE vers ALLOW directe"
+transition_retour: "retrait du counterpart par PR revert, design inchangé, aucun delete"
+delete_gate: gate_geri_irreversible
+promotion: "norme seulement ADR + gate Geri, verification ENV2 requise"
