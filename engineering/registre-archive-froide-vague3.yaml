@@ -1,0 +1,551 @@
+# Registre archive froide vague 3 — candidats proposed, aucun archivage effectif
+status: proposed
+canonique: false
+vague: D3
+main_snapshot: 7c330523888071f55722cad819a4122537fe4975
+critere: "0 citation dans le corpus déclaré (ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml, 113 fichiers) ; aucune citation trouvée aux emplacements cherchés ne veut dire ni inexistant ni inutile"
+action: aucune suppression, aucun archivage effectif, delete/archive = gate Geri regroupé
+transition_retour: "réveil par pointeur catalogue, statut active restauré par PR, fichier toujours lisible"
+candidats_total: 93
+familles:
+  - famille: loopx
+    candidats: 6
+  - famille: rlm
+    candidats: 4
+  - famille: llux
+    candidats: 4
+  - famille: timx
+    candidats: 2
+  - famille: artifact
+    candidats: 2
+  - famille: admg
+    candidats: 2
+  - famille: conversation
+    candidats: 2
+  - famille: kg
+    candidats: 2
+  - famille: workflow
+    candidats: 2
+  - famille: friction
+    candidats: 1
+  - famille: verses
+    candidats: 1
+  - famille: integration
+    candidats: 1
+  - famille: fractal
+    candidats: 1
+  - famille: maxwell
+    candidats: 1
+  - famille: ouroboros
+    candidats: 1
+  - famille: plix
+    candidats: 1
+  - famille: voltx
+    candidats: 1
+  - famille: DAG
+    candidats: 1
+  - famille: regex
+    candidats: 1
+  - famille: rlm243
+    candidats: 1
+  - famille: toroidal
+    candidats: 1
+  - famille: agent
+    candidats: 1
+  - famille: bootstrap
+    candidats: 1
+  - famille: buzz
+    candidats: 1
+  - famille: capability
+    candidats: 1
+  - famille: circuit
+    candidats: 1
+  - famille: clone
+    candidats: 1
+  - famille: codedb
+    candidats: 1
+  - famille: compliance
+    candidats: 1
+  - famille: conflict
+    candidats: 1
+  - famille: dual
+    candidats: 1
+  - famille: ecosystem
+    candidats: 1
+  - famille: force
+    candidats: 1
+  - famille: frequency
+    candidats: 1
+  - famille: incremental
+    candidats: 1
+  - famille: infx
+    candidats: 1
+  - famille: local
+    candidats: 1
+  - famille: m5
+    candidats: 1
+  - famille: merge
+    candidats: 1
+  - famille: neuro
+    candidats: 1
+  - famille: pattern
+    candidats: 1
+  - famille: pr
+    candidats: 1
+  - famille: prd
+    candidats: 1
+  - famille: procedural
+    candidats: 1
+  - famille: zero
+    candidats: 1
+  - famille: causex
+    candidats: 1
+  - famille: chronox
+    candidats: 1
+  - famille: client
+    candidats: 1
+  - famille: clm
+    candidats: 1
+  - famille: deployex
+    candidats: 1
+  - famille: flex
+    candidats: 1
+  - famille: flowx
+    candidats: 1
+  - famille: gateway
+    candidats: 1
+  - famille: gbnf
+    candidats: 1
+  - famille: git
+    candidats: 1
+  - famille: gitex
+    candidats: 1
+  - famille: harnex
+    candidats: 1
+  - famille: http
+    candidats: 1
+  - famille: identx
+    candidats: 1
+  - famille: kglx
+    candidats: 1
+  - famille: kix
+    candidats: 1
+  - famille: korx
+    candidats: 1
+  - famille: llm
+    candidats: 1
+  - famille: morphex
+    candidats: 1
+  - famille: packaging
+    candidats: 1
+  - famille: prognex
+    candidats: 1
+  - famille: pseudo
+    candidats: 1
+  - famille: referex
+    candidats: 1
+  - famille: repoxt
+    candidats: 1
+  - famille: session
+    candidats: 1
+  - famille: strata
+    candidats: 1
+  - famille: syncx
+    candidats: 1
+  - famille: telox
+    candidats: 1
+  - famille: tlm
+    candidats: 1
+  - famille: topex
+    candidats: 1
+  - famille: trixd
+    candidats: 1
+candidats:
+  - name: DAG-3-Design
+    path: designs/DAG-3-Design/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: admg-dag3-hierarchy
+    path: designs/admg-dag3-hierarchy/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: admg-state-model
+    path: designs/admg-state-model/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: agent-manager-json-schema
+    path: designs/agent-manager-json-schema/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: artifact-layers-design
+    path: designs/artifact-layers-design/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: artifact-ownership-routing
+    path: designs/artifact-ownership-routing/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: bootstrap
+    path: designs/bootstrap/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: buzz-persistent-state
+    path: designs/buzz-persistent-state/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: capability-awareness
+    path: designs/capability-awareness/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: causex
+    path: designs/causex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: chronox
+    path: designs/chronox/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: circuit-breaker-pattern
+    path: designs/circuit-breaker-pattern/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: client-architecture
+    path: designs/client-architecture/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: clm-pipeline
+    path: designs/clm-pipeline/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: clone-governance
+    path: designs/clone-governance/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: codedb-e5620
+    path: designs/codedb-e5620/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: compliance-scanner
+    path: designs/compliance-scanner/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: conflict-resolver-pattern
+    path: designs/conflict-resolver-pattern/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: conversation-cognitive
+    path: designs/conversation-cognitive/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: conversation-semantic-layer
+    path: designs/conversation-semantic-layer/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: deployex
+    path: designs/deployex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: dual-path-rbf-llm
+    path: designs/dual-path-rbf-llm/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: ecosystem-artifact-layers-design
+    path: designs/ecosystem-artifact-layers-design/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: flex-api
+    path: designs/flex-api/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: flowx
+    path: designs/flowx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: force-path-access
+    path: designs/force-path-access/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: fractal-recursion
+    path: designs/fractal-recursion/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: frequency-engineering
+    path: designs/frequency-engineering/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: friction-analyzer
+    path: designs/friction-analyzer/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: gateway-manager
+    path: designs/gateway-manager/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: gbnf-llux
+    path: designs/gbnf-llux/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: git-atomic-staging
+    path: designs/git-atomic-staging/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: gitex
+    path: designs/gitex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: harnex
+    path: designs/harnex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: http-server-design
+    path: designs/http-server-design/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: identx
+    path: designs/identx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: incremental-scan-cache
+    path: designs/incremental-scan-cache/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: infx
+    path: designs/infx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: integration-framework
+    path: designs/integration-framework/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: kg-l-coherence-watchdog
+    path: designs/kg-l-coherence-watchdog/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: kg-l-fixture-registry
+    path: designs/kg-l-fixture-registry/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: kglx
+    path: designs/kglx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: kix-error-recovery
+    path: designs/kix-error-recovery/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: korx
+    path: designs/korx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: llm-core
+    path: designs/llm-core/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: llux-index
+    path: designs/llux-index/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: llux-learn
+    path: designs/llux-learn/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: llux-match
+    path: designs/llux-match/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: llux-replay
+    path: designs/llux-replay/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: local-ci-protocol
+    path: designs/local-ci-protocol/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: loopx-category-registration-protocol
+    path: designs/loopx-category-registration-protocol/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: loopx-dryrun-causal-audit
+    path: designs/loopx-dryrun-causal-audit/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: loopx-module-stub-generation
+    path: designs/loopx-module-stub-generation/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: loopx-proof-of-life-automation
+    path: designs/loopx-proof-of-life-automation/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: loopx-registry-entry-point-contract
+    path: designs/loopx-registry-entry-point-contract/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: loopx-wrapper-standardization
+    path: designs/loopx-wrapper-standardization/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: m5-production-ontologique
+    path: designs/m5-production-ontologique/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: maxwell-triad
+    path: designs/maxwell-triad/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: merge-fork-balance
+    path: designs/merge-fork-balance/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: morphex
+    path: designs/morphex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: neuro-symbolic-model-converter
+    path: designs/neuro-symbolic-model-converter/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: ouroboros
+    path: designs/ouroboros/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: packaging-contract
+    path: designs/packaging-contract/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: pattern-first-right-capture
+    path: designs/pattern-first-right-capture/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: plix-audio
+    path: designs/plix-audio/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: pr-review-resolver-design
+    path: designs/pr-review-resolver-design/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: prd-moc-progress-sync
+    path: designs/prd-moc-progress-sync/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: procedural-shader-projection
+    path: designs/procedural-shader-projection/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: prognex
+    path: designs/prognex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: pseudo-lm-from-role
+    path: designs/pseudo-lm-from-role/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: referex
+    path: designs/referex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: regex-safety-validator
+    path: designs/regex-safety-validator/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: repoxt
+    path: designs/repoxt/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: rlm-243
+    path: designs/rlm-243/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: rlm-deploy
+    path: designs/rlm-deploy/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: rlm-mdu
+    path: designs/rlm-mdu/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: rlm-release
+    path: designs/rlm-release/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: rlm243
+    path: designs/rlm243/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: session-boot-design
+    path: designs/session-boot-design/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: strata-orchestrator-assignment
+    path: designs/strata-orchestrator-assignment/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: syncx
+    path: designs/syncx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: telox
+    path: designs/telox/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: timx
+    path: designs/timx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: timx-feature-store
+    path: designs/timx-feature-store/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: tlm-lang
+    path: designs/tlm-lang/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: topex
+    path: designs/topex/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: toroidal-invariant
+    path: designs/toroidal-invariant/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: trixd
+    path: designs/trixd/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: verses
+    path: designs/verses/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: voltx
+    path: designs/voltx/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: workflow-sot-completeness
+    path: designs/workflow-sot-completeness/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: workflow-yaml-structure-validator
+    path: designs/workflow-yaml-structure-validator/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+  - name: zero-heap-ring-buffer
+    path: designs/zero-heap-ring-buffer/design.yaml
+    citations_corpus: 0
+    raison: "non cité ni consommé dans le corpus déclaré, à statuer archive froide ou conservation motivée par gate Geri"
+cas_particuliers:
+  - name: spidx
+    raison: "cité 17 fois mais design stub 161 octets description générique consumers vide, counterpart cosmétique refusé, à enrichir ou archiver par gate"
+  - name: plix
+    raison: "cité 14 fois mais design stub 158 octets description générique consumers vide, counterpart cosmétique refusé, à enrichir ou archiver par gate"
+  - name: kg-l-type-guard
+    raison: "catalogue active mais fichier draft, écart nommé, counterpart vague 2 produit, statut à arbitrer"
+  - name: kg-causal
+    raison: "catalogue active mais fichier proposed, écart nommé, tranche vague 2 suivante"
+  - name: rootx
+    raison: "cité 9 fois, écarté tranche bornée 10, premier de la tranche vague 2 suivante"
+  - name: nodex
+    raison: "cité 7 fois, écarté tranche bornée 10, tranche suivante"
+  - name: ecosystem-meta-coherence
+    raison: "cité 7 fois, écarté tranche bornée 10, tranche suivante"
+delete_gate: gate_geri_irreversible

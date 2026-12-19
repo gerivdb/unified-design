@@ -1,0 +1,28 @@
+# Engineering counterpart vague 2 — tlm (proposed)
+status: proposed
+canonique: false
+vague: D2
+design: tlm
+pointeur_design:
+  cible: gerivdb/unified-design@7c330523888071f55722cad819a4122537fe4975:designs/tlm/design.yaml
+  resolution: contents API ref main post-merge 7c330523, lecture 2026-12-19
+  validation: sha256:046ab22106317bfa2079a8c0961bdb4efaf6b58deb7e27d6f791a719e2b92103
+  octets: 1825
+usage_mesure:
+  citations_corpus_declare: 29
+  corpus: ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml (113 fichiers, main 7c330523)
+  fichiers_citants_top5: [ADR/ADR-031-rlm-tlm-integration.md]
+  counterpart_avant: absent aux chemins engineering/ de l'arbre post-merge
+interface: "parse .dag3/.topo en graphe typé, invariants, transitions ternaires TRL/CTL"
+invariants:
+  - id: INV-TLM-01
+    regle: "jamais: transition d'état sans invariant vérifié"
+    test: negatif
+  - id: INV-TLM-02
+    regle: "pointeur design hashé et statut proposed explicites, aucune canonisation"
+    test: positif
+anti_concept: "DSL décorative: graphe parsé jamais validé"
+detecteur: "fichier .dag3 accepté avec invariant violé"
+transition_retour: "retrait du counterpart par PR revert, design inchangé, aucun delete"
+delete_gate: gate_geri_irreversible
+promotion: "norme seulement ADR + gate Geri, verification ENV2 requise"
