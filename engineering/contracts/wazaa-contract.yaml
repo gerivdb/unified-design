@@ -1,0 +1,28 @@
+# Engineering counterpart vague 2 — wazaa (proposed)
+status: proposed
+canonique: false
+vague: D2
+design: wazaa
+pointeur_design:
+  cible: gerivdb/unified-design@7c330523888071f55722cad819a4122537fe4975:designs/wazaa/design.yaml
+  resolution: contents API ref main post-merge 7c330523, lecture 2026-12-19
+  validation: sha256:1b7553f9113780f3f0accef2643ac2db8714354a402166f66adac8a0d41a5143
+  octets: 1108
+usage_mesure:
+  citations_corpus_declare: 11
+  corpus: ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml (113 fichiers, main 7c330523)
+  fichiers_citants_top5: [ADR/ADR-027-wazaa-mdc-integration.md, ADR/ADR-SYMBIOSE-REVERSIBLE-ARCHITECTURE-20260922.md, ADR/ADR-REVERSIBLE-SYMBIOSE-LIFECYCLE-20260922.md, ADR/ADR-SYMBIOSE-COORDINATED-RELOAD-20260922.md, ADR/ADR-028-design-principles.md]
+  counterpart_avant: absent aux chemins engineering/ de l'arbre post-merge
+interface: "Mission Control HTTP/WebSocket port 5002, distinct du bus KG-L 1873"
+invariants:
+  - id: INV-WAZAA-01
+    regle: "jamais: confusion Mission Control 5002 et bus KG-L 1873"
+    test: negatif
+  - id: INV-WAZAA-02
+    regle: "pointeur design hashé et statut proposed explicites, aucune canonisation"
+    test: positif
+anti_concept: "homonymie de port: supervision et bus confondus"
+detecteur: "message bus routé vers 5002 ou dashboard vers 1873"
+transition_retour: "retrait du counterpart par PR revert, design inchangé, aucun delete"
+delete_gate: gate_geri_irreversible
+promotion: "norme seulement ADR + gate Geri, verification ENV2 requise"
