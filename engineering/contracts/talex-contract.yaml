@@ -1,0 +1,28 @@
+# Engineering counterpart vague 2 — talex (proposed)
+status: proposed
+canonique: false
+vague: D2
+design: talex
+pointeur_design:
+  cible: gerivdb/unified-design@7c330523888071f55722cad819a4122537fe4975:designs/talex/design.yaml
+  resolution: contents API ref main post-merge 7c330523, lecture 2026-12-19
+  validation: sha256:8059abd35d9f878f59069a80b24b9003554bb97aad9d49ab282dfc872268d8ef
+  octets: 2749
+usage_mesure:
+  citations_corpus_declare: 9
+  corpus: ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml (113 fichiers, main 7c330523)
+  fichiers_citants_top5: [TASKS/TASK-AUTO-DESIGN-JEVX-PROJECTION-TEMPLATES-20260929.md, ADR/ADR-AUTO-DESIGN-ARGUS-CTULU-JEVX-20260929.md, ADR/ADR-039-clone-topology-watch.md, engineering/engines/engine-rea-reverse-engineering/ENGINE.md]
+  counterpart_avant: absent aux chemins engineering/ de l'arbre post-merge
+interface: "narrative engine curriculum/HOLMES/validations causales pipeline CLM"
+invariants:
+  - id: INV-TALEX-01
+    regle: "jamais: héritage circulaire ou conflit de capacités"
+    test: negatif
+  - id: INV-TALEX-02
+    regle: "pointeur design hashé et statut proposed explicites, aucune canonisation"
+    test: positif
+anti_concept: "récit sans validation causale: narration déconnectée des preuves"
+detecteur: "design_rules no-circular-inheritance ou max-capabilities violées"
+transition_retour: "retrait du counterpart par PR revert, design inchangé, aucun delete"
+delete_gate: gate_geri_irreversible
+promotion: "norme seulement ADR + gate Geri, verification ENV2 requise"
