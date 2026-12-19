@@ -1,0 +1,42 @@
+---
+type: engineering-contract
+version: "0.1.0"
+status: proposed
+date: "2026-12-19"
+contract_id: "U-E-AFFICHAGE-CYCLE"
+design: "U-D-BLUEPRINT-META-ENGINEERING-AFFICHAGE-CYCLE"
+intent_hash: "sha256:1ff222364922ea8ad5644d4224782fd5ceaaeb196570ac1e51d628545de675b3"
+provenance: "Proposition Muse ENV7, non canonique, ENV2 vérifie, Geri arbitre."
+---
+
+# Contrat engineering affichage cycle (proposed)
+
+## Entrée registre JSON, lecture seule
+- genere_utc, hash_registre, shards[] obligatoires pour pilote.
+- Par shard : chat_id, nom, niveau L0-L6, parent, famille A-H ou null, cloture_prouvee bool, role_brigade, agent,
+  importance_feux, decision, etat_reel, actif_observe, observe_utc,
+  veto, pinned, archived ; parent_id et derniere_activite_utc optionnels.
+- Snapshot daté hashé déclaré, jamais oracle vivant, âge observation rendu.
+
+## Sortie
+- Texte arbre vertical faible largeur : en-tête projection jamais SOT,
+  snapshot et hash, familles, badges [niveau feu|décision|obs âge GATE],
+  nom, état ; bloc gate veto unique regroupé décision gate/dossier ou veto non nul, nature distinguée ; bloc signaux déclaré≠actif.
+- JSON projection : projection_derived true, sot false, source hash,
+  tri niveau,famille,récence, métriques, ordre, gates, signaux.
+- Exit 0 rendu, exit 2 refus validation et entrée illisible motifs stderr, --now UTC optionnel reproductible sinon maintenant, âge snapshot et stagnation 900s signalés, hash_registre SHA-256 obligatoire, source_file_sha256 projection.
+
+## Règles badge disposition Geri 03:08
+- Chiffre nom = niveau, L0/L1 exemptés préfixe.
+- Feu : L2 nom se terminant fixe = 2 ; L3 Blueprints/Kilo = 1 ; L4 décision gate/dossier = 1 ;
+  L3/L4/L5/L6 sinon 0 ; importance_feux registre = feu nom si présent.
+- Famille A-H registre seulement, token famille majuscule/minuscule dans nom rejeté sauf Kilo A/B ENV2 en tête mission.
+- Tri niveau, famille, récence, égalité alphabétique déclarée, pinned colonne flux hors arbre activité/observation décroissante, nom.
+- Déclaré en_cours sans actif_observe ou sans observe_utc = signal, pas refus.
+- Parent label niveau strictement au-dessus, parent_id présent si déclaré,
+  cycle parent_id rejeté.
+
+## Invariants testables
+- BP-AFF-01 à 09 renderer, tests shard dont L5 clôture signal et rôle brigade ; BP-AFF-10 bus/delete hors renderer, plan Kilo. L5 veto refus, sans clôture signal.
+- Pilote registre réel : métriques lignes, niveaux, gates, signaux, âge max.
+- Aucune écriture registre, aucun renommage, aucun delete, aucun secret.

@@ -1,0 +1,146 @@
+---
+type: design
+version: "0.1.0"
+status: proposed
+date: "2026-12-19"
+design_id: "U-D-BLUEPRINT-META-ENGINEERING-AFFICHAGE-CYCLE"
+intent_hash: "sha256:1ff222364922ea8ad5644d4224782fd5ceaaeb196570ac1e51d628545de675b3"
+intent_hash_note: "SHA-256 réel inspirations-hierarchie-brigade-2026-12-19.md, cap Geri 03:10 CET, recalculé 2026-12-19, pas symbolique."
+layer: L2-PLATFORM
+source: destination PR unified-design/designs/blueprint-meta-engineering-affichage-cycle.yaml, source shard ENV7 affichage-cycle/
+provenance: "Proposition Muse ENV7, producteur séparé du checkeur. Non canonique, non figé, ENV2 vérifie, Geri arbitre canon."
+---
+
+# Blueprint — Meta-engineering affichage cycle shards (proposed)
+
+## Objet
+Afficher le cycle shards sans mentir : arbre, badges, activité, gate.
+Méta L2 PLATFORM, parent L1 Main registre, cap L0 Geri, fixes L3,
+missions L4, archive L5, tickets L6. Affichage = projection dérivée du
+registre, jamais SOT concurrente, jamais oracle vivant : snapshot daté
+hashé, âge affiché, écart interface/runtime consigné.
+
+## Un canal, un sens
+- Chiffre en tête du nom = niveau 0-6 seulement.
+- Feu = importance seulement, disposition Geri 2026-12-19 03:08 :
+  2🔥🔥 shards fixes L2 nom se terminant fixe, Gouvernance Hiérarchie Bot relance observés, 3🔥 Blueprints et Kilo A/B,
+  4🔥 missions veto, 3/4/5 sans feu sinon.
+- Nom après préfixe = mission seulement.
+- Famille A-H = registre seulement, jamais dans le nom.
+- État, score, veto, parent, cycle, slot = registre seulement.
+- Activité = colonne interface Geri, vérité visible HITL ; runtime
+  agent/dernière activité/artefact/journal = observation datée séparée.
+- Jamais tout dans le préfixe ; préfixe fourre-tout = anti-concept.
+
+## Deux projections, même registre
+- Colonne interface épinglés puis récence = flux, chaleur récente, pas arbre.
+- Arbre indenté niveau parent affiché, repli interface futur non prouvé, tri niveau/famille/récence = registre
+  ou espace dérivé.
+- Même source, hash snapshot commun ; divergence projection/registre =
+  écart nommé, régénération, jamais correction silencieuse du registre
+  depuis la projection.
+- Aucun préfixe ne crée l'arbre : parent déclaré au registre, cycle et
+  parent absent rejetés.
+
+## Entités, jamais confondues
+- Shard = unité responsabilité durable, manifeste et clôture.
+- Agent = exécutant éphémère observé, subagent = ticket L6 borné.
+- Citizen = identité routable déclarée, skill = capacité, bot = signature.
+- Brigade esprit : chef Main L1, rôles bornés, vagues, check indépendant
+  producteur ≠ checkeur ; essaim sauvage sans chef = anti-concept.
+
+## Cycle affiché
+Observer activité réelle datée → décider formule 44 vetos → relancer
+auto/pilote → exécuter → check preuves → clore prouvé → archiver L5
+réveillable → libérer slot → admettre file par score → observer.
+Slots ressources capacité variable mesurée, jamais infinie supposée :
+agents actifs, âge, stagnation 900 s, 429, file Kilo, navigateur.
+Archive L5 libère, réveil par pointeur, anti-loop stagnation, delete veto.
+
+## Badges
+- Badge niveau, feu, décision/état, âge observation, GATE si veto.
+- Gate veto unique regroupé en un bloc, jamais un clic par shard.
+- Déclaré actif sans agent observé ni activité datée = signal visible
+  déclaré≠actif, jamais badge actif plein.
+- Badge incohérent niveau/feu/famille = refus rendu, motif nommé.
+
+## Agent manager, même contrat deux runtimes
+- ENV7 Muse et GeriCode ENV2 : même contrat manifeste shard/agent,
+  runtimes différents, équivalence par contrat jamais par runtime.
+- ENV2 vérifie par plan Kilo et rapport hashé, Geri arbitre canon et veto.
+- Bus signal id+hash+pointeur+état+niveau+UTC+gate, jamais commande,
+  jamais secret, refus saut L6→L0 sans dossier.
+
+## Concept, anti-concept, détecteur, transition de sortie
+- Préfixe fourre-tout : famille/état/score dans le nom. Détecteur parse
+  préfixe + famille registre. Sortie renommage arbitré Geri, retour nom
+  avant conservé au registre.
+- Essaim sans chef : agents sans parent, vague ni check. Détecteur
+  parent/chef/rôle absents. Sortie rattachement L1/L3 ou arrêt ticket.
+- Déclaré actif : en_cours sans agent ni date. Détecteur âge agent,
+  journal, ratio preuves. Sortie relance formule ou correction registre.
+- Arbre SOT concurrent : projection éditée comme vérité. Détecteur hash
+  snapshot divergent. Sortie régénération depuis registre, écart consigné.
+- Badge mensonger : feu/niveau/activité faux. Détecteur recalcul registre
+  + capture interface Geri. Sortie correction badge ou registre arbitrée.
+- Archive-suppression : L5 sans clôture ou gate enterré. Détecteur veto
+  et preuve clôture. Sortie réveil L5, delete veto Geri.
+
+## Engineering counterpart déclaré
+- destination PR engineering/engines/engine-affichage-cycle/affichage_cycle.py, source shard engineering/affichage_cycle.py :
+  renderer arbre badges stdlib, entrée registre JSON, sortie texte
+  vertical faible largeur + JSON projection, exit 0/2 motifs.
+- destination PR engineering/contracts/affichage-cycle-contract.yaml, source shard engineering/affichage-cycle-contract.yaml : schéma
+  entrée/sortie, règles badge, tri, invariants testables.
+- Tests positifs/négatifs et pilote registre réel dans le shard,
+  vérification ENV2 par plan Kilo. Design sans engineering = écart.
+
+## Meta volet
+- Instanciation : inspiration hashée + blueprint proposed + engineering
+  testé + review rouge/verte + PR proposed, jamais main direct.
+- Version, supersedes design_id+version+motif prouvé, superseded lisible.
+- Promotion norme seulement ADR accepté et gate Geri ; publié ≠ figé ;
+  capture → proposition → vérifié ENV2 → committé ENV2 → publié ENV0 → figé.
+
+## Pointeurs déclarés, aucune copie
+- Inspirations : cible ENV7 gouvernance inspirations-hierarchie-brigade-2026-12-19.md ;
+  résolution fichier ; validation SHA-256 1ff22236… recalculé.
+- Charte 7 niveaux : cible ENV7 gouvernance charte-hierarchie-7-niveaux-v2 ;
+  résolution fichier ; validation SHA-256 f643b739… recalculé.
+- Blueprint cycle : cible unified-design designs/blueprint-meta-engineering-cycle-shards.yaml,
+  PR 159 proposed ouverte ; résolution git ENV0 ; validation rapport shard
+  ab049226… recalculé, état PR relu avant usage.
+- Blueprint hiérarchie : cible unified-design PR 158 mergée 7c330523 proposed ;
+  résolution git ENV0 ; validation main recalculé avant usage.
+- Formule 44 : cible ENV7 gouvernance formule-decision-automatique-shards ;
+  résolution fichier ; validation SHA-256 e95de241…, option B adoptée Geri.
+- Registre : cible ENV7 hiérarchie etat/registre-hierarchique.json ;
+  résolution fichier snapshot ; validation hash_registre interne et
+  SHA-256 fichier recalculés au pilote, âge snapshot affiché.
+- GeriCode agent manager ENV2 : cible ENV2 ; résolution plan Kilo puis
+  rapport outbox hashé ; validation ENV2 seulement, rien affirmé avant.
+
+## Invariants
+- BP-AFF-01 : famille dans le nom ou chiffre ≠ niveau = refus.
+- BP-AFF-02 : feu incohérent disposition 03:08 = refus.
+- BP-AFF-03 : déclaré actif sans agent/date affiché actif plein = refus signal.
+- BP-AFF-04 : projection présentée SOT ou sans hash snapshot = refus.
+- BP-AFF-05 : parent absent, cycle, parent pas au-dessus = refus.
+- BP-AFF-06 : gates veto dispersés en clics par shard = refus, bloc unique.
+- BP-AFF-07 : tri alphabétique présenté arbre ou récence = refus.
+- BP-AFF-08 : agent sans chef/parent/rôle, essaim = écart nommé.
+- BP-AFF-09 : archive L5 avec veto/gate = refus ; sans clôture prouvée au registre = signal archive à statuer.
+- BP-AFF-10 : commande/secret bus, delete sans gate Geri = veto, hors renderer, vérifié plan Kilo et bus, non testé ici.
+
+## Écarts connus
+- Colonne interface réelle et tri arbre produit : demande produit pendante,
+  capture Geri vérité HITL, non prouvée par le renderer texte.
+- Activité par shard : observe_utc snapshot commun, dernière activité
+  individuelle absente du registre pilote, âge = âge observation nommé.
+- PR 159 cycle et PR 160 vagues ouvertes à l'arbitrage Geri, non touchées.
+- Corrélation GeriCode ENV2 : plan Kilo proposé, rapport absent.
+
+## Test négatif
+Injecter feu L3 ordinaire, famille dans nom, chiffre faux, parent cycle,
+déclaré actif sans date, projection sans hash : refus ou signal nommé,
+jamais rendu silencieux.
