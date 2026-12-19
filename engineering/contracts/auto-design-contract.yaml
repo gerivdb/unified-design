@@ -1,0 +1,28 @@
+# Engineering counterpart vague 2 — auto-design (proposed)
+status: proposed
+canonique: false
+vague: D2
+design: auto-design
+pointeur_design:
+  cible: gerivdb/unified-design@7c330523888071f55722cad819a4122537fe4975:designs/auto-design/design.yaml
+  resolution: contents API ref main post-merge 7c330523, lecture 2026-12-19
+  validation: sha256:6b99365c284a555a2398795db6037d904b479d8dd9bec66ec58ee8c9aa7232a6
+  octets: 4232
+usage_mesure:
+  citations_corpus_declare: 20
+  corpus: ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml (113 fichiers, main 7c330523)
+  fichiers_citants_top5: [ADR/ADR-AUTO-DESIGN-ARGUS-CTULU-JEVX-20260929.md, ADR/ADR-2026-09-29-auto-design-aufhebung.md, ADR/ADR-CRM-TECH-DEBT-20260929.md, TASKS/TASK-AUTO-DESIGN-ECOSYSTEM-INTEGRATION-20260929.md, TASKS/TASK-AUTO-DESIGN-JEVX-PROJECTION-TEMPLATES-20260929.md]
+  counterpart_avant: absent aux chemins engineering/ de l'arbre post-merge
+interface: "analyzer/generator/industrializer/verifier/reporter, cycle_runner, bridge_executor"
+invariants:
+  - id: INV-AUTO-DESIGN-01
+    regle: "jamais: industrialisation sans verifier ni implementation_contract"
+    test: negatif
+  - id: INV-AUTO-DESIGN-02
+    regle: "pointeur design hashé et statut proposed explicites, aucune canonisation"
+    test: positif
+anti_concept: "auto-commit aveugle: génération sans vérification"
+detecteur: "repo industrialisé sans étape verifier réussie"
+transition_retour: "retrait du counterpart par PR revert, design inchangé, aucun delete"
+delete_gate: gate_geri_irreversible
+promotion: "norme seulement ADR + gate Geri, verification ENV2 requise"
