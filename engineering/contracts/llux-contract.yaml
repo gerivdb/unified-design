@@ -1,0 +1,28 @@
+# Engineering counterpart vague 2 — llux (proposed)
+status: proposed
+canonique: false
+vague: D2
+design: llux
+pointeur_design:
+  cible: gerivdb/unified-design@7c330523888071f55722cad819a4122537fe4975:designs/llux/design.yaml
+  resolution: contents API ref main post-merge 7c330523, lecture 2026-12-19
+  validation: sha256:eab0ea41716cffcc7df2d5252cdb2087b7b9760e16485e5949ef9799e805acca
+  octets: 9236
+usage_mesure:
+  citations_corpus_declare: 11
+  corpus: ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml (113 fichiers, main 7c330523)
+  fichiers_citants_top5: [ADR/ADR-2026-08-29-001-CAUSAL-RESOLUTION-METHODOLOGY.md, ADR/ADR-2026-08-29-004-CAUSAL-DEV-LOOP.md, ADR/ADR-2026-08-29-003-UB-ELIMINATION-GUIDELINES.md, ADR/ADR-2026-08-29-005-KERNEL-VERSIONING-POLICY.md, ADR/ADR-2026-08-29-002-DOMAIN-FIRST-KERNEL-CONTRACTS.md]
+  counterpart_avant: absent aux chemins engineering/ de l'arbre post-merge
+interface: "inférence ternaire Zig/GGML/Base243, décodage contraint, kernels SSE4.2"
+invariants:
+  - id: INV-LLUX-01
+    regle: "jamais: kernel invoqué sur données hors domaine, UB silencieux"
+    test: negatif
+  - id: INV-LLUX-02
+    regle: "pointeur design hashé et statut proposed explicites, aucune canonisation"
+    test: positif
+anti_concept: "inférence silencieusement fausse: hang ou sortie invalide sans trace"
+detecteur: "kernel ternary sur données general_f32 sans type-guard"
+transition_retour: "retrait du counterpart par PR revert, design inchangé, aucun delete"
+delete_gate: gate_geri_irreversible
+promotion: "norme seulement ADR + gate Geri, verification ENV2 requise"
