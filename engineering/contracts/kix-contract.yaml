@@ -1,0 +1,28 @@
+# Engineering counterpart vague 2 — kix (proposed)
+status: proposed
+canonique: false
+vague: D2
+design: kix
+pointeur_design:
+  cible: gerivdb/unified-design@7c330523888071f55722cad819a4122537fe4975:designs/kix/design.yaml
+  resolution: contents API ref main post-merge 7c330523, lecture 2026-12-19
+  validation: sha256:c6772b3ef3b11cb32297b611eb7d07b397ca59600728354e5f35f56ad32414a1
+  octets: 11224
+usage_mesure:
+  citations_corpus_declare: 25
+  corpus: ADR/ engineering/ catalog/ TASKS/ README designs/blueprint-*.yaml designs/design-blueprint-*.yaml (113 fichiers, main 7c330523)
+  fichiers_citants_top5: [ADR/ADR-031-rlm-tlm-integration.md, ADR/ADR-042-process-lifecycle-nt-job-kix-trix.md, ADR/ADR-ENTITY-STARTUP-LIFECYCLE.md, ADR/ADR-INDEX.md]
+  counterpart_avant: absent aux chemins engineering/ de l'arbre post-merge
+interface: "cycle de vie discover/boot/run/verify/shutdown, RBAC admin/operator/viewer"
+invariants:
+  - id: INV-KIX-01
+    regle: "jamais: processus lancé hors RBAC ou sans verify après boot"
+    test: negatif
+  - id: INV-KIX-02
+    regle: "pointeur design hashé et statut proposed explicites, aucune canonisation"
+    test: positif
+anti_concept: "orchestrateur aveugle: PID gérés sans état vérifié"
+detecteur: "boot sans verify ou rôle viewer avec permission d'écriture"
+transition_retour: "retrait du counterpart par PR revert, design inchangé, aucun delete"
+delete_gate: gate_geri_irreversible
+promotion: "norme seulement ADR + gate Geri, verification ENV2 requise"
