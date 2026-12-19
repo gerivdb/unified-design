@@ -1,0 +1,151 @@
+---
+type: design
+version: "0.1.0"
+status: proposed
+date: "2026-12-19"
+design_id: "U-D-BLUEPRINT-META-ENGINEERING-CYCLE-SHARDS"
+intent_hash: "sha256:be5fc1daba40ac4fd60bb337023b60f301d1361559bef21f598f1ee0a73ef3ec"
+intent_hash_note: "SHA-256 réel de la charte meta-engineering-cycle-shards-2026-12-19.md, cap Geri 02:44 CET, recalculé 2026-12-19, pas un identifiant symbolique."
+layer: L2-PLATFORM
+source: unified-design/designs/blueprint-meta-engineering-cycle-shards.yaml
+provenance: "Proposition Muse ENV7, producteur séparé du checkeur. Non canonique, non figé, vérification ENV2 requise, Geri arbitre canon."
+---
+
+# Blueprint — Meta-engineering cycle shards (proposed)
+
+## Objet
+Surveillance et relance des shards comme mécanisme meta-engineering : les shards
+s'arrêtent, les ressources globales sont finies et mesurées, le cycle observe,
+décide, relance, exécute, checke, clôt, archive L5, libère le slot et admet la
+file. Méta niveau L2 PLATFORM, parent L1 INFRA Main registre/bus, cap L0 Geri,
+domaines L3 CITIZENS, missions L4 TOOLS, archive L5, tickets L6 WORK. Niveau
+conversation corrélé par identifiant à la strate repo, jamais confondu.
+
+## Boucle, chaque étape avec retour
+1. Observer activité réelle datée : agent actif, dernière activité, artefact,
+   journal hashé. Déclaré ≠ actif ≠ progresse ≠ prouvé ; sans observation
+   datée, dire non vérifié. Point bleu = repère humain, jamais preuve d'état.
+2. Décider formule 44 : vetos irréversibles gate Geri sans compensation,
+   36-44 check vert exécution rapport après, 28-35 pilote borné réversible,
+   <28 dossier Geri, anti-concept sans détecteur ou transition sans retour
+   plafond 27. JEVX en ombre calibration, jamais décideur seul non prouvé.
+3. Relancer auto ou pilote selon score, dans la capacité observée.
+4. Exécuter ENV7 subagents bornés, manifeste et critère de clôture.
+5. Check indépendant preuves recalculées, producteur ≠ checkeur.
+6. Clore prouvé seulement : PROUVÉ > ATTESTÉ > DÉCRIT, seul PROUVÉ clôt.
+7. Archiver L5 réveillable par pointeur, jamais suppression, jamais gate
+   pendant archivé.
+8. Libérer le slot, admettre la file d'attente par score décroissant.
+9. Observer à nouveau ; boucle rompue = anti-concept détecté, pas silence.
+
+## Ressources globales mesurées, jamais supposées infinies
+- Capacité totale variable selon heures et pointe, mesurée à chaque snapshot :
+  agents actifs observés, âge et stagnation seuil 900 s, rate-limit 429,
+  file Kilo A/B, navigateur, CPU/mémoire ENV7, fluidité Kilo ENV2.
+- WIP borné par capacité observée ; surcapacité nommée, aucune admission.
+- 429 observé : admissions suspendues, arrêt, rapport partiel, pas de retry
+  en boucle ni contournement par autre canal.
+- Priorité existants relance/réveil avant file, puis score 44 décroissant dans chaque classe, veto jamais compensé, gates veto regroupés
+  en un dossier, jamais un clic par shard.
+
+## États et transitions aller/retour
+- file_attente → admis (score ≥36, ou 28-35 pilote, slot libre) ; retour
+  admis → file_attente si capacité perdue ou 429.
+- admis → en_cours_observé (agent actif + activité datée) ; retour si agent
+  disparu : déclaré sans agent = relance ou correction registre, jamais
+  en_cours.
+- en_cours_observé → stagnant (âge >900 s sans progrès observé) ; retour
+  stagnant → en_cours_observé sur activité datée nouvelle, ou relance check.
+- tout état → gate_geri si veto ; retour seulement arbitrage Geri explicite.
+- en_cours_observé → clos_prouvé (preuve recalculée, check vert) ; refus si
+  clôture seulement déclarée.
+- clos_prouvé → archivé_l5 (non fixe, aucun gate pendant) ; retour
+  archivé_l5 → réveillé → admis/en_cours_observé par pointeur, score et slot.
+- réveillé → archivé_l5 si re-clôture prouvée ; shard fixe clos reste fixe,
+  pas d'archive automatique.
+
+## Concept, anti-concept, détecteur, transition de sortie
+- Concept : cycle shard surveillé, slot réel, file par score, archive L5.
+- Feignant planqué : tâche déclarée en cours sans agent ni activité.
+  Détecteur âge + agent_active + dernière activité datée. Sortie relance
+  score ≥36, pilote 28-35, dossier Geri <28. Planifier sans premier run
+  immédiat ni gate nommé = feignant planqué, détecteur échec.
+- Loop rompu : snapshot sans décision, décision sans exécution, exécution
+  sans check, check sans clôture ni relance. Détecteur journal hashé chaîné
+  et âge de chaque étape. Sortie relance de l'étape rompue, nommée.
+- Slot fantôme : agent déclaré sur état terminal ou activité >900 s, slot
+  compté sans travail réel. Détecteur état + last_activity_age. Sortie
+  libération comptable après check, jamais kill silencieux.
+- Archive-suppression : archive L5 traitée comme delete ou gate enterré.
+  Détecteur clôture prouvée + veto nul + pointeur réveil. Sortie réveil L5 ;
+  delete reste veto Geri.
+
+## Bus et registre
+- Bus signal seulement : id + hash + pointeur + état + niveau + UTC + gate,
+  jamais commande, jamais secret, refus saut L6→L0 sans dossier.
+- Registre hiérarchie source unique d'état, Main écrivain L1, gouvernance
+  check L2, snapshot daté hashé, âge du plus vieux gate et de la file.
+- Journal décisions hashé chaîné : chaque décision score, veto, preuve,
+  prev_hash, hash recalculable.
+
+## Engineering counterpart déclaré
+- engineering/engines/engine-cycle-shards/shard_cycle.py : décision
+  déterministe stdlib, base outil gouvernance sha256 5474104f étendue,
+  tests positifs/négatifs, journal optionnel chaîné, exit 0/2.
+- engineering/contracts/cycle-shards-contract.yaml : schéma états,
+  transitions, capacité, invariants testables.
+- Design sans engineering ou inverse = écart nommé, clôture bloquée.
+
+## Meta volet, instanciation et évolution
+- Instanciation : charte hashée + blueprint proposed + engineering testé +
+  review indépendante rouge/verte + PR proposed, jamais main direct.
+- Version sémantique, supersedes déclaré design_id + version + motif prouvé,
+  superseded lisible archivé L5, jamais supprimé en silence.
+- Promotion en norme seulement ADR accepté et gate Geri ; publié ≠ figé ;
+  capture → proposition → vérifié ENV2 → committé ENV2 → publié ENV0 → figé.
+- Retrait normal supersedes + archive ; delete veto irréversible Geri.
+
+## Pointeurs déclarés, aucune copie
+- Charte cycle : cible ENV7 gouvernance meta-engineering-cycle-shards-2026-12-19.md ;
+  résolution fichier shard gouvernance ; validation SHA-256
+  be5fc1daba40ac4fd60bb337023b60f301d1361559bef21f598f1ee0a73ef3ec recalculé.
+- Outil base : cible ENV7 gouvernance bin/shard_cycle.py ; résolution fichier ;
+  validation SHA-256
+  5474104f5405a87b8812cabfa88c223261602cac650031d2581831653afeab24 recalculé.
+- Hiérarchie 7 niveaux : cible unified-design designs/blueprint-hierarchie-conversations-7-niveaux.yaml,
+  PR 158 mergée 7c330523 proposed ; résolution git ENV0 poussé ; validation
+  main recalculé avant usage, charte v2 SHA-256 f643b739… ENV7.
+- Formule 44 : cible ENV7 gouvernance formule-decision-automatique-shards-2026-12-19.md ;
+  résolution fichier ; validation SHA-256 e95de241… recalculé, option B adoptée Geri.
+- Concept meta-engineering : cible gerivdb/ONTOLOGY concepts/meta-engineering.md,
+  PR 197 mergée b661c21d proposed ; résolution git ENV0 ; validation hash
+  recalculé avant usage. Le concept définit, le gate reste veto Geri.
+- shard_manager ENV2 / GeriCode : cible ENV2 vérification par plan Kilo ;
+  résolution plan paste-ready puis rapport outbox hashé ; validation ENV2
+  seulement, aucune corrélation affirmée avant rapport Kilo.
+
+## Invariants
+- BP-CYC-01 : déclaré sans agent observé présenté en_cours = refusé.
+- BP-CYC-02 : veto admis, archivé ou compensé par score = refusé.
+- BP-CYC-03 : archive L5 sans clôture prouvée ou avec gate pendant = refusée.
+- BP-CYC-04 : admission au-delà capacité observée ou sous 429 = refusée.
+- BP-CYC-05 : score <28 admis ou relancé en auto = refusé, dossier Geri.
+- BP-CYC-06 : slot fantôme non détecté = écart, capacité fausse nommée.
+- BP-CYC-07 : transition sans retour, anti-concept sans détecteur = plafond 27.
+- BP-CYC-08 : commande ou secret sur bus, saut L6→L0 sans dossier = refusés.
+- BP-CYC-09 : producteur = checkeur, preuve DÉCRIT en clôture = refusés.
+- BP-CYC-10 : delete ou archive-suppression sans gate Geri = veto refusé.
+
+## Écarts connus à la proposition
+- Observation automatique 30 min et intégration snapshot : roadmap charte,
+  non prouvées ici ; premier run immédiat déclaré par la charte, non
+  re-vérifié dans ce blueprint.
+- Registre source unique et écrivain Main : exécution par Main non prouvée ici.
+- Corrélation shard_manager ENV2/GeriCode : plan Kilo proposé, rapport absent.
+- Capacité réelle ENV7/ENV2 variable : aucun chiffre figé dans le blueprint,
+  mesure à chaque snapshot exigée.
+
+## Test négatif
+Injecter veto en file score 44, archive sans preuve, admission sous 429,
+score 20 admis, slot fantôme, déclaré sans agent en en_cours, réveil sans
+slot : chaque cas rejeté ou routé gate/file avec motif, jamais admis en silence.
