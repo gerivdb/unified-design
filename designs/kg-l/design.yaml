@@ -11,24 +11,28 @@ implementation_contract:
       must_contain:
         - "domain_links"
 name: kg-l
-version: "10.0"
+version: "11.0.0"
 status: active
 profile: CRITICAL
 layer: L4-TOOLS
-intent_hash: 0xKG_L_ENGINE_DESIGN_20260829
+intent_hash: 0xKG_L_PROOFHASH_UPDATE_20261222
 inherits:
   - fractal-engineering-strata
   - meta-coherence
+  - proof-hash-chain
 description: >
   KG-L (Knowledge Graph — Logical) — moteur d'engine avec arêtes causales
   formelles (causes, confounds, prevents). Orchestrateur du cycle de 100
   mutations / 17 étapes (G35 V10). Couche N2 (logique), N3/N4 (cognitive).
   Gère entropy, ethics, memory, rollback, serendipity, anti-fragilité.
+  Intègre la chaîne de hachage récursive proofHash sur nœuds et arêtes
+  (SIDEKEEP-X-2) pour preuve matérielle d'intégrité.
 consumers:
   - LLUX
   - RLM-243
   - TALEX
   - CANDIDATOR
+  - NODEX
 capabilities:
   - name: cycle-engine
     description: 100-mutation cycle with 17-step orchestration (G35 V10)
@@ -63,6 +67,13 @@ capabilities:
         - prevents
         - implies
         - requires
+  - name: proof-hash-chain
+    description: Chaîne de hachage récursive proofHash sur nœuds et arêtes (SIDEKEEP-X-2)
+    parameters:
+      algorithm: "FNV-1a double hash 64-bit"
+      hash_length: 12
+      genesis_hash: "GENESIS"
+      verification: [detect_broken_chain, recompute_from_roots, report_broken_refs]
   - name: entropy-calculator
     description: Technical entropy metrics (H, TM, F_grav, nabla_H)
     parameters:
@@ -128,6 +139,12 @@ components:
 - type: axles
   repo: gerivdb/KG-L
   path: KG-L/kilocode/axes/
+- type: proofhash-module
+  repo: gerivdb/KG-L
+  path: KG-L/src/proofhash.py
+- type: kg-l-runtime
+  repo: gerivdb/KG-L
+  path: KG-L/src/runtime/kg_l.py
 bridges:
   - target: repo:LLUX
     role: consumer
@@ -147,6 +164,12 @@ bridges:
   - target: repo:KG-CAUSAL
     role: consumer
     protocol: wazaa-channel
+  - target: repo:ENV2-CAUSAL-DB
+    role: bidirectional
+    protocol: python-import
+  - target: repo:NODEX
+    role: bidirectional
+    protocol: wazaa-channel
 dependencies:
   - repo: gerivdb/LLUX
   - repo: gerivdb/RLM-243
@@ -156,6 +179,8 @@ dependencies:
   - repo: gerivdb/NEXUS
   - repo: gerivdb/GOVERNANCE-HUB
   - repo: gerivdb/KG-CAUSAL
+  - repo: gerivdb/ENV2-CAUSAL-DB
+  - repo: gerivdb/NODEX
 constraints:
   - cpu_only: true
   - memory_24gb: true

@@ -26,6 +26,7 @@ capabilities:
         - observation
         - cause
         - effet
+        - IDE
       edge_kinds:
         - causes
         - prevents

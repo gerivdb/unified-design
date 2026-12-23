@@ -169,6 +169,17 @@ runner_types:
       - ternary_release
     stratum: L4-TOOLS
 
+  NODEX:
+    description: "Nature des noeuds - Classification de graphe causal"
+    category: classification
+    examples:
+      - NODEX
+    capabilities:
+      - node_type_classification
+      - ontology_alignment
+      - graph_context_analysis
+    stratum: L4-TOOLS
+
 # Mapping strate -> runners
 stratum_runners:
   L0_CANONICAL:
@@ -231,6 +242,7 @@ stratum_runners:
     - TEST-REPO
     - VDB
     - WAZAA
+    - NODEX
   L5-ARCHIVE:
     - "Projets geles, historique, documentation"
 
@@ -265,3 +277,7 @@ capabilities_by_type:
     - routing
     - fallback
     - circuit_breaker
+  NODEX:
+    - node_type_classification
+    - ontology_alignment
+    - graph_context_analysis
