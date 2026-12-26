@@ -1,0 +1,80 @@
+{
+  "contract_id": "entity-startup",
+  "version": "1.0.0",
+  "layer": "L0-CANON",
+  "intent_hash": 0xENTITY_STARTUP_STANDARD_20261226,
+  "date": "2026-12-26",
+  "status": "active",
+  "ontological_term": "Lifecycle.Start",
+  "entity_type": "RUNTIME",
+  "applies_to": [
+    "gerivdb/bun-runtime",
+    "gerivdb/node-runtime",
+    "gerivdb/kilo-runtime-vsix",
+    "gerivdb/kilo-runtime-governor"
+  ],
+  "entity_template": {
+    "name": "{{ENTITY_NAME}}",
+    "layer": "N+4",
+    "repo": "{{REPO}}",
+    "local_path": "{{LOCAL_PATH}}",
+    "entity_type": "RUNTIME",
+    "profil": "RUNTIME",
+    "port": null,
+    "lock_file": "C:\\DevTools\\.kilo\\locks\\{{ENTITY_NAME}}.lock",
+    "strate": "L4-TOOLS",
+    "stratum": "L4-TOOLS",
+    "do_not_create": false
+  },
+  "triad": {
+    "manager": {
+      "declared": true,
+      "path": "D:\\DO\\WEB\\TOOLS\\L0-CANON\\GOVERNANCE-HUB\\manager_{{ENTITY_NAME}}.yaml",
+      "role": "Pilote de l'entite, responsable du cycle de vie"
+    },
+    "citizen": {
+      "declared": true,
+      "vex_file": "D:\\DO\\WEB\\TOOLS\\L3-CITIZENS\\VEX\\vex.yaml",
+      "dax_table": "citizens",
+      "auto_start": false,
+      "restart_policy": "on-failure",
+      "max_restarts": 3,
+      "lock_file": "C:\\DevTools\\.kilo\\locks\\{{ENTITY_NAME}}.lock",
+      "log_file": "C:\\DevTools\\logs\\{{ENTITY_NAME}}.log",
+      "preflight_scanner": "crossref_check"
+    },
+    "design_engineering": {
+      "declared": true,
+      "design_path": "D:\\DO\\WEB\\TOOLS\\L0-CANON\\unified-design\\designs\\{{ENTITY_NAME}}.md",
+      "contract_path": "D:\\DO\\WEB\\TOOLS\\L0-CANON\\unified-design\\contracts\\{{ENTITY_NAME}}-contract.yaml"
+    }
+  },
+  "healthcheck": {
+    "required": true,
+    "type": "process",
+    "command": "python C:\\DevTools\\scripts\\kilo_runtime_governor.py --mode status {{ENTITY_NAME}}",
+    "timeout_sec": 3,
+    "expected_exit_code": 0,
+    "boot_verified": true
+  },
+  "activation": {
+    "gate": "entity-startup-validator/validate.py",
+    "condition": "manager_declared AND citizen_declared AND design_linked AND healthcheck_ok",
+    "status_transition": "pending -> active"
+  },
+  "proof": {
+    "dax_table": "proofs",
+    "dax_db": "D:\\DO\\WEB\\TOOLS\\L1-INFRA\\DAX\\data\\skills_database.db",
+    "wal_table": "wal_entries",
+    "required_fields": [
+      "targetId",
+      "sha256",
+      "timestamp_utc",
+      "skill",
+      "citizen",
+      "url_fragment"
+    ],
+    "recording_mode": "synchronous_blocking",
+    "invariants": ["I-1", "I-2", "I-3", "I-4", "I-5", "I-6", "I-7", "I-8"]
+  }
+}
