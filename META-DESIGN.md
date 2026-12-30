@@ -1,6 +1,6 @@
-# META-DESIGN.md - Meta-Design Atlas v2.1.0
+# META-DESIGN.md - Meta-Design Atlas v2.2.0
 
-> **Version** : 2.1.0 | **Date** : 2026-07-15 | **Statut** : ACTIF
+> **Version** : 2.2.0 | **Date** : 2026-12-22 | **Statut** : ACTIF
 
 ---
 
@@ -358,6 +358,22 @@ Voir design `designs/brgs-forbidden-path-bypass.yaml` (IntentHash
 | design-ops-loop | 1.0.0 | Boucle THINK/DO/CHECK opérationnelle : perception besoins → exécution → validation réel |
 | artifact-layers-design | 1.0.0 | 7 layers standardisés repo : src/, config/, tools/, scripts/, tests/, docs/, markdown/ |
 | session-boot-design | 1.0.0 | Checks BOOT/CLOSEOUT session : TALEX, WAZAA, 5sexter, auto-commit, push |
+| env2-ui-kit | 1.0.0 | Framework UI léger ENV2 (HTML/CSS/JS vanille, zéro dépendance, matériel contraint) |
+| env2-causal-db | 1.0.0 | Stockage graphes causaux SQLite + proofHash + directives arêtes + QUANTX scoring |
+| env2-llm-light | 1.0.0 | Moteur inférence LLM CPU ENV2 (GGUF quantifiés, BitNet, stdlib uniquement) |
+| env2-build-tools | 1.0.0 | Chaîne de compilation ENV2 (pas AVX2, pas WSL2, pas Docker, PowerShell natif) |
+| quantx-scoring | 2.0.0 | Scoring QUANTX/QUIET-X (40/30/20/10, seuil mature 50/100, exclusion privée) |
+| webx-edge-directives | 1.0.0 | Directives causales sur arêtes CDP ENV2 (@inherit/@override/@inject/@check/@fallback) |
+| vex-citizen-blueprint | 2.0.0 | Contrat déclaratif Citizen VEX (io_contract, invariants, clawx_fields, wazaa_routes, llux_guard) |
+| dax-capsule-v2 | 1.0.0 | Capsule v2 DAX (sérialisation dense graphe causal, mémoire inter-sessions) |
+
+### Designs ENV2 (intégration SIDEKEEP-X-2)
+Les designs ci-dessus encadrent l'intégration des principes SIDEKEEP-X-2 (ENV3) dans l'environnement ENV2 :
+- **proofHash** : chaîne de hachage récursive SHA-256/FNV-1a pour preuve matérielle d'intégrité
+- **QUANTX scoring** : qualification des nœuds causaux (mature >= 50, immature < 50, private exclu)
+- **Directives causales** : typage des arêtes de graphe causal avec preuve matérielle pour @check
+- **CitizenBlueprintConfig** : contrat déclaratif Citizen VEX avec io_contract et invariants
+- **Capsule v2** : sérialisation dense de graphe causal pour mémoire inter-sessions
 
 ### Pipelines enregistrés
 
@@ -475,6 +491,46 @@ Voir design `designs/brgs-forbidden-path-bypass.yaml` (IntentHash
 | KG35_MIGRATION | Pattern | Migration documents inter-repos avec HITL gate et SOT update | L4 |
 | WAZAA_SOCIAL_BUS | Design | Bus 3 transports + reseau social des entites (realms kilo/act, presence, inbox) | L3-fct N4 |
 
+### Atoms ENV2 / SIDEKEEP-X-2 (nouveaux - intégration SIDEKEEP-X-2 dans ENV2)
+
+| Atom | Type | Description |
+|------|------|-------------|
+| proof-hash-chain | Atom | Chaîne de hachage récursive proofHash (FNV-1a double hash 64-bit) pour nœuds et arêtes causaux |
+| edge-directive | Atom | Directives causales sur arêtes (@inherit, @override, @inject, @check, @fallback) avec preuve @check |
+| citizen-blueprint | Atom | Contrat déclaratif Citizen VEX (io_contract, invariants, clawx_fields, wazaa_routes, llux_guard) |
+| capsule-v2 | Atom | Sérialisation dense graphe causal pour mémoire inter-sessions (format CAPSULE:SIDEKEEP-X/v2) |
+| quantx-scoring | Atom | Scoring QUANTX/QUIET-X (0-100, structure 40% / densité 30% / connectivité 20% / sources 10%, seuil 50/100) |
+| env2-hardware-constraints | Atom | Contraintes matérielles ENV2 (Xeon E5620, pas d'AVX2, pas de WSL2, pas de Docker, 24 Go DDR3 ECC) |
+| sidekeep-x-2-env2-integration | Atom | Intégration des principes SIDEKEEP-X-2 (ENV3) dans ENV2 : 4 nouveaux repos + 5 mises à jour |
+
+---
+
+## Procédures autopoïétiques P1-P9
+
+L'écosystème LLUX ENV2 définit 9 procédures autopoïétiques pour l'auto-amélioration du cycle M3 (INTENT `INTENT-20261230-AUTOPOIETIC-PROCEDURES`, commit `61cdad54` dans GOVERNANCE-HUB).
+
+| Procédure | Code | Rôle | Fichier cible LLUX |
+|-----------|------|------|-------------------|
+| Primitive-Registrar | P1 | Auto-enregistrement des primitives M3 dans le dispatch engine | `src/m3_primitives.zig` |
+| Synapse-Wiring Map | P2 | Câblage déclaratif des synapses M3 (atome → cible synapse) | `src/m3_meta_procedure_engine.zig` |
+| Powershell-Zig-Compat-Validator | P3 | Détection statique des incompatibilités PS7↔Zig (`Get-Date -UniversalTime`, `Invoke-WebRequest -TimeoutSeconds`) | `scripts/powershell-zig-compat-validator.ps1` |
+| Skill-Distiller | P4 | Auto-distillation des scripts utilitaires en skills réutilisables | `scripts/skill-distiller.ps1` |
+| Citizen-Auto-Enroller | P5 | Déclaration automatique des citoyens dans vex.yaml | `vex.yaml` |
+| Loopx-Auto-Tuner | P6 | Auto-ajustement dynamique du loop LOOPX selon les preuves de latence | `scripts/loopx_llux_inference.ps1` |
+| Proof-Chain-Builder | P7 | Chaînage causal des preuves matérielles (preuve N → preuve N-1) | `scripts/proof_material.ps1` |
+| Commit-Auto-Splitter | P8 | Respect automatique de la règle L4 (max 3 fichiers/commit) | `scripts/commit-auto-splitter.ps1` |
+| Pre-Commit-Invariant-Guard | P9 | Blocage pre-commit si invariant I-1..I-8 violé | `scripts/pre-commit-invariant-guard.ps1` |
+
+### Invariants couverts
+
+- **I-1** : Absence de cycle (KEEL) — vérifié par P9
+- **I-2** : Preuve matérielle SHA-256 + timestamp UTC — généré par P7
+- **I-3** : Fail hard sur dépendance manquante — détecté par P3
+- **I-5** : Intégrité homologique CUBE-A — vérifié par P9
+- **I-6** : BDCP : port local 127.0.0.1:47000 uniquement — vérifié par P9
+- **I-7** : Fluidité pre→routine→post — optimisé par P6
+- **I-8** : Ancrage regex `^` — détecté par P3
+
 ---
 
 ## References
@@ -491,6 +547,7 @@ Voir design `designs/brgs-forbidden-path-bypass.yaml` (IntentHash
 
 | Version | Date | Description |
 |---------|------|-------------|
+| 2.2.0 | 2026-12-22 | Intégration SIDEKEEP-X-2 dans ENV2 : 4 nouveaux repos (ENV2-UI-KIT, ENV2-CAUSAL-DB, ENV2-LLM-LIGHT, ENV2-BUILD-TOOLS), 5 mises à jour (QUANTX scoring, KG-L proofHash, WEBX edge directives, VEX CitizenBlueprintConfig, DAX capsule v2), 7 nouveaux atoms, 9 nouveaux designs, mise à jour ONTOLOGY_DECLARATION |
 | 2.1.0 | 2026-07-15 | Ajout CLI design validate, nouveaux atoms L1-INFRA |
 | 2.0.0 | 2026-07-15 | Migration vers unified-design repo |
 | 1.0.0 | 2026-06-29 | Version initiale |

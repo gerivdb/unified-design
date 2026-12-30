@@ -858,6 +858,15 @@ governance_atoms:
 - ecosystem-meta-coherence-gate
 - primitive-atomicity-contract
 - meta-design-self-healing
+- autopoietic-primitive-registrar
+- autopoietic-synapse-wiring
+- autopoietic-powershell-zig-validator
+- autopoietic-skill-distiller
+- autopoietic-citizen-enroller
+- autopoietic-loopx-tuner
+- autopoietic-proof-chain
+- autopoietic-commit-splitter
+- autopoietic-invariant-guard
 think_do_check:
   description: 'Architecture logique de gestion des repos : Think (veille/conception),
     Do (exécution), Check (conformité)'

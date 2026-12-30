@@ -1,8 +1,8 @@
 name: llux
-version: 1.0.0
+version: 1.1.0
 status: active
-layer: L0
-description: Design artifact for llux.
+layer: L3-CITIZENS
+description: Moteur d'inférence LLM natif ENV2 — procédures autopoïétiques P1-P9 (auto-enregistrement primitives M3, câblage synapses, validation PS7↔Zig, distillation skills, enregistrement citizen VEX, auto-tuning loop LOOPX, chaînage preuves, split commits, guard invariants).
 constraints:
 - cpu_only: true
 - memory_24gb: true
@@ -11,5 +11,37 @@ constraints:
 - latency_p99_ms: 1000
 - memory_mb: 8192
 - error_rate: 0.1
-intent_hash: 0xPRD_MOC_MDU_GAPS_20260816
+intent_hash: 0xAUTOPOIETIC_PROCEDURES_LLUX_ENV2_20261230
 adr: ADR-015-unified-design-v2
+autopoietic_procedures:
+  p1_primitive_registrar: true
+  p2_synapse_wiring_map: true
+  p3_powershell_zig_compat_validator: true
+  p4_skill_distiller: true
+  p5_citizen_auto_enroller: true
+  p6_loopx_auto_tuner: true
+  p7_proof_chain_builder: true
+  p8_commit_auto_splitter: true
+  p9_pre_commit_invariant_guard: true
+depends_on:
+  - repo: gerivdb/unified-design
+    role: meta_design_reference
+  - repo: gerivdb/GOVERNANCE-HUB
+    role: governance_sot
+  - repo: gerivdb/ONTOLOGY
+    role: semantic_layer
+  - repo: gerivdb/TOPOS
+    role: topology_sot
+bridges:
+  - target: repo:gerivdb/unified-design
+    protocol: design_yaml
+    contract: designs/llux.yaml
+  - target: repo:gerivdb/GOVERNANCE-HUB
+    protocol: known_repositories
+    contract: known_repositories.yaml
+  - target: repo:gerivdb/ONTOLOGY
+    protocol: ontology_yaml
+    contract: ONTOLOGY.yaml
+  - target: repo:gerivdb/TOPOS
+    protocol: topology_yaml
+    contract: topology.yaml
