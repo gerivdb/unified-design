@@ -1,0 +1,498 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/causal/schema-registre-hierarchie-7-niveaux.json",
+  "title": "Registre, bus et ticket — hiérarchie conversations 7 niveaux (proposed)",
+  "status": "proposed",
+  "$defs": {
+    "niveau": {
+      "type": "string",
+      "enum": [
+        "L0",
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6"
+      ]
+    },
+    "type_signal": {
+      "type": "string",
+      "enum": [
+        "shard.etat",
+        "gate.veto",
+        "ticket.preuve",
+        "registre.snapshot",
+        "archive.reveil",
+        "decision.journal"
+      ]
+    },
+    "pointeur": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "resolution",
+        "validation"
+      ],
+      "properties": {
+        "target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ligne_registre": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chat_id",
+        "nom",
+        "niveau",
+        "parent",
+        "etat_reel",
+        "decision",
+        "score_44",
+        "veto",
+        "critere_cloture",
+        "pointeur",
+        "hash"
+      ],
+      "properties": {
+        "chat_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "niveau": {
+          "$ref": "#/$defs/niveau"
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strate_repo_correelee": {
+          "type": "string"
+        },
+        "etat_reel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "AUTO_EXECUTER",
+            "PILOTE_BORNE",
+            "DOSSIER_GERI",
+            "GATE_GERI",
+            "DORMANT",
+            "ARCHIVER",
+            "REVEILLER",
+            "CLOTURER",
+            "GATE_GERI_VETO",
+            "COORDINATION"
+          ]
+        },
+        "score_44": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 44
+        },
+        "veto": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "age_gate_depuis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prochaine_action": {
+          "type": "string"
+        },
+        "critere_cloture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anti_concept": {
+          "type": "string"
+        },
+        "detecteur": {
+          "type": "string"
+        },
+        "pointeur": {
+          "$ref": "#/$defs/pointeur"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "abonnements_signal": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/type_signal"
+          }
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "entrees": {
+          "type": "string"
+        },
+        "perimetre": {
+          "type": "string"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "rapport": {
+          "type": "string"
+        },
+        "runtime_status": {
+          "type": "string"
+        },
+        "score_note": {
+          "type": "string"
+        },
+        "sorties": {
+          "type": "string"
+        }
+      }
+    },
+    "enveloppe_bus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "horodatage_utc",
+        "de",
+        "vers",
+        "type_signal",
+        "pointeur",
+        "hash"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "horodatage_utc": {
+          "type": "string",
+          "minLength": 1
+        },
+        "de": {
+          "$ref": "#/$defs/niveau"
+        },
+        "vers": {
+          "$ref": "#/$defs/niveau"
+        },
+        "type_signal": {
+          "$ref": "#/$defs/type_signal"
+        },
+        "pointeur": {
+          "$ref": "#/$defs/pointeur"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "dossier_gate_geri": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create",
+            "read",
+            "update",
+            "delete",
+            "signal"
+          ]
+        },
+        "gate_geri": {
+          "type": "boolean"
+        },
+        "dossier_veto": {
+          "type": "string",
+          "description": "Alias explicite de dossier_gate_geri : dossier d'arbitrage Geri requis pour tout accès L0."
+        }
+      }
+    },
+    "etat_ticket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ticket_id",
+        "niveau",
+        "etat",
+        "retour"
+      ],
+      "properties": {
+        "ticket_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "niveau": {
+          "$ref": "#/$defs/niveau"
+        },
+        "etat": {
+          "type": "string",
+          "enum": [
+            "capture",
+            "proposed",
+            "actif",
+            "gate",
+            "clos_prouve",
+            "archive",
+            "rejete"
+          ]
+        },
+        "retour": {
+          "type": "string",
+          "minLength": 1
+        },
+        "anti_concept": {
+          "type": "string"
+        },
+        "detecteur": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create",
+            "read",
+            "update",
+            "delete",
+            "signal"
+          ]
+        },
+        "gate_geri": {
+          "type": "boolean"
+        },
+        "veto": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "preuve": {
+          "type": "string",
+          "enum": [
+            "PROUVE",
+            "ATTESTE",
+            "DECRIT"
+          ]
+        }
+      }
+    },
+    "registre": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shards"
+      ],
+      "properties": {
+        "genere_utc": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "shards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ligne_registre"
+          }
+        },
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "niveaux": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6"
+          ],
+          "properties": {
+            "L0": {
+              "type": "string"
+            },
+            "L1": {
+              "type": "string"
+            },
+            "L2": {
+              "type": "string"
+            },
+            "L3": {
+              "type": "string"
+            },
+            "L4": {
+              "type": "string"
+            },
+            "L5": {
+              "type": "string"
+            },
+            "L6": {
+              "type": "string"
+            }
+          }
+        },
+        "anti_concepts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6"
+          ],
+          "properties": {
+            "L0": {
+              "type": "string"
+            },
+            "L1": {
+              "type": "string"
+            },
+            "L2": {
+              "type": "string"
+            },
+            "L3": {
+              "type": "string"
+            },
+            "L4": {
+              "type": "string"
+            },
+            "L5": {
+              "type": "string"
+            },
+            "L6": {
+              "type": "string"
+            }
+          }
+        },
+        "detecteurs": {
+          "type": "string"
+        },
+        "transitions": {
+          "type": "string"
+        },
+        "doublons_attente_fusionnes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "attente",
+              "parent_unique",
+              "pointeurs",
+              "regle"
+            ],
+            "properties": {
+              "attente": {
+                "type": "string"
+              },
+              "parent_unique": {
+                "type": "string"
+              },
+              "pointeurs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "regle": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "perimes_absents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "inconnus_non_classes": {
+          "type": "array",
+          "description": "Vide au snapshot 2026-12-19 ; type des items non contraint faute d'exemple réel, à resserrer dès le premier item."
+        },
+        "hash_registre": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "trajet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "etapes"
+      ],
+      "properties": {
+        "etapes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/niveau"
+              },
+              {
+                "$ref": "#/$defs/etat_ticket"
+              }
+            ]
+          }
+        },
+        "dossier_gate_geri": {
+          "type": "string"
+        },
+        "dossier_veto": {
+          "type": "string",
+          "description": "Alias explicite de dossier_gate_geri : dossier d'arbitrage Geri requis pour tout accès L0."
+        }
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "$ref": "#/$defs/registre"
+    },
+    {
+      "$ref": "#/$defs/enveloppe_bus"
+    },
+    {
+      "$ref": "#/$defs/trajet"
+    }
+  ],
+  "description": "Proposed, non canonique. Schéma étendu honnête au registre réel 39 chats (snapshot 2026-12-19, lecture seule) : les 9 propriétés racine et les 9 propriétés par ligne présentes dans le registre réel et absentes de la première version sont déclarées ici ; additionalProperties false conservé partout. Validé contre le registre réel par tests/test_validateur.py (validateur structurel stdlib maison, aucune dépendance externe)."
+}

@@ -1,0 +1,88 @@
+---
+type: design
+version: "0.1.0"
+status: proposed
+date: "2026-12-19"
+design_id: "U-D-BLUEPRINT-HIERARCHIE-CONVERSATIONS-7-NIVEAUX"
+intent_hash: "sha256:a897adc513a2119ea5745ab4432ffde7eac088ffda4e2d716028c0ebfb6a42b3"
+intent_hash_note: "SHA-256 réel du fichier demande-structuree-blueprints-hierarchie-unified-design.md, pas un identifiant symbolique."
+layer: L2-PLATFORM
+source: unified-design/designs/blueprint-hierarchie-conversations-7-niveaux.yaml
+provenance: "Proposition Muse ENV7, producteur séparé du coordinateur et du checkeur, charte 7 niveaux v2 f643b739, formule option B adoptée Geri 2026-12-19 01:54 CET. Non canonique, non figé, vérification ENV2 requise."
+---
+
+# Blueprint — Hiérarchie conversations 7 niveaux (proposed)
+
+## Objet
+Modèle commun de placement, routage et clôture des conversations et shards sur sept niveaux L0-L6, transversal ENV7 Muse et ENV2 Kilo/GeriCode. Proposition, pas norme : aucune canonisation sans ADR et gate Geri.
+
+## Distinctions, un champ un sens
+- niveau conversation L0-L6 : position de gouvernance d'un shard, objet de ce blueprint.
+- strate repo (L0-CANON, L2-PLATFORM…) : position d'un dépôt, corrélée par identifiant, jamais confondue avec le niveau.
+- shard : unité de pensée et de périmètre, manifeste et critère de clôture obligatoires.
+- ticket L6 : unité d'exécution bornée rattachée à un shard propriétaire.
+- bus : canal de signaux et pointeurs, jamais commande, jamais secret.
+- registre : état lu et hashé des shards, snapshot daté, jamais oracle vivant.
+
+## Sept niveaux : concept, anti-concept, détecteur, transition de sortie
+- L0 CANON : concept = Geri : cap, veto, canonisation, figé ; anti-concept = cap flou ; détecteur = âge du gate et dossier sans décision nommée ; transition de sortie = décision arbitrée ou veto explicite, retour vers L1.
+- L1 INFRA : concept = Main : registre, bus signal, journal, rapport unique ; anti-concept = goulot ; détecteur = file d'attente et latence de routage mesurées au journal ; transition de sortie = signal routé ou rapport émis, retour vers l'émetteur.
+- L2 PLATFORM : concept = gouvernance de la hiérarchie, pont, formule de décision, monitoring ; anti-concept = règle sans outil ; détecteur = règle sans validateur ni test exécuté détectée à la review ; transition de sortie = règle outillée et testée, retour vers L1.
+- L3 CITIZENS : concept = shards fixes de domaine, identité déclarée routable ; anti-concept = fixe zombie ; détecteur = L3 sans ticket L6 pendant deux cycles ; transition de sortie = ticket L6 ouvert ou archive prouvée, retour vers L2.
+- L4 TOOLS : concept = missions, skills, plans, outils bornés déclarés ; anti-concept = mission sans clôture ; détecteur = mission sans critère de clôture au manifeste ; transition de sortie = clôture prouvée ou gate nommé, retour vers L3.
+- L5 ARCHIVE : concept = froids, rapports, snapshots, archive réveillable par pointeur ; anti-concept = archive gate enterré ; détecteur = L5 avec veto non nul détecté par validateur ; transition de sortie = réveil L5→L4 par pointeur ou veto remonté, retour vers L1.
+- L6 WORK : concept = tickets, subagents, Kilo, tests, preuves ; anti-concept = rapport sur-déclaré ; détecteur = checkeur : ratio preuves recalculées sur affirmations ; transition de sortie = preuve PROUVÉ ou écart nommé, remontée L6→L4→L3→L1.
+
+## Transitions, toutes avec retour déclaré
+- Descente : L0→L2 cap vers plateforme, L2→L3 règle vers shard fixe, L3→L4 shard vers mission, L4→L6 mission vers ticket ; chaque descente porte manifeste, périmètre, critère de clôture et route de retour.
+- Remontée : L6→L4 preuve vers mission, L4→L3 clôture vers shard, L3→L1 état vers registre, L1→L0 dossier unique si veto ou canonisation ; rapport unique, pas de feuilletage.
+- Latérale : bus signal entre voisins de même niveau ou niveaux adjacents, pointeur déclaré cible/résolution/validation, accusé de réception au journal L1.
+- Archive et réveil : L4→L5 clôture prouvée seulement, veto nul obligatoire ; L5→L4 réveil par pointeur hashé, jamais par copie silencieuse.
+- Interdite : tout accès L0 sans dossier gate Geri explicite (dossier_gate_geri, alias dossier_veto), contournements compris (L6→L5→L0, L1→L0) ; L0 seulement en origine ou avec dossier ; transition sans retour déclaré, étape objet sans champ retour comprise ; anti-concept sans détecteur.
+- Exception déclarée, trajet pilote charte v2 L0→L2→L3→L4→L6→L1→L5 : L6→L1 est la remontée directe du rapport unique vers Main (au lieu de L6→L4→L3→L1) et L1→L5 l'archive du rapport à clôture prouvée et veto nul (au lieu de L4→L5) ; exception bornée au rapport unique, retour vers L1 déclaré, elle ne crée aucun accès L0 et ne vaut pas transition générale.
+
+## Bus signal
+- Enveloppe : id, horodatage UTC, de, vers, type_signal, pointeur (cible, résolution, validation), hash.
+- Jamais commande : aucun champ commande/command, aucun ordre d'exécution transporté.
+- Jamais secret : aucun champ ni motif token, password, secret, credential ; refus par validateur, motif nommé.
+- Saut L6→L0 refusé sans dossier_gate_geri explicite ; le bus signale, le dossier arbitre.
+
+## Registre, champs d'une ligne
+chat_id ; nom ; niveau L0-L6 ; parent ; strate_repo_correelee (corrélée, jamais confondue) ;
+etat_reel lu, point bleu ignoré comme preuve ; decision ; score_44 ; veto (nul ou nommé) ;
+age_gate_depuis ; prochaine_action ; critere_cloture ; pointeur cible/résolution/validation ; hash de ligne.
+
+## Formule de décision automatique, option B adoptée Geri 2026-12-19 01:54 CET
+- Vetos irréversibles (destruction, suppression, push, merge, schéma, coût, publication, processus résident, exposition, shell libre, secret, identité ou profil privé, canonisation) : gate Geri, sans compensation par le score.
+- Score déterministe sur 44 critères pondérés, preuve citée par critère : 36-44 check vert, exécution puis rapport après, veto et révocation Geri conservés ; 28-35 pilote borné réversible ; sous 28 dossier Geri.
+- Anti-concept sans détecteur ou transition sans retour : plafond 27, dossier Geri.
+- Journal hashé des décisions ; gates veto regroupés, jamais un clic par shard.
+
+## Pointeurs déclarés, aucune copie
+- ONTOLOGY : cible gerivdb/ONTOLOGY ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD 3f113433f0c2c0b485f402d68e2e864edcc095c8, hash recalculé avant tout usage, vérification ENV2 requise.
+- GOVERNANCE-HUB : cible gerivdb/GOVERNANCE-HUB ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD f2ba2247f119f53ced14a107b3c0729028998621, hash recalculé avant tout usage, vérification ENV2 requise.
+- CITIZENS : cible gerivdb/CITIZENS ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD a8e4b7d7af9b49a4f298a238b00bf70a41d7f1d9, hash recalculé avant tout usage, vérification ENV2 requise.
+- DAX : cible gerivdb/DAX ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD 38845c024bb7bcc877b8563b0405928d724aa97b, hash recalculé avant tout usage, vérification ENV2 requise.
+- SKILLS : cible gerivdb/SKILLS ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD b598ad6bbe38dfe46596c3f6a6e67e03574096a6, hash recalculé avant tout usage, vérification ENV2 requise.
+- Personae : cible gerivdb/Personae ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD f1906c9d463a03c7bdefc4cc65514d79a980c506, hash recalculé avant tout usage, vérification ENV2 requise.
+- GeriCode : cible gerivdb/GeriCode ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD 9b78de6ac8e29f581918a9b9afe66e5bf00353e9, hash recalculé avant tout usage, vérification ENV2 requise.
+
+## Invariants
+- BP-H7-01 : niveau hors L0-L6 = refusé par le validateur, motif nommé.
+- BP-H7-02 : anti-concept sans détecteur déclaré = plafond 27 et dossier Geri.
+- BP-H7-03 : transition sans retour déclaré = refusée.
+- BP-H7-04 : bus signal seulement ; commande ou secret sur le bus = refusé.
+- BP-H7-05 : tout accès L0 sans dossier gate Geri explicite = refusé, contournements par niveau intermédiaire compris ; L0 seulement en origine ou avec dossier.
+- BP-H7-06 : L5 avec veto non nul = gate enterré, refusé, veto remonté vers L1.
+- BP-H7-07 : delete = gate irréversible Geri, jamais opération ordinaire.
+- BP-H7-08 : strate repo corrélée par identifiant, jamais confondue avec le niveau conversation.
+- BP-H7-09 : proposition non canonique tant qu'ENV2 n'a pas vérifié ; Geri arbitre, producteur ≠ checkeur.
+- BP-H7-10 : améliorer l'existant, jamais régresser ; bénéfice prouvé avant/après ou abstention déclarée.
+
+## Écarts connus à la proposition
+- Aucun blueprint hiérarchie 7 niveaux au tree unified-design main e97e747d audité : création proposed, pas existence ENV0.
+- fractal-engineering-strata active L0-L5, max_depth 6 : objet distinct, corrélation seulement.
+- PR unified-design #157 et PR GOVERNANCE-HUB #413 ouvertes : promotion norme non acquise.
+
+## Test négatif
+Injecter un saut L6→L0 sans dossier, une commande sur le bus, un secret, un gate enterré L5, un delete sans gate, un niveau inconnu, un anti-concept sans détecteur, une transition sans retour : chaque cas rejeté avec motif, exit 2, sans écriture silencieuse.

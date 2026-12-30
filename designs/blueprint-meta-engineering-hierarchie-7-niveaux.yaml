@@ -1,0 +1,73 @@
+---
+type: design
+version: "0.1.0"
+status: proposed
+date: "2026-12-19"
+design_id: "U-D-BLUEPRINT-META-ENGINEERING-HIERARCHIE-7-NIVEAUX"
+intent_hash: "sha256:a897adc513a2119ea5745ab4432ffde7eac088ffda4e2d716028c0ebfb6a42b3"
+intent_hash_note: "SHA-256 réel du fichier demande-structuree-blueprints-hierarchie-unified-design.md, pas un identifiant symbolique."
+layer: L2-PLATFORM
+source: unified-design/designs/blueprint-meta-engineering-hierarchie-7-niveaux.yaml
+provenance: "Proposition Muse ENV7, producteur séparé du coordinateur et du checkeur. Non canonique, non figé, vérification ENV2 requise."
+---
+
+# Blueprint — Méta-engineering de la hiérarchie 7 niveaux (proposed)
+
+## Objet
+Instancier, faire évoluer et retirer les blueprints design et engineering de la hiérarchie conversations 7 niveaux : blueprint-hierarchie-conversations-7-niveaux et son engineering associé (schéma registre, contrat, validateur, tests, pilote). Méta niveau L2 PLATFORM, parent L1 INFRA, cap L0 Geri.
+
+## Instanciation
+- Entrées : demande structurée hashée, charte 7 niveaux, formule de décision, audit ENV0 snapshot daté.
+- Sorties : blueprint design proposed + engineering proposed, design↔engineering déclarés par pointeurs cible/résolution/validation, jamais copie d'une source canonique.
+- intent_hash = SHA-256 réel du fichier demande, recalculable ; intent symbolique refusé pour toute nouvelle instanciation.
+- Chaque instanciation déclare niveau L0-L6, parent, périmètre, hors-périmètre, critère de clôture, anti-loop.
+
+## Évolution, version, supersedes
+- Version sémantique du blueprint ; toute évolution incrémente, déclare supersedes (design_id + version remplacée) et le motif prouvé.
+- Superseded ne veut pas dire supprimé : l'ancien reste lisible, pointé, archivé L5 réveillable.
+- Statut : capture → proposition → vérifié ENV2 → committé ENV2 → publié ENV0 → figé ; publié ne veut pas dire figé.
+- Aucune étape ne canonise la précédente ; promotion en norme seulement par ADR accepté et gate Geri.
+
+## Preuve
+- PROUVÉ > ATTESTÉ > DÉCRIT ; seul PROUVÉ clôt : hash recalculé sur source actuelle, exit code, test positif et négatif rejoués.
+- Preuve citée d'un rapport antérieur = DÉCRIT tant qu'elle n'est pas recalculée.
+- Rapport en segments lignes continues : fait, écart, plan, gate, critère.
+
+## Review indépendante
+- Producteur ≠ checkeur ≠ coordinateur ; le checkeur recalcule hashes, rejoue tests et pilote, verdict structuré vert/orange/rouge avant publication.
+- Effort de critique proportionné au coût d'erreur en aval ; désaccord nommé, jamais lissé.
+
+## Delete
+- Delete = veto irréversible, gate Geri sans compensation par le score, jamais CRUD ordinaire.
+- Retrait normal = supersedes + archive L5 réveillable par pointeur ; destruction seulement sur gate Geri explicite, sauvegarde hashée avant.
+
+## Pointeurs déclarés, aucune copie
+- Concept meta-engineering (proposed) : cible gerivdb/ONTOLOGY concepts/meta-engineering.md ; résolution fichier concepts/meta-engineering.md du shard, puis PR ONTOLOGY, puis main après gate Geri ; validation SHA-256 40e70a9a7d89a297e598844bfa278748acbdf5ed22e117ef7bfd1980657922cd recalculé sur le fichier proposé, statut proposed explicite, base engineering concepts/engineering.md proposed SHA-256 25c9a6e7455cd19b4120846f2c82ce40ab132547258794947cd896ce054b10d1 (META-CONCEPT-02). Le concept définit, le gate reste veto Geri.
+- ONTOLOGY : cible gerivdb/ONTOLOGY ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD 3f113433f0c2c0b485f402d68e2e864edcc095c8, hash recalculé avant tout usage, vérification ENV2 requise.
+- GOVERNANCE-HUB : cible gerivdb/GOVERNANCE-HUB ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD f2ba2247f119f53ced14a107b3c0729028998621, hash recalculé avant tout usage, vérification ENV2 requise.
+- CITIZENS : cible gerivdb/CITIZENS ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD a8e4b7d7af9b49a4f298a238b00bf70a41d7f1d9, hash recalculé avant tout usage, vérification ENV2 requise.
+- DAX : cible gerivdb/DAX ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD 38845c024bb7bcc877b8563b0405928d724aa97b, hash recalculé avant tout usage, vérification ENV2 requise.
+- SKILLS : cible gerivdb/SKILLS ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD b598ad6bbe38dfe46596c3f6a6e67e03574096a6, hash recalculé avant tout usage, vérification ENV2 requise.
+- Personae : cible gerivdb/Personae ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD f1906c9d463a03c7bdefc4cc65514d79a980c506, hash recalculé avant tout usage, vérification ENV2 requise.
+- GeriCode : cible gerivdb/GeriCode ; résolution git ENV0 état poussé seulement ; validation snapshot daté 2026-12-19 HEAD 9b78de6ac8e29f581918a9b9afe66e5bf00353e9, hash recalculé avant tout usage, vérification ENV2 requise.
+- ADR proposé : cible ADR/ADR-2026-12-19-001-meta-engineering-blueprints.md dans unified-design ; résolution fichier du dossier puis git ENV0 après gate ; validation statut proposed et hash recalculé.
+
+## Invariants
+- BP-MH7-01 : instanciation sans intent_hash sha256 réel recalculable = refusée.
+- BP-MH7-02 : design sans engineering déclaré, ou engineering sans design, = écart nommé, clôture bloquée.
+- BP-MH7-03 : évolution sans supersedes déclaré = refusée ; superseded jamais supprimé en silence.
+- BP-MH7-04 : promotion en norme sans ADR accepté et gate Geri = refusée.
+- BP-MH7-05 : producteur = checkeur sur la même sortie = review invalide.
+- BP-MH7-06 : delete sans gate_geri = veto, refusé par le validateur.
+- BP-MH7-07 : preuve DÉCRIT ou ATTESTÉ présentée comme clôture = refusée, seul PROUVÉ clôt.
+- BP-MH7-08 : pointeur non résolvable ou non validable = clôture bloquée.
+- BP-MH7-09 : anti-concept sans détecteur ou transition sans retour = plafond 27, dossier Geri.
+- BP-MH7-10 : proposition non canonique tant qu'ENV2 n'a pas vérifié ; Geri arbitre.
+
+## Écarts connus à la proposition
+- Blueprints existants meta-engineering, engineering, CRUD : intent symbolique, delete ordinaire, ADR à créer ; amendement proposé pour engineering seulement, meta générique et CRUD restent écarts nommés.
+- Engineering 11 contre designs 430 au tree audité : instanciation 1:1 non satisfaite sur le stock.
+- PR #157 et PR #413 ouvertes : aucune promotion norme acquise.
+
+## Test négatif
+Injecter une instanciation à intent symbolique, une évolution sans supersedes, une promotion sans ADR, un delete sans gate, une auto-review : chaque cas rejeté avec motif.
