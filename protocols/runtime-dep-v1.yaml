@@ -1,0 +1,59 @@
+# Runtime Dependency Protocol — Inter-repo edge contract (v1)
+# IntentHash: 0xINTENT_NEXUS_ARGUS_INTER_REPO_20261230
+# Source: INTENT-NEXUS-ARGUS-INTER-REPO-INTEGRATION (R-2)
+# Target: TOPOS topology.yaml edges (type runtime_dep)
+
+version: "1.0"
+name: runtime-dep-v1
+type: runtime_dep
+description: >-
+  Contrat minimal pour une arete de dependance runtime declaree dans
+  TOPOS/topology.yaml. Chaque edge runtime_dep DOIT referencer ce protocole
+  (ou un contrat plus specifique) afin de rendre le lien inter-repos
+  auditable et verifiable par ARGUS/NEXUS.
+
+required_edge_fields:
+  - from
+  - to
+  - type
+  - protocol
+  - declared_in
+
+field_constraints:
+  from:
+    description: "Nom court du repo source (cle node TOPOS)."
+    type: string
+  to:
+    description: "Nom court du repo cible (cle node TOPOS)."
+    type: string
+  type:
+    description: "Type d'arete."
+    const: runtime_dep
+  protocol:
+    description: "Chemin relatif du contrat de protocole (ce fichier ou plus specifique)."
+    type: string
+  declared_in:
+    description: "Source de declaration de l'arete."
+    type: string
+
+proof:
+  system: DAX
+  wal: "0x243"
+  required: true
+  fields:
+    - action
+    - repo
+    - hash_sha256
+    - timestamp_utc
+    - skill
+    - citizen
+    - url_fragment
+
+validation:
+  deterministic: true
+  tool: "ARGUS/argus_gap_detector.py"
+  checks:
+    - missing_protocol_edge
+    - stats_incoherent
+    - topology_sot_drift
+    - ontology_term_missing
