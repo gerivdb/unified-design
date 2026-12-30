@@ -867,6 +867,11 @@ governance_atoms:
 - autopoietic-proof-chain
 - autopoietic-commit-splitter
 - autopoietic-invariant-guard
+- blockage-classification
+- blockage-management-loop
+- l4-auto-enforce
+- proof-migration
+- dax-proof-record
 think_do_check:
   description: 'Architecture logique de gestion des repos : Think (veille/conception),
     Do (exécution), Check (conformité)'
