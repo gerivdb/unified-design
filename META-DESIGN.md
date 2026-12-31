@@ -656,3 +656,23 @@ RSR est verifie par check-prd-structure.ps1 (croisement artefacts x roles).
 - **Enum** : primitives/repo-identity-enum.yaml
 - **Règle** : tout repo actif doit avoir un .repo-identity.yaml conforme à REPO_IDENTITY_v1.
 - **Validation** : registry_sync_checker.py vérifie la cohérence .repo-identity.yaml ↔ known_repositories.yaml ↔ TOPOS/registry/repos.json.
+
+---
+
+## Worktree lifecycle — cycle de vie des working trees (2026-12-31)
+
+Design + engine + routine formalisés (U1/U2) et ADR-2026-12-30-003 (GOVERNANCE-HUB).
+Scripts LLUX M1–M7 : classify/register/reconcile/commit_green/push_green/gate_push/batch_hitl.
+Registre M5 (`REPORTS/worktree_unresolved.jsonl`) + plan de traitement (`PLAN_WORKTREES_TREATMENT.md`).
+Règles : vert auto (≤3 fichiers, fast-forward, gerivdb/*) ; rouge → registre + batch HITL ; jamais `--force` ; L4 ≤3.
+Pilote exécuté : auto-dev (commit `6f4f377`, push `origin/main`, ahead 0). Tests 7/7.
+
+| Étape | Script | Repo |
+|-------|--------|------|
+| Inventaire/classification | classify_worktrees.py | LLUX |
+| Registre M5 | register_unresolved.py | LLUX |
+| Réconciliation divergente | reconcile_diverged.py | LLUX |
+| Commit vert ≤3 | commit_green.py | LLUX |
+| Push ff (gerivdb/*) | push_green.py | LLUX |
+| Gate-push | gate_push.py | LLUX |
+| Batchage HITL | batch_hitl.py | LLUX |
