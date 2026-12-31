@@ -1,0 +1,69 @@
+---
+name: worktree-triage
+type: loop
+cycle_length: 8
+description: "Cycle detect/classify/decide/correct/verify/prove/track/improve sur les working trees"
+nodes:
+  - id: detect
+    type: pillar
+    name: Inventaire
+    role: "classify_worktrees"
+  - id: classify
+    type: capability
+    name: reel vs artefact
+    role: "classification"
+  - id: decide
+    type: pillar
+    name: vert vs rouge
+    role: "decision"
+  - id: correct
+    type: capability
+    name: execution verte / registre
+    role: "commit_green|push_green|register_unresolved"
+  - id: verify
+    type: pillar
+    name: gate + tests
+    role: "gate_push"
+  - id: prove
+    type: capability
+    name: preuve SHA-256+UTC
+    role: "proof"
+  - id: track
+    type: pillar
+    name: registre M5 + HITL batch
+    role: "register_unresolved|batch_hitl"
+  - id: improve
+    type: capability
+    name: amelioration
+    role: "loop"
+edges:
+  - from: detect to: classify label: inventory
+  - from: classify to: decide label: reel/artefact
+  - from: decide to: correct label: vert|rouge
+  - from: correct to: verify label: execution
+  - from: verify to: prove label: gate
+  - from: prove to: track label: preuve
+  - from: track to: improve label: registre/HITL
+  - from: improve to: detect label: boucle
+---
+
+# Worktree Triage Loop
+
+Cycle de vie des working trees : détection, classification réel/artefact, décision
+vert/rouge, exécution verte ou registre, vérification (gate), preuve (SHA-256+UTC),
+suivi (registre M5 + batch HITL), amélioration. Boucle fermée sur l'inventaire.
+
+## Propriétés
+- Aucun `--force`, aucun commit >3 fichiers, aucune action auto sur rouge.
+- Divergence → registre + HITL (jamais auto-merge/rebase/force).
+
+## Utilisation
+```
+python scripts/classify_worktrees.py --output reports/worktrees.json
+python scripts/batch_hitl.py --out reports/hitl-request.md
+```
+
+## Références
+- Design `designs/worktree-lifecycle/`
+- ADR-2026-12-30-003-WORKTREE-LIFECYCLE (GOVERNANCE-HUB)
+- INTENT-20261230-BLOQUAGES-GESTION (boucle méta-procédure)
