@@ -1,0 +1,8 @@
+{
+  "generated_at_utc": "2026-12-31T00:00:00+00:00",
+  "actions": [
+    {"repo": "D:/clean/repo", "action": "noop", "reason": "rien à faire"},
+    {"repo": "D:/red/repo", "action": "register+hitl", "nature": "red", "reason": "suppression/rouge à décider (x.bak)"},
+    {"repo": "D:/div/repo", "action": "register+hitl", "nature": "divergence", "reason": "divergé ahead=2 behind=2 — jamais force"}
+  ]
+}

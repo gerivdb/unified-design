@@ -1,0 +1,8 @@
+{
+  "generated_at_utc": "2026-12-31T00:00:00+00:00",
+  "repos": [
+    {"path": "D:/clean/repo", "branch": "main", "ahead": 0, "behind": 0, "staged": 0, "modified": 0, "untracked_real": 0, "untracked_artifact": 0, "diverged": false, "real_files": []},
+    {"path": "D:/red/repo", "branch": "main", "ahead": 0, "behind": 0, "staged": 0, "modified": 1, "untracked_real": 0, "untracked_artifact": 0, "diverged": false, "real_files": ["x.bak"]},
+    {"path": "D:/div/repo", "branch": "main", "ahead": 2, "behind": 2, "staged": 0, "modified": 0, "untracked_real": 0, "untracked_artifact": 0, "diverged": true, "real_files": []}
+  ]
+}
