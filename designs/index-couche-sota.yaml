@@ -1,0 +1,78 @@
+# Couche SOTA d'unified-design — index de pointeurs
+# Arbitrage Geri du 2027-01-01 : unified-design, repo structurel, contient
+# les éléments de l'abstraction plus élevée pour penser SOTA et développer
+# SOTA. Cet index assemble l'existant par pointeurs déclarés, rien n'est
+# recopié. Statut proposed, non canonique sans vérification ENV2.
+# Constat du 2027-01-01 : 2 127 fichiers, designs 438, engineering 15,
+# une seule occurrence SOTA dans les noms avant cet index.
+
+meta:
+  name: index-couche-sota
+  version: "1.0.0"
+  status: proposed
+  created: "2027-01-01"
+  sot_domain: abstraction-blueprints-sota
+
+penser_sota:
+  description: "Élever le niveau d'abstraction avant de concevoir : paradigmes, niveaux, hiérarchies, concepts."
+  pointeurs:
+    - cible: designs/paradigmes-abstraction-levels.yaml
+      role: niveaux d'abstraction et paradigmes
+    - cible: atoms/stratified-abstraction.yaml
+      role: abstraction stratifiée
+    - cible: designs/fractal-engineering-strata.yaml
+      role: strates fractales
+    - cible: designs/blueprint-hierarchie-conversations-7-niveaux.yaml
+      role: hiérarchie sept niveaux, design
+    - cible: designs/blueprint-meta-engineering-hierarchie-7-niveaux.yaml
+      role: hiérarchie sept niveaux, meta-engineering
+    - cible: paradigmes/PARADIGME-9-CACHE-COGNITIF-CAUSAL-ENV2.md
+      role: paradigme 9, cache cognitif causal
+    - cible: ONTOLOGY/concepts.yaml
+      role: concepts canoniques pointés, pas recopiés
+    - cible: NOMECLATURE-UNIFIEE.md
+      role: nomenclature unifiée existante
+
+developper_sota:
+  description: "Passer du blueprint au développement prouvé : contrats, engineering, gates, post-mortem."
+  pointeurs:
+    - cible: designs/design-blueprint-engineering.yaml
+      role: blueprint engineering
+    - cible: designs/design-blueprint-meta-engineering.yaml
+      role: blueprint meta-engineering
+    - cible: engineering/contracts/meta-engineering-contract.yaml
+      role: contrat meta-engineering
+    - cible: ADR/ADR-2026-12-19-001-meta-engineering-blueprints.md
+      role: ADR blueprints meta-engineering, statut à relire sur la source
+    - cible: contracts/post-mortem-sota.yaml
+      role: post-mortem SOTA, boucle d'apprentissage
+
+criteres_sota:
+  description: "Un élément prétend au niveau SOTA seulement s'il passe ces critères, détecteur à l'appui."
+  criteres:
+    - nom: souverainete
+      detecteur: "peut être quitté sans perdre le système, aucun fournisseur en dur"
+    - nom: agnostique_multi_env
+      detecteur: "capacités déclarées, métamapping, zéro hard code machine"
+    - nom: causalite_prouvable
+      detecteur: "cause, effet, preuve, test négatif, sinon proposition nommée"
+    - nom: reversibilite
+      detecteur: "retour arrière démontré ou gate humain sur l'irréversible"
+    - nom: observabilite
+      detecteur: "état relu sur la source, journal hashé, compteur recalculé"
+    - nom: meta_coherence
+      detecteur: "pointeurs déclarés vers les SOT de domaine, aucune copie concurrente"
+
+boucle_veille:
+  description: "De la veille à la capitalisation, sans canonisation automatique."
+  etapes:
+    - capture: "signal SOTA daté et sourcé, reçu tel quel"
+    - proposition: "blueprint ou amendement proposed dans unified-design"
+    - verification: "ENV2 vérifie, détecteurs exercés, preuves recalculées"
+    - arbitrage: "Geri arbitre, promotion ou rejet consigné"
+    - capitalisation: "pointeur ajouté ici, post-mortem si échec"
+
+ecarts_nommes:
+  - "engineering 15 fichiers contre designs 438 : déséquilibre à traiter sans maquiller les compteurs"
+  - "aucun critère SOTA par domaine avant cet index : à instancier domaine par domaine"
+  - "statuts des pièces pointées à relire sur la source avant toute promotion"
