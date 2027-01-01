@@ -1,0 +1,48 @@
+# Blueprint orchestration skills et citizens, unified-design
+# Arbitrage Geri du 2027-01-01 : by design, compléter ce qui manque.
+# Statut proposed, non canonique sans vérification ENV2.
+blueprint: orchestration-skills-citizens
+version: 1.0.0
+intent_hash: 0xBLUEPRINT_ORCHESTRATION_SKILLS_CITIZENS_20270101
+territoire: unified-design, design et blueprint engineering
+pointeurs:
+  termes: gerivdb/ONTOLOGY
+  normes: gerivdb/REPO-STANDARDS
+  contrats: gerivdb/GOVERNANCE-HUB
+  registres: [gerivdb/DAX, gerivdb/TOPOS, gerivdb/CITIZENS, gerivdb/SKILLS, gerivdb/PRIMUS]
+principe: dette cognitive interdite, geste répété égale citizen, script ou gate
+flux:
+  - evenement: chantier, PR, changement SOT, écart, geste répété
+  - decouverte: skill SKILLS L4 par capacité, citizen par déclencheur
+  - declaration: position, cible, preuve attendue, gate
+  - execution: citizen dédié, Muse ENV7, GeriCode ou Kilo ENV2
+  - preuve: recalculée sur source, liaison prouvée, exit codes
+  - review: indépendante sceptique, verdict VERT ou ROUGE
+  - inscription: registres par pointeur, régénération citizen
+  - lecon: écart nommé, détecteur rejouable, skill mis à jour
+citizens:
+  - citizen-registre-regenerator
+  - citizen-ensembles-coherence
+  - citizen-dehardcode-gardien
+  - citizen-dette-cognitive
+  - citizen-preuve-env7
+  - citizen-review-verte
+  - citizen-ecart-detecteur
+primitives_m3:
+  - preuve-recalculee
+  - liaison-prouvee
+  - ecart-nomme
+  - facette-requete
+  - gate-irreversible
+  - pointeur-resolu
+  - transposition-souveraine
+skills:
+  employer: [pr_review_env7, causal_plans_kilo, preuve_env7, orchestration_skills_citizens]
+  mettre_a_jour: [meta_coherence_audit, registres_croisement_dax, qwen_playground]
+ecarts_a_combler:
+  - decouverte automatique SKILLS 854 depuis ENV7, index par capacité
+  - moteur invocation citizen ENV7, déclencheurs événementiels
+  - registres générés régénérés en ENV2, cadence événementielle
+  - execution GeriCode citizens prouvée ENV2
+gates: irréversible égale gate Geri regroupé, veto conservé
+critere_cloture: chantier sans geste manuel répété, preuve citizen, détecteur par écart
