@@ -19,3 +19,54 @@ Human relaunches per week toward zero; repeated corrections after encoding: zero
 
 ## Guardrails
 Quota sobriety, no agent polling, anti-loop stop after two identical cycles, anti-gadget real consumer within 14 days, grouped irreversible gates, no canonicalization by the engine, no opening unrequested surfaces, no waiting on the slowest environment for work doable elsewhere.
+
+## Validated transformation — task grid, engines, capacity
+
+Validated by the human architect on 2027-01-02 for application in design and
+engineering.
+
+### Engines
+
+Capture, classification, obligation graph, pre-routine, capacity scheduler,
+cloud execution, bounded local runner, code-agent execution, human gate,
+proof, debug/RCA, debt and tidying, documentation and registries, planning,
+post-routine, detectors, and meta-poietic generation.
+
+```text
+signal / gap / debt / closure
+  -> capture -> classification -> obligation graph
+  -> pre-routine -> capacity admission -> execution
+  -> proof -> independent review -> post-routine
+  -> task behind the task
+```
+
+### Task grid
+
+Every task is classified by family, routine phase, trigger, reversibility,
+environment, parallelism, CPU/RAM/quota cost, expected proof, and cadence.
+Families: orientation, planning, pre-routine, implementation, debug, test,
+review, documentation, registry, debt, tidying, security, performance, data,
+integration, publication, maintenance, post-routine, meta.
+
+Classification selects the executor: cloud agent for reversible cloud-feasible
+work, bounded local runner for repeatable local measures, code agent for new
+local code or local proof, human only for grouped irreversible gates.
+
+### Capacity leases
+
+Admission grants a lease: task, environment, threads, RAM, quota, maximum
+duration, expected proof, planned task behind the task. Refusal is explicit
+and generates a follow-up: reduce, split, move environment, or arbitrate.
+
+Reference profiles are declared per environment. A legacy local workstation
+budgets about 50% of CPU and RAM to proactive work, reserving the rest for the
+operating system, browser, IDE, and human fluidity; two code-agent instances
+are fluid, a third is short and light. The cloud agent parallelizes reflection,
+preparation, audit, and review, bounded by agent quota and measured local RAM;
+deterministic scripts and silent event hooks run before agent polling.
+
+### Invariants
+
+Closure without a task behind it, waiting or gate without an open task behind
+it, and idle with open fronts are detector findings. Free-text proof never
+closes as proven. Repeated gestures become guarded automation or a named gap.
